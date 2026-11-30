@@ -1,0 +1,2 @@
+﻿level_a,level_b,diff_b_minus_a,p_adj,ci_low,ci_high,different,verdict
+LINE_UHT_1,LINE_UHT_2,-0.6656,0.0,-0.8322,-0.499,True,khác biệt rõ

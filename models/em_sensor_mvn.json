@@ -1,0 +1,520 @@
+{
+  "model": "EM cho N(µ, Σ) với dữ liệu khuyết (NumPy thuần)",
+  "variables": [
+    "uht_temp",
+    "preheat_temp",
+    "homo_press_stage1",
+    "homo_press_stage2",
+    "flow_rate",
+    "conductivity",
+    "power_kw"
+  ],
+  "data": "trung bình theo phút từng lô, G fact_sensor_telemetry, 01–06/2025",
+  "final_fit": {
+    "rows": 172800,
+    "missing_cells_in_gold": 0,
+    "n_iter": 2,
+    "note": "µ, Σ bàn giao học trên toàn bộ dữ liệu phút sau khi đã validate."
+  },
+  "mu_hat_original": {
+    "uht_temp": 139.99988670755315,
+    "preheat_temp": 80.00017755053662,
+    "homo_press_stage1": 179.99959099001356,
+    "homo_press_stage2": 40.00040536968796,
+    "flow_rate": 5002.897451756795,
+    "conductivity": 4.80001813047462,
+    "power_kw": 75.3519124881868
+  },
+  "sigma_hat_original": [
+    [
+      0.020573870919714195,
+      0.009926769740818847,
+      0.009746995860062573,
+      0.009879834449113322,
+      0.1643383932835006,
+      0.0009909659968243938,
+      0.010559482966172668
+    ],
+    [
+      0.009926769740818847,
+      0.014090657275090717,
+      0.009814896558695054,
+      0.00990287259103856,
+      0.23220644768938453,
+      0.0009981380887343003,
+      0.010821396911736099
+    ],
+    [
+      0.009746995860062573,
+      0.009814896558695054,
+      0.159228043685243,
+      0.009790092919981121,
+      0.27894439745267374,
+      0.0009815900224962731,
+      0.007736296510422039
+    ],
+    [
+      0.009879834449113322,
+      0.00990287259103856,
+      0.009790092919981121,
+      0.02659488585326623,
+      0.21234470227023705,
+      0.0009865089803873552,
+      0.010585120442514091
+    ],
+    [
+      0.1643383932835006,
+      0.23220644768938453,
+      0.27894439745267374,
+      0.21234470227023705,
+      22966.615660448795,
+      0.024666255068120743,
+      216.33963091549845
+    ],
+    [
+      0.0009909659968243938,
+      0.0009981380887343003,
+      0.0009815900224962731,
+      0.0009865089803873552,
+      0.024666255068120743,
+      0.0002663498880743586,
+      0.0010510581042460566
+    ],
+    [
+      0.010559482966172668,
+      0.010821396911736099,
+      0.007736296510422039,
+      0.010585120442514091,
+      216.33963091549845,
+      0.0010510581042460566,
+      6.451992932922181
+    ]
+  ],
+  "zscore": {
+    "mean": {
+      "uht_temp": 139.99988670755315,
+      "preheat_temp": 80.00017755053662,
+      "homo_press_stage1": 179.99959099001356,
+      "homo_press_stage2": 40.00040536968796,
+      "flow_rate": 5002.897451756795,
+      "conductivity": 4.80001813047462,
+      "power_kw": 75.3519124881868
+    },
+    "sd": {
+      "uht_temp": 0.1434359470973516,
+      "preheat_temp": 0.1187040743828568,
+      "homo_press_stage1": 0.39903388789079836,
+      "homo_press_stage2": 0.1630793851265883,
+      "flow_rate": 151.54740400432158,
+      "conductivity": 0.0163202294124305,
+      "power_kw": 2.5400773478227334
+    }
+  },
+  "mu_hat_z": {
+    "uht_temp": 8.406042965612446e-14,
+    "preheat_temp": -4.065955005810656e-14,
+    "homo_press_stage1": -3.066323044241691e-14,
+    "homo_press_stage2": 1.5290959085343145e-14,
+    "flow_rate": 2.372244311996016e-15,
+    "conductivity": 1.7262278936286633e-14,
+    "power_kw": 1.3388374128478178e-15
+  },
+  "sigma_hat_z": [
+    [
+      0.9999999999999973,
+      0.5830211596563133,
+      0.1702954312036303,
+      0.42236954589077286,
+      0.007560186861906312,
+      0.42332555657008414,
+      0.028982624295696396
+    ],
+    [
+      0.5830211596563133,
+      0.9999999999999942,
+      0.20720981420567483,
+      0.5115599076765288,
+      0.012908035389917333,
+      0.5152271536896192,
+      0.035889776943165516
+    ],
+    [
+      0.1702954312036303,
+      0.20720981420567483,
+      0.9999999999999796,
+      0.15044507281248315,
+      0.004612744100997951,
+      0.15072805545412551,
+      0.0076326682344719
+    ],
+    [
+      0.42236954589077286,
+      0.5115599076765288,
+      0.15044507281248315,
+      1.0000000000000047,
+      0.008591991994578859,
+      0.3706599974719378,
+      0.025553464953593296
+    ],
+    [
+      0.007560186861906312,
+      0.012908035389917333,
+      0.004612744100997951,
+      0.008591991994578859,
+      0.9999999999999882,
+      0.009973060588501607,
+      0.5620055981430826
+    ],
+    [
+      0.42332555657008414,
+      0.5152271536896192,
+      0.15072805545412551,
+      0.3706599974719378,
+      0.009973060588501607,
+      0.9999999999999886,
+      0.02535441090344934
+    ],
+    [
+      0.028982624295696396,
+      0.035889776943165516,
+      0.0076326682344719,
+      0.025553464953593296,
+      0.5620055981430826,
+      0.02535441090344934,
+      1.0000000000000016
+    ]
+  ],
+  "validation": {
+    "split": {
+      "by": "batch_key",
+      "valid_fraction": 0.2,
+      "n_batches_train": 1074,
+      "n_batches_valid": 288,
+      "n_rows_train": 3000,
+      "n_rows_valid": 34560,
+      "batch_overlap": 0
+    },
+    "missing_cells": {
+      "train": 2140,
+      "valid_mcar": 24147,
+      "valid_mat_tin_hieu": 7211
+    },
+    "rmse_zscore_total": {
+      "train": {
+        "EM": 0.8650385158188026,
+        "trung_binh": 1.0388066474200406,
+        "giam_rmse_pct": 16.72766842923127,
+        "noi_suy_thoi_gian": null,
+        "so_o_bi_xoa": 2140,
+        "mo_ta": "train (MCAR 10 %)"
+      },
+      "valid_mcar": {
+        "EM": 0.8551275377131361,
+        "trung_binh": 1.000702612984969,
+        "giam_rmse_pct": 14.547286414852145,
+        "noi_suy_thoi_gian": 0.8095492053658169,
+        "so_o_bi_xoa": 24147,
+        "mo_ta": "valid, MCAR 10 %"
+      },
+      "valid_mat_tin_hieu": {
+        "EM": 0.8430691883187621,
+        "trung_binh": 1.007975761374908,
+        "giam_rmse_pct": 16.36017247391035,
+        "noi_suy_thoi_gian": 0.861951449357391,
+        "so_o_bi_xoa": 7211,
+        "mo_ta": "valid, mỗi lô 2 cảm biến mất liền 10–15 phút"
+      }
+    },
+    "rmse_zscore": [
+      {
+        "bien": "uht_temp",
+        "tap": "train",
+        "so_o_bi_xoa": 298,
+        "EM": 0.826852807,
+        "trung_binh": 1.0551844184,
+        "giam_rmse_pct": 21.6390241772,
+        "noi_suy_thoi_gian": null
+      },
+      {
+        "bien": "preheat_temp",
+        "tap": "train",
+        "so_o_bi_xoa": 289,
+        "EM": 0.7220237097,
+        "trung_binh": 1.0761955901,
+        "giam_rmse_pct": 32.9096201173,
+        "noi_suy_thoi_gian": null
+      },
+      {
+        "bien": "homo_press_stage1",
+        "tap": "train",
+        "so_o_bi_xoa": 300,
+        "EM": 1.0287176785,
+        "trung_binh": 1.0655557182,
+        "giam_rmse_pct": 3.4571669057,
+        "noi_suy_thoi_gian": null
+      },
+      {
+        "bien": "homo_press_stage2",
+        "tap": "train",
+        "so_o_bi_xoa": 333,
+        "EM": 0.8373909614,
+        "trung_binh": 1.012031534,
+        "giam_rmse_pct": 17.2564358665,
+        "noi_suy_thoi_gian": null
+      },
+      {
+        "bien": "flow_rate",
+        "tap": "train",
+        "so_o_bi_xoa": 302,
+        "EM": 0.940871882,
+        "trung_binh": 1.0715513751,
+        "giam_rmse_pct": 12.195354897,
+        "noi_suy_thoi_gian": null
+      },
+      {
+        "bien": "conductivity",
+        "tap": "train",
+        "so_o_bi_xoa": 318,
+        "EM": 0.7481532443,
+        "trung_binh": 0.9299852591,
+        "giam_rmse_pct": 19.5521394608,
+        "noi_suy_thoi_gian": null
+      },
+      {
+        "bien": "power_kw",
+        "tap": "train",
+        "so_o_bi_xoa": 300,
+        "EM": 0.914005309,
+        "trung_binh": 1.0635198268,
+        "giam_rmse_pct": 14.0584607835,
+        "noi_suy_thoi_gian": null
+      },
+      {
+        "bien": "TOAN_BO",
+        "tap": "train",
+        "so_o_bi_xoa": 2140,
+        "EM": 0.8650385158,
+        "trung_binh": 1.0388066474,
+        "giam_rmse_pct": 16.7276684292,
+        "noi_suy_thoi_gian": null
+      },
+      {
+        "bien": "uht_temp",
+        "tap": "valid_mcar",
+        "so_o_bi_xoa": 3450,
+        "EM": 0.79892406,
+        "trung_binh": 0.9707610869,
+        "giam_rmse_pct": 17.7012685467,
+        "noi_suy_thoi_gian": 0.8773333544
+      },
+      {
+        "bien": "preheat_temp",
+        "tap": "valid_mcar",
+        "so_o_bi_xoa": 3407,
+        "EM": 0.7293756632,
+        "trung_binh": 0.9690299355,
+        "giam_rmse_pct": 24.7313590166,
+        "noi_suy_thoi_gian": 0.6747819362
+      },
+      {
+        "bien": "homo_press_stage1",
+        "tap": "valid_mcar",
+        "so_o_bi_xoa": 3381,
+        "EM": 1.0026916128,
+        "trung_binh": 1.0216708204,
+        "giam_rmse_pct": 1.857663667,
+        "noi_suy_thoi_gian": 1.2171917934
+      },
+      {
+        "bien": "homo_press_stage2",
+        "tap": "valid_mcar",
+        "so_o_bi_xoa": 3408,
+        "EM": 0.8461165409,
+        "trung_binh": 0.9821224756,
+        "giam_rmse_pct": 13.8481643645,
+        "noi_suy_thoi_gian": 0.9716245178
+      },
+      {
+        "bien": "flow_rate",
+        "tap": "valid_mcar",
+        "so_o_bi_xoa": 3458,
+        "EM": 0.8608216381,
+        "trung_binh": 1.0275488862,
+        "giam_rmse_pct": 16.2257241867,
+        "noi_suy_thoi_gian": 0.08328453
+      },
+      {
+        "bien": "conductivity",
+        "tap": "valid_mcar",
+        "so_o_bi_xoa": 3493,
+        "EM": 0.8401240649,
+        "trung_binh": 0.9783616471,
+        "giam_rmse_pct": 14.1294972704,
+        "noi_suy_thoi_gian": 0.9732384048
+      },
+      {
+        "bien": "power_kw",
+        "tap": "valid_mcar",
+        "so_o_bi_xoa": 3550,
+        "EM": 0.8842764409,
+        "trung_binh": 1.0507570449,
+        "giam_rmse_pct": 15.8438722652,
+        "noi_suy_thoi_gian": 0.1293375828
+      },
+      {
+        "bien": "TOAN_BO",
+        "tap": "valid_mcar",
+        "so_o_bi_xoa": 24147,
+        "EM": 0.8551275377,
+        "trung_binh": 1.000702613,
+        "giam_rmse_pct": 14.5472864149,
+        "noi_suy_thoi_gian": 0.8095492054
+      },
+      {
+        "bien": "uht_temp",
+        "tap": "valid_mat_tin_hieu",
+        "so_o_bi_xoa": 1094,
+        "EM": 0.7875930139,
+        "trung_binh": 1.007744041,
+        "giam_rmse_pct": 21.8459269593,
+        "noi_suy_thoi_gian": 0.9276362127
+      },
+      {
+        "bien": "preheat_temp",
+        "tap": "valid_mat_tin_hieu",
+        "so_o_bi_xoa": 936,
+        "EM": 0.7409969422,
+        "trung_binh": 1.0322599663,
+        "giam_rmse_pct": 28.2160534726,
+        "noi_suy_thoi_gian": 0.6660435863
+      },
+      {
+        "bien": "homo_press_stage1",
+        "tap": "valid_mat_tin_hieu",
+        "so_o_bi_xoa": 1102,
+        "EM": 0.9618317827,
+        "trung_binh": 0.9862038251,
+        "giam_rmse_pct": 2.4712987084,
+        "noi_suy_thoi_gian": 1.3057579233
+      },
+      {
+        "bien": "homo_press_stage2",
+        "tap": "valid_mat_tin_hieu",
+        "so_o_bi_xoa": 1204,
+        "EM": 0.8416959572,
+        "trung_binh": 0.952511592,
+        "giam_rmse_pct": 11.6340457941,
+        "noi_suy_thoi_gian": 0.9904249443
+      },
+      {
+        "bien": "flow_rate",
+        "tap": "valid_mat_tin_hieu",
+        "so_o_bi_xoa": 959,
+        "EM": 0.8757900375,
+        "trung_binh": 1.1036930091,
+        "giam_rmse_pct": 20.6491270359,
+        "noi_suy_thoi_gian": 0.0883449912
+      },
+      {
+        "bien": "conductivity",
+        "tap": "valid_mat_tin_hieu",
+        "so_o_bi_xoa": 933,
+        "EM": 0.8171040604,
+        "trung_binh": 0.9497587381,
+        "giam_rmse_pct": 13.967197393,
+        "noi_suy_thoi_gian": 0.9901837891
+      },
+      {
+        "bien": "power_kw",
+        "tap": "valid_mat_tin_hieu",
+        "so_o_bi_xoa": 983,
+        "EM": 0.8449711504,
+        "trung_binh": 1.0306321901,
+        "giam_rmse_pct": 18.014286912,
+        "noi_suy_thoi_gian": 0.1377101969
+      },
+      {
+        "bien": "TOAN_BO",
+        "tap": "valid_mat_tin_hieu",
+        "so_o_bi_xoa": 7211,
+        "EM": 0.8430691883,
+        "trung_binh": 1.0079757614,
+        "giam_rmse_pct": 16.3601724739,
+        "noi_suy_thoi_gian": 0.8619514494
+      }
+    ],
+    "n_iter_train": 6,
+    "loglik_monotone": true,
+    "loglik_first_last": [
+      -26761.18073624012,
+      -24802.909142927223
+    ],
+    "param_error_vs_full_train": {
+      "max_abs_mu_em_vs_full_train": 0.006205218695257059,
+      "max_abs_sigma_em_vs_full_train": 0.01848717673434097,
+      "max_abs_sigma_meanimpute_vs_full_train": 0.12821601571481245
+    },
+    "band95_coverage": {
+      "valid_mcar": 0.9528719923800058,
+      "valid_mat_tin_hieu": 0.9495215642767993
+    }
+  },
+  "fill_method": {
+    "uht_temp": {
+      "khi_dang_mat": "EM",
+      "sau_khi_co_tin_hieu_lai": "EM",
+      "rmse_z_EM": 0.78759301388933,
+      "rmse_z_noi_suy": 0.927636212724053,
+      "rmse_z_trung_binh": 1.007744041029453
+    },
+    "preheat_temp": {
+      "khi_dang_mat": "EM",
+      "sau_khi_co_tin_hieu_lai": "noi_suy",
+      "rmse_z_EM": 0.7409969422389089,
+      "rmse_z_noi_suy": 0.6660435863468414,
+      "rmse_z_trung_binh": 1.0322599663092342
+    },
+    "homo_press_stage1": {
+      "khi_dang_mat": "EM",
+      "sau_khi_co_tin_hieu_lai": "EM",
+      "rmse_z_EM": 0.9618317827169718,
+      "rmse_z_noi_suy": 1.3057579232706702,
+      "rmse_z_trung_binh": 0.9862038251092348
+    },
+    "homo_press_stage2": {
+      "khi_dang_mat": "EM",
+      "sau_khi_co_tin_hieu_lai": "EM",
+      "rmse_z_EM": 0.8416959571513674,
+      "rmse_z_noi_suy": 0.9904249442671634,
+      "rmse_z_trung_binh": 0.9525115919538581
+    },
+    "flow_rate": {
+      "khi_dang_mat": "EM",
+      "sau_khi_co_tin_hieu_lai": "noi_suy",
+      "rmse_z_EM": 0.8757900375343397,
+      "rmse_z_noi_suy": 0.08834499122950176,
+      "rmse_z_trung_binh": 1.103693009061681
+    },
+    "conductivity": {
+      "khi_dang_mat": "EM",
+      "sau_khi_co_tin_hieu_lai": "EM",
+      "rmse_z_EM": 0.8171040603556712,
+      "rmse_z_noi_suy": 0.9901837890898589,
+      "rmse_z_trung_binh": 0.9497587380569522
+    },
+    "power_kw": {
+      "khi_dang_mat": "EM",
+      "sau_khi_co_tin_hieu_lai": "noi_suy",
+      "rmse_z_EM": 0.8449711503612666,
+      "rmse_z_noi_suy": 0.13771019688418754,
+      "rmse_z_trung_binh": 1.0306321900913682
+    }
+  },
+  "hold_rule": {
+    "so_lo_giu": 86,
+    "so_lo_valid": 288,
+    "so_lo_mat_uht": 86,
+    "quy_tac": "mất uht_temp > 5 phút thì giữ lô"
+  },
+  "usage": "statistical_models.em_missing.conditional_impute(X, mu, sigma): x_m = µ_m + Σ_mo Σ_oo⁻¹ (x_o − µ_o), dùng µ, Σ đơn vị gốc ở trên."
+}

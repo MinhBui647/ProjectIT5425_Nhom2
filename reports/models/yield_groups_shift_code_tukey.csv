@@ -1,0 +1,2 @@
+﻿level_a,level_b,diff_b_minus_a,p_adj,ci_low,ci_high,different,verdict
+AFTERNOON,MORNING,0.1052,0.2936,-0.0912,0.3015,False,chưa khác biệt rõ

@@ -1,0 +1,14 @@
+﻿feature,selection_frequency
+uht_temp_avg,0.84
+uht_temp_std,0.04
+uht_temp_min,0.0
+uht_temp_max,0.24
+flow_rate_avg,0.28
+power_kwh,0.16
+homo_press1_avg,0.76
+n_anomalies,0.12
+fat_in,0.04
+protein_in,0.32
+acidity_sh,1.0
+thi_index,0.56
+humidity_avg_pct,0.24

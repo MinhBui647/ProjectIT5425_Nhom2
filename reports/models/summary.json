@@ -1,0 +1,381 @@
+{
+  "so_phut": 172800,
+  "so_lo": 1440,
+  "bai1_giam_sat": {
+    "train_phase1": {
+      "months": [
+        1
+      ],
+      "n_batches": 236,
+      "n_minutes": 28320,
+      "n_defect_batches_excluded": 12,
+      "em_n_iter": 2,
+      "ti_le_lo_gan_co": 0.0211864406779661
+    },
+    "validate_phase2": {
+      "n_batches": 1192,
+      "n_minutes": 143040,
+      "n_defect_batches": 56,
+      "n_signals": 367,
+      "top_sensor_counts": {
+        "flow_rate": 91,
+        "preheat_temp": 72,
+        "uht_temp": 64,
+        "homo_press_stage2": 51,
+        "conductivity": 49,
+        "homo_press_stage1": 40
+      },
+      "n_lo_can_kiem_tra": 46
+    },
+    "k": 2,
+    "k_3sigma": 7,
+    "bao_dong_gia_theo_phut": {
+      "Hotelling T² | Phase I (train), lô đạt": 0.00155,
+      "3 sigma từng cảm biến | Phase I (train), lô đạt": 0.01518,
+      "Hotelling T² | Phase II, lô đạt": 0.00258,
+      "3 sigma từng cảm biến | Phase II, lô đạt": 0.01647,
+      "Hotelling T² | Phase II, lô lỗi": 0.00223,
+      "3 sigma từng cảm biến | Phase II, lô lỗi": 0.01473
+    },
+    "gan_co_lo": [
+      {
+        "phuong_phap": "Hotelling T²",
+        "k": 2,
+        "ti_le_gan_co_lo_dat": 0.0396126761,
+        "ti_le_gan_co_lo_loi": 0.0178571429,
+        "auc_so_phut_bao_dong_vs_co_loi": 0.5005580357
+      },
+      {
+        "phuong_phap": "3 sigma từng cảm biến",
+        "k": 7,
+        "ti_le_gan_co_lo_dat": 0.0475352113,
+        "ti_le_gan_co_lo_loi": 0.0357142857,
+        "auc_so_phut_bao_dong_vs_co_loi": 0.5282790493
+      }
+    ],
+    "khi_mat_cam_bien": {
+      "so_phut_thieu_cam_bien": 26942,
+      "ti_le_bao_dong_phut_thieu": 0.0025239403162348748,
+      "ti_le_bao_dong_toan_bo": 0.002545481220657277,
+      "ky_vong": 0.0027
+    },
+    "loi_gia_lap": [
+      {
+        "kich_ban": "uht_temp −2 sd (lệch 1 cảm biến)",
+        "phuong_phap": "Hotelling T²",
+        "ti_le_bat_phut_loi": 0.1056924883,
+        "ti_le_bat_lo_loi": 0.4595070423
+      },
+      {
+        "kich_ban": "uht_temp −2 sd (lệch 1 cảm biến)",
+        "phuong_phap": "3 sigma từng cảm biến",
+        "ti_le_bat_phut_loi": 0.1750586854,
+        "ti_le_bat_lo_loi": 0.1822183099
+      },
+      {
+        "kich_ban": "uht_temp +2 sd, preheat_temp −2 sd (tổ hợp lạ, tương quan 0.59)",
+        "phuong_phap": "Hotelling T²",
+        "ti_le_bat_phut_loi": 0.6906103286,
+        "ti_le_bat_lo_loi": 1.0
+      },
+      {
+        "kich_ban": "uht_temp +2 sd, preheat_temp −2 sd (tổ hợp lạ, tương quan 0.59)",
+        "phuong_phap": "3 sigma từng cảm biến",
+        "ti_le_bat_phut_loi": 0.3154929577,
+        "ti_le_bat_lo_loi": 0.2992957746
+      }
+    ],
+    "mo_phong": {
+      "false_alarm_rate": 0.00285,
+      "expected": 0.0027,
+      "scenario": "uht_temp +2 sd và preheat_temp −2 sd (tương quan 0.59)",
+      "t2_detection_rate": 0.6794,
+      "univariate_3sigma_detection_rate": 0.3189
+    },
+    "lo_can_kiem_tra_top5": [
+      {
+        "batch_id": "BATCH_20250213_03_LINE_UHT_1",
+        "n_signals": 56,
+        "cam_bien_gop_nhieu_nhat": "flow_rate",
+        "batch_defect_flag": 0.0
+      },
+      {
+        "batch_id": "BATCH_20250227_03_LINE_UHT_1",
+        "n_signals": 16,
+        "cam_bien_gop_nhieu_nhat": "preheat_temp",
+        "batch_defect_flag": 0.0
+      },
+      {
+        "batch_id": "BATCH_20250303_02_LINE_UHT_1",
+        "n_signals": 14,
+        "cam_bien_gop_nhieu_nhat": "preheat_temp",
+        "batch_defect_flag": 0.0
+      },
+      {
+        "batch_id": "BATCH_20250320_03_LINE_UHT_1",
+        "n_signals": 13,
+        "cam_bien_gop_nhieu_nhat": "uht_temp",
+        "batch_defect_flag": 0.0
+      },
+      {
+        "batch_id": "BATCH_20250528_04_LINE_UHT_2",
+        "n_signals": 9,
+        "cam_bien_gop_nhieu_nhat": "preheat_temp",
+        "batch_defect_flag": 0.0
+      }
+    ]
+  },
+  "bai2_dien_du_lieu_thieu": {
+    "chia": {
+      "n_batches_train": 1074,
+      "n_batches_valid": 288,
+      "n_rows_train": 3000,
+      "n_rows_valid": 34560,
+      "batch_overlap": 0
+    },
+    "train": {
+      "EM": 0.865,
+      "trung_binh": 1.0388,
+      "giam_rmse_pct": 16.7277,
+      "noi_suy_thoi_gian": null,
+      "so_o_bi_xoa": 2140,
+      "mo_ta": "train (MCAR 10 %)"
+    },
+    "valid_mcar": {
+      "EM": 0.8551,
+      "trung_binh": 1.0007,
+      "giam_rmse_pct": 14.5473,
+      "noi_suy_thoi_gian": 0.8095,
+      "so_o_bi_xoa": 24147,
+      "mo_ta": "valid, MCAR 10 %"
+    },
+    "valid_mat_tin_hieu": {
+      "EM": 0.8431,
+      "trung_binh": 1.008,
+      "giam_rmse_pct": 16.3602,
+      "noi_suy_thoi_gian": 0.862,
+      "so_o_bi_xoa": 7211,
+      "mo_ta": "valid, mỗi lô 2 cảm biến mất liền 10–15 phút"
+    },
+    "n_iter": 6,
+    "loglik_khong_giam": true,
+    "dai_95_chua_gia_tri_that": {
+      "valid_mcar": 0.9529,
+      "valid_mat_tin_hieu": 0.9495
+    },
+    "cam_bien_nen_noi_suy_khi_co_tin_hieu_lai": [
+      "flow_rate",
+      "power_kw",
+      "preheat_temp"
+    ],
+    "giu_lo_khi_mat_uht": {
+      "so_lo_giu": 86,
+      "so_lo_valid": 288,
+      "so_lo_mat_uht": 86,
+      "quy_tac": "mất uht_temp > 5 phút thì giữ lô"
+    }
+  },
+  "chuan_bi_lo": {
+    "n_batches": 1440,
+    "n_groups": 1440,
+    "n_defect_batches": 68
+  },
+  "bai3_rui_ro_lo_loi": {
+    "ung_vien": [
+      "uht_temp_avg",
+      "uht_temp_std",
+      "uht_temp_min",
+      "uht_temp_max",
+      "flow_rate_avg",
+      "power_kwh",
+      "homo_press1_avg",
+      "n_anomalies",
+      "fat_in",
+      "protein_in",
+      "acidity_sh",
+      "thi_index",
+      "humidity_avg_pct"
+    ],
+    "bien_duoc_chon": [
+      "uht_temp_avg",
+      "uht_temp_max",
+      "flow_rate_avg",
+      "homo_press1_avg",
+      "n_anomalies",
+      "protein_in",
+      "acidity_sh",
+      "thi_index",
+      "humidity_avg_pct"
+    ],
+    "C": 0.2,
+    "n_lo_loi": 68,
+    "chi_phi_usd": {
+      "bo_sot_1_lo": 5518,
+      "kiem_1_lo": 500,
+      "gia_usd_moi_lit": 0.552
+    },
+    "kiem_k_phan_tram": {
+      "5%": "22/68",
+      "10%": "36/68",
+      "20%": "50/68",
+      "30%": "55/68",
+      "50%": "66/68"
+    },
+    "auc_ngoai_mau": {
+      "auc": 0.859,
+      "ci_low": 0.816,
+      "ci_high": 0.9,
+      "n_boot": 2000
+    },
+    "auc_lap": {
+      "mean": 0.856,
+      "sd": 0.004
+    },
+    "nguong_chi_phi": {
+      "threshold": 0.094395,
+      "n_flagged": 236.0,
+      "tp": 47.0,
+      "fn": 21.0
+    },
+    "hl_p_oof": 0.04662008158767035,
+    "kiem_tra_dap_an": {
+      "uht_temp_avg": {
+        "he_so_moi_don_vi": -6.073158647105399,
+        "ktc": [
+          -8.769374539962097,
+          -3.3769427542487014
+        ],
+        "dap_an": -8.0,
+        "nam_trong_ktc": true
+      },
+      "acidity_sh": {
+        "he_so_moi_don_vi": 8.09121115267748,
+        "ktc": [
+          6.434984498439562,
+          9.747437806915402
+        ],
+        "dap_an": 7.5,
+        "nam_trong_ktc": true
+      }
+    }
+  },
+  "bai4_hao_hut": {
+    "1A_bao_dong": {
+      "LINE_UHT_1": {
+        "n_lo": 720,
+        "n_bao_dong": 76,
+        "cl": 94.81919413599475,
+        "lcl": 90.86929584761025,
+        "ucl": 98.76909242437925
+      },
+      "LINE_UHT_2": {
+        "n_lo": 720,
+        "n_bao_dong": 54,
+        "cl": 94.1519894917806,
+        "lcl": 89.96421817561513,
+        "ucl": 98.33976080794606
+      }
+    },
+    "1B_r2_nguyen_lieu": 0.24370807803246664,
+    "1B_r2_them_loi_uht": 0.6872805041226345,
+    "1B_he_so": {
+      "fat_in": {
+        "coef": 8.111062234016792,
+        "ci": [
+          7.357006930612506,
+          8.865117537421078
+        ],
+        "dap_an": 8.0
+      },
+      "protein_in": {
+        "coef": 2.969424646753433,
+        "ci": [
+          1.2351756779605965,
+          4.70367361554627
+        ],
+        "dap_an": 5.0
+      }
+    },
+    "1C_tukey_khac_biet_ro": {
+      "line_id": [
+        {
+          "level_a": "LINE_UHT_1",
+          "level_b": "LINE_UHT_2",
+          "diff_b_minus_a": -0.6656
+        }
+      ],
+      "shift_code": [],
+      "sku_id": [],
+      "farm_id": [
+        {
+          "level_a": "BA_VI",
+          "level_b": "CU_CHI",
+          "diff_b_minus_a": -0.0772
+        },
+        {
+          "level_a": "BA_VI",
+          "level_b": "LAM_DONG",
+          "diff_b_minus_a": 0.051
+        },
+        {
+          "level_a": "BA_VI",
+          "level_b": "MOC_CHAU",
+          "diff_b_minus_a": 0.0824
+        },
+        {
+          "level_a": "BA_VI",
+          "level_b": "NGHE_AN",
+          "diff_b_minus_a": -0.0493
+        },
+        {
+          "level_a": "CU_CHI",
+          "level_b": "LAM_DONG",
+          "diff_b_minus_a": 0.1282
+        },
+        {
+          "level_a": "CU_CHI",
+          "level_b": "MOC_CHAU",
+          "diff_b_minus_a": 0.1596
+        },
+        {
+          "level_a": "CU_CHI",
+          "level_b": "NGHE_AN",
+          "diff_b_minus_a": 0.0279
+        },
+        {
+          "level_a": "LAM_DONG",
+          "level_b": "MOC_CHAU",
+          "diff_b_minus_a": 0.0314
+        },
+        {
+          "level_a": "LAM_DONG",
+          "level_b": "NGHE_AN",
+          "diff_b_minus_a": -0.1003
+        },
+        {
+          "level_a": "MOC_CHAU",
+          "level_b": "NGHE_AN",
+          "diff_b_minus_a": -0.1317
+        }
+      ]
+    },
+    "1D_lit": {
+      "input_litres": 14408345,
+      "loss_litres": 827070,
+      "loss_due_to_defect_litres": 40514,
+      "loss_other_litres": 786556
+    },
+    "1D_usd": {
+      "loss_usd": 459354,
+      "loss_due_to_defect_usd": 22471,
+      "loss_other_usd": 436883,
+      "defect_batch_value_usd": 378857
+    },
+    "1D_day_chuyen_2": {
+      "points": -0.666,
+      "litres": 47895.735,
+      "usd": 26604.472
+    }
+  },
+  "thoi_gian_s": 26.2
+}

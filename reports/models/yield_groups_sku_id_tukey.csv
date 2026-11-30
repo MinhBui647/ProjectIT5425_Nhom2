@@ -1,0 +1,4 @@
+﻿level_a,level_b,diff_b_minus_a,p_adj,ci_low,ci_high,different,verdict
+UHT_LOWFAT,UHT_PURE,-0.1993,0.1485,-0.4496,0.051,False,chưa khác biệt rõ
+UHT_LOWFAT,UHT_SWEETENED,-0.1503,0.322,-0.3957,0.0951,False,chưa khác biệt rõ
+UHT_PURE,UHT_SWEETENED,0.0489,0.8918,-0.2028,0.3007,False,chưa khác biệt rõ

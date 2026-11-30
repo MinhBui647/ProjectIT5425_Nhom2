@@ -1,0 +1,332 @@
+{
+  "part": "1C so sánh nhóm",
+  "method": "ANOVA (type II) + Tukey HSD, α = 0,05; hiệu suất dây chuyền từ 1B, độ béo theo trang trại",
+  "data": {
+    "source": "G batch_features.parquet",
+    "scope": "lô năm 2025, n_readings > 0",
+    "n_batches": 1440,
+    "n_groups": 1440,
+    "n_defect_batches": 68
+  },
+  "factors": {
+    "line_id": {
+      "value": "line_performance",
+      "means": [
+        {
+          "level": "LINE_UHT_1",
+          "n": 720,
+          "mean": 0.3327769364,
+          "sd": 1.6416839323,
+          "ci_low": 0.2126603237,
+          "ci_high": 0.4528935491
+        },
+        {
+          "level": "LINE_UHT_2",
+          "n": 720,
+          "mean": -0.3327769364,
+          "sd": 1.580549591,
+          "ci_low": -0.4484205504,
+          "ci_high": -0.2171333224
+        }
+      ],
+      "tukey": [
+        {
+          "level_a": "LINE_UHT_1",
+          "level_b": "LINE_UHT_2",
+          "diff_b_minus_a": -0.6656,
+          "p_adj": 0.0,
+          "ci_low": -0.8322,
+          "ci_high": -0.499,
+          "different": true,
+          "verdict": "khác biệt rõ"
+        }
+      ]
+    },
+    "shift_code": {
+      "value": "line_performance",
+      "means": [
+        {
+          "level": "AFTERNOON",
+          "n": 360,
+          "mean": -0.0788774315,
+          "sd": 1.5215169355,
+          "ci_low": -0.2365805337,
+          "ci_high": 0.0788256707
+        },
+        {
+          "level": "MORNING",
+          "n": 1080,
+          "mean": 0.0262924772,
+          "sd": 1.6838507229,
+          "ci_low": -0.0742448264,
+          "ci_high": 0.1268297808
+        }
+      ],
+      "tukey": [
+        {
+          "level_a": "AFTERNOON",
+          "level_b": "MORNING",
+          "diff_b_minus_a": 0.1052,
+          "p_adj": 0.2936,
+          "ci_low": -0.0912,
+          "ci_high": 0.3015,
+          "different": false,
+          "verdict": "chưa khác biệt rõ"
+        }
+      ]
+    },
+    "sku_id": {
+      "value": "line_performance",
+      "means": [
+        {
+          "level": "UHT_LOWFAT",
+          "n": 500,
+          "mean": 0.1134918279,
+          "sd": 1.5333538868,
+          "ci_low": -0.021236878,
+          "ci_high": 0.2482205337
+        },
+        {
+          "level": "UHT_PURE",
+          "n": 452,
+          "mean": -0.0857687323,
+          "sd": 1.793514074,
+          "ci_low": -0.2515558211,
+          "ci_high": 0.0800183566
+        },
+        {
+          "level": "UHT_SWEETENED",
+          "n": 488,
+          "mean": -0.0368410798,
+          "sd": 1.6078801108,
+          "ci_low": -0.1798530905,
+          "ci_high": 0.1061709308
+        }
+      ],
+      "tukey": [
+        {
+          "level_a": "UHT_LOWFAT",
+          "level_b": "UHT_PURE",
+          "diff_b_minus_a": -0.1993,
+          "p_adj": 0.1485,
+          "ci_low": -0.4496,
+          "ci_high": 0.051,
+          "different": false,
+          "verdict": "chưa khác biệt rõ"
+        },
+        {
+          "level_a": "UHT_LOWFAT",
+          "level_b": "UHT_SWEETENED",
+          "diff_b_minus_a": -0.1503,
+          "p_adj": 0.322,
+          "ci_low": -0.3957,
+          "ci_high": 0.0951,
+          "different": false,
+          "verdict": "chưa khác biệt rõ"
+        },
+        {
+          "level_a": "UHT_PURE",
+          "level_b": "UHT_SWEETENED",
+          "diff_b_minus_a": 0.0489,
+          "p_adj": 0.8918,
+          "ci_low": -0.2028,
+          "ci_high": 0.3007,
+          "different": false,
+          "verdict": "chưa khác biệt rõ"
+        }
+      ]
+    },
+    "farm_id": {
+      "value": "fat_in",
+      "means": [
+        {
+          "level": "BA_VI",
+          "n": 293,
+          "mean": 3.4950459939,
+          "sd": 0.0971409794,
+          "ci_low": 3.4838768329,
+          "ci_high": 3.506215155
+        },
+        {
+          "level": "CU_CHI",
+          "n": 293,
+          "mean": 3.4178615243,
+          "sd": 0.096933301,
+          "ci_low": 3.4067162419,
+          "ci_high": 3.4290068067
+        },
+        {
+          "level": "LAM_DONG",
+          "n": 296,
+          "mean": 3.5460278174,
+          "sd": 0.0917051564,
+          "ci_low": 3.5355376745,
+          "ci_high": 3.5565179604
+        },
+        {
+          "level": "MOC_CHAU",
+          "n": 265,
+          "mean": 3.5774235402,
+          "sd": 0.0991544206,
+          "ci_low": 3.565430404,
+          "ci_high": 3.5894166763
+        },
+        {
+          "level": "NGHE_AN",
+          "n": 293,
+          "mean": 3.4457712043,
+          "sd": 0.0973300815,
+          "ci_low": 3.4345803005,
+          "ci_high": 3.4569621081
+        }
+      ],
+      "tukey": [
+        {
+          "level_a": "BA_VI",
+          "level_b": "CU_CHI",
+          "diff_b_minus_a": -0.0772,
+          "p_adj": 0.0,
+          "ci_low": -0.0989,
+          "ci_high": -0.0554,
+          "different": true,
+          "verdict": "khác biệt rõ"
+        },
+        {
+          "level_a": "BA_VI",
+          "level_b": "LAM_DONG",
+          "diff_b_minus_a": 0.051,
+          "p_adj": 0.0,
+          "ci_low": 0.0293,
+          "ci_high": 0.0727,
+          "different": true,
+          "verdict": "khác biệt rõ"
+        },
+        {
+          "level_a": "BA_VI",
+          "level_b": "MOC_CHAU",
+          "diff_b_minus_a": 0.0824,
+          "p_adj": 0.0,
+          "ci_low": 0.0601,
+          "ci_high": 0.1047,
+          "different": true,
+          "verdict": "khác biệt rõ"
+        },
+        {
+          "level_a": "BA_VI",
+          "level_b": "NGHE_AN",
+          "diff_b_minus_a": -0.0493,
+          "p_adj": 0.0,
+          "ci_low": -0.071,
+          "ci_high": -0.0275,
+          "different": true,
+          "verdict": "khác biệt rõ"
+        },
+        {
+          "level_a": "CU_CHI",
+          "level_b": "LAM_DONG",
+          "diff_b_minus_a": 0.1282,
+          "p_adj": 0.0,
+          "ci_low": 0.1065,
+          "ci_high": 0.1499,
+          "different": true,
+          "verdict": "khác biệt rõ"
+        },
+        {
+          "level_a": "CU_CHI",
+          "level_b": "MOC_CHAU",
+          "diff_b_minus_a": 0.1596,
+          "p_adj": 0.0,
+          "ci_low": 0.1372,
+          "ci_high": 0.1819,
+          "different": true,
+          "verdict": "khác biệt rõ"
+        },
+        {
+          "level_a": "CU_CHI",
+          "level_b": "NGHE_AN",
+          "diff_b_minus_a": 0.0279,
+          "p_adj": 0.0043,
+          "ci_low": 0.0062,
+          "ci_high": 0.0497,
+          "different": true,
+          "verdict": "khác biệt rõ"
+        },
+        {
+          "level_a": "LAM_DONG",
+          "level_b": "MOC_CHAU",
+          "diff_b_minus_a": 0.0314,
+          "p_adj": 0.0012,
+          "ci_low": 0.0091,
+          "ci_high": 0.0537,
+          "different": true,
+          "verdict": "khác biệt rõ"
+        },
+        {
+          "level_a": "LAM_DONG",
+          "level_b": "NGHE_AN",
+          "diff_b_minus_a": -0.1003,
+          "p_adj": 0.0,
+          "ci_low": -0.122,
+          "ci_high": -0.0786,
+          "different": true,
+          "verdict": "khác biệt rõ"
+        },
+        {
+          "level_a": "MOC_CHAU",
+          "level_b": "NGHE_AN",
+          "diff_b_minus_a": -0.1317,
+          "p_adj": 0.0,
+          "ci_low": -0.154,
+          "ci_high": -0.1093,
+          "different": true,
+          "verdict": "khác biệt rõ"
+        }
+      ]
+    }
+  },
+  "anova": [
+    {
+      "term": "C(line_id)",
+      "sum_sq": 156.358916808,
+      "df": 1.0,
+      "F": 60.2576066161,
+      "p_value": 0.0
+    },
+    {
+      "term": "C(shift_code)",
+      "sum_sq": 3.0309154817,
+      "df": 1.0,
+      "F": 1.168054349,
+      "p_value": 0.2799829783
+    },
+    {
+      "term": "C(sku_id)",
+      "sum_sq": 7.3727686359,
+      "df": 2.0,
+      "F": 1.4206589595,
+      "p_value": 0.2418943177
+    },
+    {
+      "term": "Residual",
+      "sum_sq": 3723.5970397739,
+      "df": 1435.0,
+      "F": null,
+      "p_value": null
+    }
+  ],
+  "ground_truth": {
+    "line_id": {
+      "LINE_UHT_2 − LINE_UHT_1": -0.8
+    },
+    "shift_code": "không khác biệt",
+    "sku_id": "không khác biệt",
+    "farm_id (fat_in)": {
+      "MOC_CHAU": 3.58,
+      "BA_VI": 3.5,
+      "NGHE_AN": 3.46,
+      "LAM_DONG": 3.54,
+      "CU_CHI": 3.42
+    }
+  },
+  "how_to_read": "Hai nhóm có KTC chồng nhau hoặc Tukey không bác bỏ: ghi 'chưa khác biệt rõ', không xếp hạng."
+}
