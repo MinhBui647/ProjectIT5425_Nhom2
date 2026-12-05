@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "34c7b35b42db45316281",
+  "position": {
+    "x": 24,
+    "y": 886,
+    "z": 240,
+    "width": 1552,
+    "height": 42,
+    "tabOrder": 240
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Nên tin đến đâu · Đèn theo dõi thiết bị và thứ tự kiểm QA trả lời hai câu hỏi khác nhau. Kết quả vi sinh do phòng thí nghiệm xác nhận.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#45606E"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

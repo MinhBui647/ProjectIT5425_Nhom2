@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "43e6c6fb0991c908a8bf",
+  "position": {
+    "x": 24,
+    "y": 885,
+    "z": 220,
+    "width": 1552,
+    "height": 42,
+    "tabOrder": 220
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Nên tin đến đâu · Trung vị độ béo 3,525% khi không nắng nóng và 3,473% khi nắng nóng. Quan hệ quan sát chưa chứng minh nguyên nhân.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#45606E"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

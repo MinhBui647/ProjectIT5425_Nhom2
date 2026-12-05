@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ec322ce846284b1f30b4",
+  "position": {
+    "x": 24,
+    "y": 881,
+    "z": 280,
+    "width": 1552,
+    "height": 53,
+    "tabOrder": 280
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Nguồn nội bộ: Storytelling_NguoiDungWeb.pdf (30/11/2026), Gold marts, models và reports/models, reports/spc. Bộ dữ liệu mô phỏng từ 01/01 đến 29/06/2025.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "12pt",
+                      "color": "#45606E"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "2102c5b1605010ca347a",
+  "position": {
+    "x": 24,
+    "y": 889,
+    "z": 210,
+    "width": 1552,
+    "height": 42,
+    "tabOrder": 210
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Nên tin đến đâu · Dữ liệu Gold không có đoạn mất thật. Nét ước tính chỉ để theo dõi. Kết quả ước tính không đủ làm bằng chứng tiệt trùng.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#45606E"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c26dc1bedabfe33f15bd",
+  "position": {
+    "x": 24,
+    "y": 890,
+    "z": 230,
+    "width": 1552,
+    "height": 42,
+    "tabOrder": 230
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Nên tin đến đâu · So sánh đã tính đến chất lượng sữa đầu vào. Dữ liệu quan sát chưa xác định nguyên nhân. GDT là giá sữa bột tham chiếu.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#45606E"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

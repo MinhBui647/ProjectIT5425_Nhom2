@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "25a30a82ec0907b99f04",
+  "position": {
+    "x": 24,
+    "y": 872,
+    "z": 210,
+    "width": 1552,
+    "height": 42,
+    "tabOrder": 210
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Nên tin đến đâu · Dòng mất UHT của lô 05/01 là kịch bản thử. Dùng kết quả vi sinh của phòng thí nghiệm để quyết định theo quy trình chất lượng.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#45606E"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

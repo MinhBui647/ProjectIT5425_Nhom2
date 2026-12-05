@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Smart Dairy - Storytelling"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f745d881-8e31-44d4-8e2b-aba7f7d9e42b"
+  }
+}
