@@ -1,0 +1,175 @@
+/// Kết quả correlation_spearman_pvalues từ reports/spc.
+table spc_correlation_spearman_pvalues
+	lineageTag: 5acc67e3-2bac-554a-89cc-07ea5d3a9de4
+
+	column feature_row
+		dataType: string
+		lineageTag: 2568dc6a-0c1f-5208-9f12-abeb04b2415a
+		summarizeBy: none
+		sourceColumn: feature_row
+
+	column duration_min
+		dataType: double
+		lineageTag: 236bbd1b-86f9-5714-af5b-a1eb6c6855cc
+		summarizeBy: none
+		sourceColumn: duration_min
+
+	column fat_in
+		dataType: double
+		lineageTag: c12c3b1b-4153-5aab-81fc-a54c8bd223b3
+		summarizeBy: none
+		sourceColumn: fat_in
+
+	column protein_in
+		dataType: double
+		lineageTag: a545c7dd-dfb1-58df-a27b-119f6edc06b4
+		summarizeBy: none
+		sourceColumn: protein_in
+
+	column acidity_sh
+		dataType: double
+		lineageTag: 4c71402c-d190-52ef-8b08-bdb78ebbb736
+		summarizeBy: none
+		sourceColumn: acidity_sh
+
+	column n_readings
+		dataType: double
+		lineageTag: b9c2ddf3-6440-5d30-988b-51c341640996
+		summarizeBy: none
+		sourceColumn: n_readings
+
+	column uht_temp_avg
+		dataType: double
+		lineageTag: 4a2c9f20-0e25-5bac-a59e-17d8fd07662e
+		summarizeBy: none
+		sourceColumn: uht_temp_avg
+
+	column uht_temp_std
+		dataType: double
+		lineageTag: 29ef73b9-1f0e-5744-893d-bbc364fbe3cb
+		summarizeBy: none
+		sourceColumn: uht_temp_std
+
+	column uht_temp_min
+		dataType: double
+		lineageTag: 0afd3c9e-4d42-5861-8050-f56fd22bab8c
+		summarizeBy: none
+		sourceColumn: uht_temp_min
+
+	column uht_temp_max
+		dataType: double
+		lineageTag: d785d50b-a99c-56f4-a4db-ab5f51091b9d
+		summarizeBy: none
+		sourceColumn: uht_temp_max
+
+	column flow_rate_avg
+		dataType: double
+		lineageTag: ef31b4fa-c810-54ca-a392-def38a798338
+		summarizeBy: none
+		sourceColumn: flow_rate_avg
+
+	column power_kwh
+		dataType: double
+		lineageTag: a644940f-66cb-575b-8e91-5f12219d9eea
+		summarizeBy: none
+		sourceColumn: power_kwh
+
+	column n_anomalies
+		dataType: double
+		lineageTag: 4b0d2973-8283-55d5-8a6b-410e9e2996ce
+		summarizeBy: none
+		sourceColumn: n_anomalies
+
+	column day_of_week
+		dataType: double
+		lineageTag: 2d5a604e-582d-57b8-97c5-c06e8bb76312
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+	column temperature_avg_c
+		dataType: double
+		lineageTag: 13fe76cb-c9a2-5ee3-afe2-4fcd990dee17
+		summarizeBy: none
+		sourceColumn: temperature_avg_c
+
+	column humidity_avg_pct
+		dataType: double
+		lineageTag: fc8cde59-97c6-5897-a3a4-0aff0f5db209
+		summarizeBy: none
+		sourceColumn: humidity_avg_pct
+
+	column thi_index
+		dataType: double
+		lineageTag: 976cfbc8-0815-5ce3-abfe-a3d4fdefbbfd
+		summarizeBy: none
+		sourceColumn: thi_index
+
+	column is_heat_stress
+		dataType: double
+		lineageTag: a82b5f28-0842-5f84-ade4-104ac316681d
+		summarizeBy: none
+		sourceColumn: is_heat_stress
+
+	column gdt_wmp_usd
+		dataType: double
+		lineageTag: 73963166-120d-5c1e-9ec4-423f6ea45493
+		summarizeBy: none
+		sourceColumn: gdt_wmp_usd
+
+	column gdt_smp_usd
+		dataType: double
+		lineageTag: a7590c25-57fb-5003-93e7-c58016fc02ac
+		summarizeBy: none
+		sourceColumn: gdt_smp_usd
+
+	column fao_dairy_index
+		dataType: double
+		lineageTag: cc0e1592-9d64-5a85-be4b-5e801653e4cd
+		summarizeBy: none
+		sourceColumn: fao_dairy_index
+
+	column preheat_temp_avg
+		dataType: double
+		lineageTag: 94e34fc0-6abc-59bc-bc7e-460b2086ee9e
+		summarizeBy: none
+		sourceColumn: preheat_temp_avg
+
+	column homo_press1_avg
+		dataType: double
+		lineageTag: a269cd5a-f9ca-5a0f-a177-e45ff1e4307a
+		summarizeBy: none
+		sourceColumn: homo_press1_avg
+
+	column homo_press2_avg
+		dataType: double
+		lineageTag: 4f8bfda1-5a6b-5268-a74c-6b1836fca7e6
+		summarizeBy: none
+		sourceColumn: homo_press2_avg
+
+	column conductivity_avg
+		dataType: double
+		lineageTag: 2f1ae144-048a-51c4-8a66-a5b0999328e4
+		summarizeBy: none
+		sourceColumn: conductivity_avg
+
+	partition spc_correlation_spearman_pvalues = m
+		mode: import
+		queryGroup: SPC
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/spc/correlation_spearman_pvalues.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Named = Table.RenameColumns(Headers, {{Table.ColumnNames(Headers){0}, "feature_row"}}),
+				    Normalized = Table.TransformColumns(Named, {{"duration_min", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"fat_in", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"protein_in", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"acidity_sh", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"n_readings", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"uht_temp_avg", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"uht_temp_std", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"uht_temp_min", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"uht_temp_max", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"flow_rate_avg", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"power_kwh", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"n_anomalies", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"day_of_week", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"temperature_avg_c", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"humidity_avg_pct", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"thi_index", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"is_heat_stress", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"gdt_wmp_usd", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"gdt_smp_usd", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"fao_dairy_index", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"preheat_temp_avg", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"homo_press1_avg", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"homo_press2_avg", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"conductivity_avg", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}}),
+				    Typed = Table.TransformColumnTypes(Normalized, {{"feature_row", type text}, {"duration_min", type number}, {"fat_in", type number}, {"protein_in", type number}, {"acidity_sh", type number}, {"n_readings", type number}, {"uht_temp_avg", type number}, {"uht_temp_std", type number}, {"uht_temp_min", type number}, {"uht_temp_max", type number}, {"flow_rate_avg", type number}, {"power_kwh", type number}, {"n_anomalies", type number}, {"day_of_week", type number}, {"temperature_avg_c", type number}, {"humidity_avg_pct", type number}, {"thi_index", type number}, {"is_heat_stress", type number}, {"gdt_wmp_usd", type number}, {"gdt_smp_usd", type number}, {"fao_dairy_index", type number}, {"preheat_temp_avg", type number}, {"homo_press1_avg", type number}, {"homo_press2_avg", type number}, {"conductivity_avg", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/spc/correlation_spearman_pvalues.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả correlation_spearman_pvalues từ reports/spc.
+

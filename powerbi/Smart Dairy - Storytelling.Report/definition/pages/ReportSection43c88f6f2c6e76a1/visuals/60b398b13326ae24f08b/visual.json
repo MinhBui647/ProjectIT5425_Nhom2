@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "60b398b13326ae24f08b",
   "position": {
-    "x": 24,
-    "y": 602,
-    "z": 190,
-    "height": 241,
+    "x": 24.285714285714288,
+    "y": 782.85714285714289,
+    "z": 19000,
+    "height": 336,
     "width": 1552,
-    "tabOrder": 190
+    "tabOrder": 18000
   },
   "visual": {
     "visualType": "tableEx",
@@ -125,7 +125,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E4EDF1'"
+                      "Value": "'#E8F1F7'"
                     }
                   }
                 }
@@ -149,7 +149,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#163850'"
                     }
                   }
                 }
@@ -160,7 +160,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#123042'"
+                      "Value": "'#E3F3FC'"
                     }
                   }
                 }
@@ -169,11 +169,32 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11.0D"
+                  "Value": "12.0D"
                 }
               }
             },
             "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "bold": {
               "expr": {
                 "Literal": {
                   "Value": "true"
@@ -191,7 +212,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#112C3C'"
+                      "Value": "'#163850'"
                     }
                   }
                 }
@@ -211,7 +232,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11.0D"
+                  "Value": "12.0D"
                 }
               }
             },
@@ -219,6 +240,13 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -388,7 +416,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#CDDCE4'"
+                      "Value": "'#D6E7F2'"
                     }
                   }
                 }
@@ -397,7 +425,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "9.0D"
+                  "Value": "15.0D"
                 }
               }
             }
@@ -440,7 +468,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#112C3C'"
+                      "Value": "'#163850'"
                     }
                   }
                 }
@@ -449,7 +477,38 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#567B93'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87.0D"
                 }
               }
             }

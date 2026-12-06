@@ -1,0 +1,133 @@
+/// Kết quả defect_cv_folds từ reports/models.
+table defect_cv_folds
+	lineageTag: 0cc824ce-cdea-5b50-bab0-d5cf43881eab
+
+	column seed
+		dataType: int64
+		lineageTag: a593d6da-ac48-5dc7-829d-95ec18697b65
+		summarizeBy: none
+		sourceColumn: seed
+
+	column fold
+		dataType: int64
+		lineageTag: a8816291-2143-5518-8779-4896aaaccfff
+		summarizeBy: none
+		sourceColumn: fold
+
+	column C
+		dataType: double
+		lineageTag: f39ad97c-eea4-5ce5-a24c-5107c1678c40
+		summarizeBy: none
+		sourceColumn: C
+
+	column n_test
+		dataType: int64
+		lineageTag: 47fa2b60-35e4-5e78-b6a5-d09b036c4663
+		summarizeBy: none
+		sourceColumn: n_test
+
+	column defects_test
+		dataType: int64
+		lineageTag: 441b5ac6-1b43-5732-a791-4f127bf72c6a
+		summarizeBy: none
+		sourceColumn: defects_test
+
+	column uht_temp_avg
+		dataType: boolean
+		lineageTag: 4c63b657-9309-59be-96a2-d2c85882b87c
+		summarizeBy: none
+		sourceColumn: uht_temp_avg
+
+	column uht_temp_std
+		dataType: boolean
+		lineageTag: b1439009-d62f-5855-9967-3742877089a9
+		summarizeBy: none
+		sourceColumn: uht_temp_std
+
+	column uht_temp_min
+		dataType: boolean
+		lineageTag: 44970076-6371-5564-88c2-dc02749f22b7
+		summarizeBy: none
+		sourceColumn: uht_temp_min
+
+	column uht_temp_max
+		dataType: boolean
+		lineageTag: 40499a4d-06ca-5603-8569-665752ebf5d0
+		summarizeBy: none
+		sourceColumn: uht_temp_max
+
+	column flow_rate_avg
+		dataType: boolean
+		lineageTag: 1dbedc02-a821-557f-92f0-f3a099fb1382
+		summarizeBy: none
+		sourceColumn: flow_rate_avg
+
+	column power_kwh
+		dataType: boolean
+		lineageTag: 38c58741-770f-590b-8455-6d11f53a518c
+		summarizeBy: none
+		sourceColumn: power_kwh
+
+	column homo_press1_avg
+		dataType: boolean
+		lineageTag: 99410812-58c7-547d-97db-53d2900d3104
+		summarizeBy: none
+		sourceColumn: homo_press1_avg
+
+	column n_anomalies
+		dataType: boolean
+		lineageTag: 7fbd3366-ceff-51b7-aaad-90784aa97e58
+		summarizeBy: none
+		sourceColumn: n_anomalies
+
+	column fat_in
+		dataType: boolean
+		lineageTag: a9aeaced-632f-5225-8af6-09ab59439c23
+		summarizeBy: none
+		sourceColumn: fat_in
+
+	column protein_in
+		dataType: boolean
+		lineageTag: c1bf1de9-dc76-558c-b6bc-aa37b65293ea
+		summarizeBy: none
+		sourceColumn: protein_in
+
+	column acidity_sh
+		dataType: boolean
+		lineageTag: 0a2da3a9-282f-57ed-9505-2785409a444e
+		summarizeBy: none
+		sourceColumn: acidity_sh
+
+	column thi_index
+		dataType: boolean
+		lineageTag: 54c21179-82d4-5a85-8baa-694e2b89b448
+		summarizeBy: none
+		sourceColumn: thi_index
+
+	column humidity_avg_pct
+		dataType: boolean
+		lineageTag: 58be03af-9816-50c1-889c-e344c70eb802
+		summarizeBy: none
+		sourceColumn: humidity_avg_pct
+
+	partition defect_cv_folds = m
+		mode: import
+		queryGroup: 'Kết quả mô hình'
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/models/defect_cv_folds.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Normalized = Table.TransformColumns(Headers, {{"seed", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"fold", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"C", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"n_test", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"defects_test", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}}),
+				    Flags = Table.TransformColumns(Normalized, {{"uht_temp_avg", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"uht_temp_std", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"uht_temp_min", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"uht_temp_max", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"flow_rate_avg", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"power_kwh", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"homo_press1_avg", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"n_anomalies", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"fat_in", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"protein_in", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"acidity_sh", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"thi_index", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"humidity_avg_pct", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}}),
+				    Typed = Table.TransformColumnTypes(Flags, {{"seed", Int64.Type}, {"fold", Int64.Type}, {"C", type number}, {"n_test", Int64.Type}, {"defects_test", Int64.Type}, {"uht_temp_avg", type logical}, {"uht_temp_std", type logical}, {"uht_temp_min", type logical}, {"uht_temp_max", type logical}, {"flow_rate_avg", type logical}, {"power_kwh", type logical}, {"homo_press1_avg", type logical}, {"n_anomalies", type logical}, {"fat_in", type logical}, {"protein_in", type logical}, {"acidity_sh", type logical}, {"thi_index", type logical}, {"humidity_avg_pct", type logical}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/models/defect_cv_folds.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả defect_cv_folds từ reports/models.
+

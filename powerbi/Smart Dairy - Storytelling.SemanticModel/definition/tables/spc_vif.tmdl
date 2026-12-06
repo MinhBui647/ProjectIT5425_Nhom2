@@ -1,0 +1,54 @@
+/// Kết quả vif từ reports/spc.
+table spc_vif
+	lineageTag: b6b60c5f-2fd4-590f-938e-004269bf604f
+
+	column feature
+		dataType: string
+		lineageTag: e18436f1-3626-5d8e-a501-4a91c93f074d
+		summarizeBy: none
+		sourceColumn: feature
+
+	column vif_initial
+		dataType: double
+		lineageTag: dd9d6ac4-fe64-5bcd-bace-dff0e83b4232
+		summarizeBy: none
+		sourceColumn: vif_initial
+
+	column vif_final
+		dataType: double
+		lineageTag: 6d81b009-8fd6-5cad-9f40-11ef10e4a133
+		summarizeBy: none
+		sourceColumn: vif_final
+
+	column status
+		dataType: string
+		lineageTag: b73dca03-493d-5f1a-9bf6-7b826819c9c6
+		summarizeBy: none
+		sourceColumn: status
+
+	column reason
+		dataType: string
+		lineageTag: 93e350a0-0861-5e54-ab46-6186d0450e8d
+		summarizeBy: none
+		sourceColumn: reason
+
+	partition spc_vif = m
+		mode: import
+		queryGroup: SPC
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/spc/vif.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Normalized = Table.TransformColumns(Headers, {{"vif_initial", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"vif_final", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}}),
+				    Typed = Table.TransformColumnTypes(Normalized, {{"feature", type text}, {"vif_initial", type number}, {"vif_final", type number}, {"status", type text}, {"reason", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/spc/vif.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả vif từ reports/spc.
+

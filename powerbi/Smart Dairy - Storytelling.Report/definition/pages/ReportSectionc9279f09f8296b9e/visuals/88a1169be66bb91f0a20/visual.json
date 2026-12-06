@@ -2,69 +2,333 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "88a1169be66bb91f0a20",
   "position": {
-    "x": 24,
-    "y": 594,
-    "z": 190,
-    "width": 770,
-    "height": 248,
-    "tabOrder": 190
+    "x": 24.285714285714288,
+    "y": 1065.7142857142858,
+    "z": 20000,
+    "height": 335.71428571428572,
+    "width": 775.71428571428578,
+    "tabOrder": 19000
   },
   "visual": {
-    "visualType": "image",
-    "drillFilterOtherVisuals": true,
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Nhóm thu hồi"
+                    }
+                  },
+                  "Property": "Tên nhóm"
+                }
+              },
+              "queryRef": "Nhóm thu hồi.Tên nhóm",
+              "nativeQueryRef": "Nhóm",
+              "active": true,
+              "displayName": "Nhóm"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lô"
+                    }
+                  },
+                  "Property": "Dải thu hồi theo nhóm"
+                }
+              },
+              "queryRef": "Lô.Dải thu hồi theo nhóm",
+              "nativeQueryRef": "Khoảng 95%",
+              "active": true,
+              "displayName": "Khoảng 95%"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lô"
+                    }
+                  },
+                  "Property": "Trung tâm thu hồi theo nhóm"
+                }
+              },
+              "queryRef": "Lô.Trung tâm thu hồi theo nhóm",
+              "nativeQueryRef": "Trung bình",
+              "active": true,
+              "displayName": "Trung bình"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lô"
+                    }
+                  },
+                  "Property": "Khoảng 95% theo nhóm"
+                }
+              },
+              "queryRef": "Lô.Khoảng 95% theo nhóm",
+              "nativeQueryRef": "Cận 95%",
+              "active": true,
+              "displayName": "Cận 95%"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Lô"
+                  }
+                },
+                "Property": "Khoảng 95% theo nhóm"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
     "objects": {
-      "general": [
+      "grid": [
         {
           "properties": {
-            "imageUrl": {
+            "gridHorizontal": {
               "expr": {
-                "ResourcePackageItem": {
-                  "PackageName": "RegisteredResources",
-                  "PackageType": 1,
-                  "ItemName": "YieldGroups.png"
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E8F1F7'"
+                    }
+                  }
+                }
+              }
+            },
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            },
+            "imageHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "23D"
+                }
+              }
+            },
+            "imageWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "172D"
                 }
               }
             }
           }
         }
       ],
-      "image": [
+      "columnHeaders": [
         {
           "properties": {
-            "sourceFile": {
-              "image": {
-                "name": {
+            "fontColor": {
+              "solid": {
+                "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'YieldGroups.png'"
-                    }
-                  }
-                },
-                "url": {
-                  "expr": {
-                    "ResourcePackageItem": {
-                      "PackageName": "RegisteredResources",
-                      "PackageType": 1,
-                      "ItemName": "YieldGroups.png"
-                    }
-                  }
-                },
-                "scaling": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'Fit'"
+                      "Value": "'#163850'"
                     }
                   }
                 }
               }
             },
-            "fit": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E3F3FC'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "'Fit'"
+                  "Value": "12.0D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163850'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12.0D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {}
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "170D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Nhóm thu hồi.Tên nhóm"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "277.0879004313519D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Lô.Dải thu hồi theo nhóm"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "125D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Lô.Trung tâm thu hồi theo nhóm"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "164.31898123321284D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Lô.Khoảng 95% theo nhóm"
           }
         }
       ]
@@ -129,7 +393,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#CDDCE4'"
+                      "Value": "'#D6E7F2'"
                     }
                   }
                 }
@@ -138,7 +402,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "9.0D"
+                  "Value": "15.0D"
                 }
               }
             }
@@ -158,7 +422,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chênh lệch thu hồi sau khi tính đến chất lượng sữa'"
+                  "Value": "'Chênh lệch thu hồi theo nhóm (điểm %)'"
                 }
               }
             },
@@ -181,7 +445,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#112C3C'"
+                      "Value": "'#163850'"
                     }
                   }
                 }
@@ -190,26 +454,45 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
+                  "Value": "'center'"
                 }
               }
             }
           }
         }
       ],
-      "general": [
+      "dropShadow": [
         {
           "properties": {
-            "altText": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chênh lệch phần dư và khoảng tin cậy 95% cho hai dây chuyền, hai ca và ba sản phẩm.'"
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#567B93'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87.0D"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

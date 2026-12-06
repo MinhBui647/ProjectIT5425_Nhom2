@@ -1,0 +1,41 @@
+/// Danh mục dây chuyền.
+table dim_line
+	lineageTag: 9a1d92a3-fe2c-54e1-8cef-4321fdcbaf36
+
+	column line_key
+		dataType: int64
+		lineageTag: d3f1bb81-3036-5d24-9a13-e55c418cdca5
+		summarizeBy: none
+		sourceColumn: line_key
+
+	column line_id
+		dataType: string
+		lineageTag: f56c18cf-1c15-51a5-9355-22151f9406cf
+		summarizeBy: none
+		sourceColumn: line_id
+
+	column 'Dây chuyền'
+		dataType: string
+		lineageTag: 9f425592-e648-58c1-8a04-baf2103c2aad
+		summarizeBy: none
+		sourceColumn: Dây chuyền
+
+	partition dim_line = m
+		mode: import
+		queryGroup: Gold
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DuongDanDuAn & "data/03_gold_marts/dim_line.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"line_key", Int64.Type}, {"line_id", type text}}, "en-US"),
+				    Labels = Table.AddColumn(Typed, "Dây chuyền", each if [line_id]="LINE_UHT_1" then "Dây chuyền 1" else if [line_id]="LINE_UHT_2" then "Dây chuyền 2" else [line_id], type text)
+				in
+				    Labels
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = data/03_gold_marts/dim_line.parquet
+
+	annotation 'SmartDairy.Notes' = Danh mục dây chuyền.
+

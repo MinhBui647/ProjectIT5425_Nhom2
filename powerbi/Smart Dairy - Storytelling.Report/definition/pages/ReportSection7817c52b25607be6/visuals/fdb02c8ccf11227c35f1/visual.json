@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "fdb02c8ccf11227c35f1",
   "position": {
-    "x": 24,
-    "y": 572,
-    "z": 200,
-    "height": 163,
-    "width": 760,
-    "tabOrder": 200
+    "x": 26.666782924107142,
+    "y": 794.76187569754484,
+    "z": 21000,
+    "height": 308.57142857142861,
+    "width": 828.57142857142867,
+    "tabOrder": 21000
   },
   "visual": {
     "visualType": "lineStackedColumnComboChart",
@@ -52,7 +52,8 @@
               },
               "queryRef": "Average(Phút máy.Dưới ngưỡng)",
               "nativeQueryRef": "Dưới ngưỡng",
-              "active": true
+              "active": true,
+              "displayName": "Dưới ngưỡng"
             },
             {
               "field": {
@@ -72,7 +73,8 @@
               },
               "queryRef": "Average(Phút máy.Vượt ngưỡng)",
               "nativeQueryRef": "Vượt ngưỡng",
-              "active": true
+              "active": true,
+              "displayName": "Vượt ngưỡng"
             }
           ]
         },
@@ -96,7 +98,8 @@
               },
               "queryRef": "Average(Phút máy.Ngưỡng)",
               "nativeQueryRef": "Ngưỡng",
-              "active": true
+              "active": true,
+              "displayName": "Ngưỡng cảnh báo"
             }
           ]
         }
@@ -140,7 +143,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
                 }
               }
             }
@@ -160,7 +163,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
                 }
               }
             },
@@ -187,7 +190,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
                 }
               }
             },
@@ -209,7 +212,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#28688A'"
+                      "Value": "'#207BB4'"
                     }
                   }
                 }
@@ -248,6 +251,36 @@
                       "Value": "'#B85412'"
                     }
                   }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Average(Phút máy.Ngưỡng)"
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2.0D"
+                }
+              }
+            },
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dashed'"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -318,7 +351,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#CDDCE4'"
+                      "Value": "'#D6E7F2'"
                     }
                   }
                 }
@@ -327,7 +360,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "9.0D"
+                  "Value": "15.0D"
                 }
               }
             }
@@ -347,7 +380,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Phút vượt ngưỡng hiện bằng cột đỏ'"
+                  "Value": "'Điểm bất thường của 7 cảm biến theo phút'"
                 }
               }
             },
@@ -370,7 +403,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#112C3C'"
+                      "Value": "'#163850'"
                     }
                   }
                 }
@@ -379,7 +412,38 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#567B93'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87.0D"
                 }
               }
             }
@@ -388,5 +452,58 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a0a9b4cc656c8bc468fd",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Phút máy"
+              }
+            },
+            "Property": "Hiện một lô theo phút"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "s",
+              "Entity": "Phút máy",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 0,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "s"
+                        }
+                      },
+                      "Property": "Hiện một lô theo phút"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "1L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
   }
 }

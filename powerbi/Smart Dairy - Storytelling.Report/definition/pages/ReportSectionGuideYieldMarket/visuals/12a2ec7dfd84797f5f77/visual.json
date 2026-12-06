@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "12a2ec7dfd84797f5f77",
+  "position": {
+    "x": 42,
+    "y": 730,
+    "z": 18000,
+    "height": 146,
+    "width": 732,
+    "tabOrder": 18000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "THI kết hợp nóng và ẩm. Dữ liệu Gold đánh dấu ngày có giờ vượt THI 72. Trung vị là giá trị ở giữa, dùng để so sánh độ béo giữa hai nhóm ngày theo trang trại.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "15pt",
+                      "fontWeight": "normal",
+                      "color": "#183B53"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

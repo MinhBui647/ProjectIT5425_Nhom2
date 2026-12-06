@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "eece6e9db9e884611f08",
   "position": {
-    "x": 24,
-    "y": 368,
-    "z": 180,
-    "height": 180,
-    "width": 1552,
-    "tabOrder": 180
+    "x": 26.190534319196431,
+    "y": 449.52383858816967,
+    "z": 19000,
+    "height": 260,
+    "width": 987.14285714285722,
+    "tabOrder": 19000
   },
   "visual": {
     "visualType": "tableEx",
@@ -53,36 +53,6 @@
                       "Entity": "Lô"
                     }
                   },
-                  "Property": "Dây chuyền"
-                }
-              },
-              "queryRef": "Lô.Dây chuyền",
-              "nativeQueryRef": "Dây chuyền",
-              "active": true
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Lô"
-                    }
-                  },
-                  "Property": "Trang trại"
-                }
-              },
-              "queryRef": "Lô.Trang trại",
-              "nativeQueryRef": "Trang trại",
-              "active": true
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Lô"
-                    }
-                  },
                   "Property": "Ca"
                 }
               },
@@ -103,51 +73,6 @@
               },
               "queryRef": "Lô.Sản phẩm",
               "nativeQueryRef": "Sản phẩm",
-              "active": true
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Lô"
-                    }
-                  },
-                  "Property": "Độ béo (%)"
-                }
-              },
-              "queryRef": "Lô.Độ béo (%)",
-              "nativeQueryRef": "Độ béo (%)",
-              "active": true
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Lô"
-                    }
-                  },
-                  "Property": "Đạm (%)"
-                }
-              },
-              "queryRef": "Lô.Đạm (%)",
-              "nativeQueryRef": "Đạm (%)",
-              "active": true
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Lô"
-                    }
-                  },
-                  "Property": "Độ chua (°SH)"
-                }
-              },
-              "queryRef": "Lô.Độ chua (°SH)",
-              "nativeQueryRef": "Độ chua (°SH)",
               "active": true
             },
             {
@@ -179,24 +104,26 @@
               "queryRef": "Lô.Thu hồi theo sữa vào",
               "nativeQueryRef": "Thu hồi theo sữa vào",
               "active": true
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Lô"
-                    }
-                  },
-                  "Property": "Sữa vào (lít)"
-                }
-              },
-              "queryRef": "Lô.Sữa vào (lít)",
-              "nativeQueryRef": "Sữa vào (lít)",
-              "active": true
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Lô"
+                  }
+                },
+                "Property": "Ca"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "objects": {
@@ -215,7 +142,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E4EDF1'"
+                      "Value": "'#E8F1F7'"
                     }
                   }
                 }
@@ -239,7 +166,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#163850'"
                     }
                   }
                 }
@@ -250,7 +177,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#123042'"
+                      "Value": "'#E3F3FC'"
                     }
                   }
                 }
@@ -259,11 +186,32 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11.0D"
+                  "Value": "12.0D"
                 }
               }
             },
             "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "bold": {
               "expr": {
                 "Literal": {
                   "Value": "true"
@@ -281,7 +229,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#112C3C'"
+                      "Value": "'#163850'"
                     }
                   }
                 }
@@ -301,7 +249,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11.0D"
+                  "Value": "12.0D"
                 }
               }
             },
@@ -309,6 +257,13 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -337,7 +292,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "209.0D"
+                  "Value": "260.4285703557926D"
                 }
               }
             }
@@ -351,7 +306,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "116.0D"
+                  "Value": "148.85714409202026D"
                 }
               }
             }
@@ -393,7 +348,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "83.0D"
+                  "Value": "123.0717697084452D"
                 }
               }
             }
@@ -407,7 +362,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "120.0D"
+                  "Value": "182.85714285714286D"
                 }
               }
             }
@@ -562,7 +517,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#CDDCE4'"
+                      "Value": "'#D6E7F2'"
                     }
                   }
                 }
@@ -571,7 +526,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "9.0D"
+                  "Value": "15.0D"
                 }
               }
             }
@@ -591,7 +546,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Thông tin lô và sữa đầu vào'"
+                  "Value": "'Lô sản xuất'"
                 }
               }
             },
@@ -614,7 +569,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#112C3C'"
+                      "Value": "'#163850'"
                     }
                   }
                 }
@@ -623,7 +578,38 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#567B93'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87.0D"
                 }
               }
             }

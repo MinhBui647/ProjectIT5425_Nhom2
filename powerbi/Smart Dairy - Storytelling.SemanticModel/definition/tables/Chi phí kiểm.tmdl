@@ -1,0 +1,28 @@
+table 'Chi phí kiểm'
+	lineageTag: aacc7643-d157-41f7-8c05-5bb8959e02e4
+
+	column USD/lô
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3d798cdb-bffb-43a4-ac24-61f15b264724
+		summarizeBy: none
+		sourceColumn: USD/lô
+
+	partition 'Chi phí kiểm' = m
+		mode: import
+		source =
+				let
+				    Encoded = Text.Combine({
+				        "JY6xFYQwDMX6LIO/DXekZwMeWzAeG7AYX0khV5Lt6zyW+31aNEW0NGVWs5mf+Zvd9BiOB6ZQhStkYQtd+CJQnxs9xm6KpEiKpEiKpEiK7PO+B0WNdyiKoiiKoiiKovr8NtoH"
+				    }),
+				    Bytes = Binary.Decompress(Binary.FromText(Encoded, BinaryEncoding.Base64), Compression.Deflate),
+				    Data = Csv.Document(Bytes, [Delimiter=",", Columns=1, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Data, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"USD/lô", Int64.Type}}, "en-US")
+				in
+				    Table.Distinct(Table.Combine({Typed, Table.TransformColumnTypes(Table.FromList({0..10000}, Splitter.SplitByNothing(), {"USD/lô"}), {{"USD/lô", Int64.Type}})}))
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

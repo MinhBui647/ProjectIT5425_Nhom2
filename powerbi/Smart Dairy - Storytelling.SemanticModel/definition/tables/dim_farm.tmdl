@@ -1,0 +1,76 @@
+/// Danh mục trang trại và tọa độ.
+table dim_farm
+	lineageTag: 4a090f92-b958-5d03-8c75-db5f6e288823
+
+	column farm_key
+		dataType: int64
+		lineageTag: 5b18d5c9-9491-5f43-9ddd-e76f23884a59
+		summarizeBy: none
+		sourceColumn: farm_key
+
+	column farm_id
+		dataType: string
+		lineageTag: de2262c2-6405-50c3-9f8f-c3ba50db4524
+		summarizeBy: none
+		sourceColumn: farm_id
+
+	column farm_name
+		dataType: string
+		lineageTag: 2e3e1eb2-5872-5daa-920f-9ddf48a5dd3f
+		summarizeBy: none
+		sourceColumn: farm_name
+
+	column latitude
+		dataType: double
+		lineageTag: 49970813-2535-5fcc-9e77-41971419e8ec
+		summarizeBy: none
+		sourceColumn: latitude
+
+	column longitude
+		dataType: double
+		lineageTag: 2c75efd4-664f-599c-80b4-3b835766c708
+		summarizeBy: none
+		sourceColumn: longitude
+
+	column valid_from
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: df84a72c-2737-59f0-84de-63d36f6a6229
+		summarizeBy: none
+		sourceColumn: valid_from
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column valid_to
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 84362ce9-5284-51dd-8d0b-d6375249ec13
+		summarizeBy: none
+		sourceColumn: valid_to
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_current
+		dataType: int64
+		lineageTag: ff988c0f-496a-592c-83e3-f119fda03906
+		summarizeBy: none
+		sourceColumn: is_current
+
+	partition dim_farm = m
+		mode: import
+		queryGroup: Gold
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DuongDanDuAn & "data/03_gold_marts/dim_farm.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"farm_key", Int64.Type}, {"farm_id", type text}, {"farm_name", type text}, {"latitude", type number}, {"longitude", type number}, {"valid_from", type date}, {"valid_to", type date}, {"is_current", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = data/03_gold_marts/dim_farm.parquet
+
+	annotation 'SmartDairy.Notes' = Danh mục trang trại và tọa độ.
+

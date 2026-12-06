@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c186d1b1de614cef95a7",
+  "position": {
+    "x": 826,
+    "y": 268,
+    "z": 26000,
+    "height": 146,
+    "width": 732,
+    "tabOrder": 26000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Đường cam lấy từ tháng chuẩn. Giới hạn dưới khoảng 90,9% cho dây chuyền 1 và 90,0% cho dây chuyền 2. Chấm đỏ giúp chọn lô cần xem lại.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "15pt",
+                      "fontWeight": "normal",
+                      "color": "#183B53"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

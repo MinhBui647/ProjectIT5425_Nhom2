@@ -1,0 +1,107 @@
+/// Một dòng mỗi lần kiểm tra chất lượng dữ liệu.
+table dq_runs
+	lineageTag: 6246cf3f-3a97-5eda-a35c-d357feef64b4
+
+	column run_id
+		dataType: string
+		lineageTag: 4647869c-1069-566c-bbba-17f37e6ebfc5
+		summarizeBy: none
+		sourceColumn: run_id
+
+	column source_table
+		dataType: string
+		lineageTag: d468b8ef-1219-5fbe-887e-f0a0145e4a2c
+		summarizeBy: none
+		sourceColumn: source_table
+
+	column contract_version
+		dataType: string
+		lineageTag: 95741477-b853-59df-a688-14250d5813fd
+		summarizeBy: none
+		sourceColumn: contract_version
+
+	column started_at_utc
+		dataType: dateTime
+		formatString: dd/MM/yyyy HH:mm
+		lineageTag: c382c548-8078-54c7-88b1-a88024517b8d
+		summarizeBy: none
+		sourceColumn: started_at_utc
+
+	column finished_at_utc
+		dataType: dateTime
+		formatString: dd/MM/yyyy HH:mm
+		lineageTag: 51922bab-cfe1-55ab-8e6d-dd818b10a80f
+		summarizeBy: none
+		sourceColumn: finished_at_utc
+
+	column total_rows
+		dataType: int64
+		lineageTag: 090a8831-6889-559a-a0e3-f2fdee90dfbd
+		summarizeBy: none
+		sourceColumn: total_rows
+
+	column valid_rows
+		dataType: int64
+		lineageTag: daca7c20-f631-5fb5-ae4d-d9588b74375c
+		summarizeBy: none
+		sourceColumn: valid_rows
+
+	column rejected_rows
+		dataType: int64
+		lineageTag: 50e9e543-2dcf-5175-a011-980670b47745
+		summarizeBy: none
+		sourceColumn: rejected_rows
+
+	column error_ratio
+		dataType: double
+		lineageTag: 95c6a91a-b758-5510-87cb-7445ca4343d4
+		summarizeBy: none
+		sourceColumn: error_ratio
+
+	column status
+		dataType: string
+		lineageTag: 4c7052e0-9ac2-5368-8391-4b3ca1a8387e
+		summarizeBy: none
+		sourceColumn: status
+
+	column reason
+		dataType: string
+		lineageTag: ca938a06-7a04-597a-9e80-09c8badfb37f
+		summarizeBy: none
+		sourceColumn: reason
+
+	column hard_failure_count
+		dataType: int64
+		lineageTag: 9c842e46-a5de-5eb4-b263-d5dc67030fed
+		summarizeBy: none
+		sourceColumn: hard_failure_count
+
+	partition dq_runs = m
+		mode: import
+		queryGroup: 'Chất lượng dữ liệu'
+		source =
+				let
+				    Rows = List.Transform(dq_summary_json[document], (d) =>
+				        let Counts = Record.FieldOrDefault(d, "counts", []),
+				            Decision = Record.FieldOrDefault(d, "decision", [])
+				        in [run_id=Record.FieldOrDefault(d,"run_id"),source_table=Record.FieldOrDefault(d,"table_name"),
+				            contract_version=Record.FieldOrDefault(d,"contract_version"),
+				            started_at_utc=try DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTimeZone.FromText(d[started_at]),0)) otherwise null,
+				            finished_at_utc=try DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTimeZone.FromText(d[finished_at]),0)) otherwise null,
+				            total_rows=Record.FieldOrDefault(Counts,"total"),valid_rows=Record.FieldOrDefault(Counts,"valid"),
+				            rejected_rows=Record.FieldOrDefault(Counts,"rejected"),error_ratio=Record.FieldOrDefault(d,"error_ratio"),
+				            status=Record.FieldOrDefault(Decision,"status"),reason=Record.FieldOrDefault(Decision,"reason"),
+				            hard_failure_count=Record.FieldOrDefault(Decision,"hard_failure_count")]),
+				    Data = Table.FromRecords(Rows, {"run_id", "source_table", "contract_version", "started_at_utc", "finished_at_utc", "total_rows", "valid_rows", "rejected_rows", "error_ratio", "status", "reason", "hard_failure_count"}, MissingField.UseNull),
+				    Typed = Table.TransformColumnTypes(Data, {{"run_id", type text}, {"source_table", type text}, {"contract_version", type text}, {"started_at_utc", type datetime}, {"finished_at_utc", type datetime}, {"total_rows", Int64.Type}, {"valid_rows", Int64.Type}, {"rejected_rows", Int64.Type}, {"error_ratio", type number}, {"status", type text}, {"reason", type text}, {"hard_failure_count", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/data_quality
+
+	annotation 'SmartDairy.Notes' = Một dòng mỗi lần kiểm tra chất lượng dữ liệu.
+

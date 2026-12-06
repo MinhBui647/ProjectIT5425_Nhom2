@@ -1,0 +1,292 @@
+relationship batch_date
+	fromColumn: Lô.Ngày
+	toColumn: Lịch.Ngày
+
+relationship task_date
+	fromColumn: 'Việc cần làm'.Ngày
+	toColumn: Lịch.Ngày
+
+relationship batch_farm
+	fromColumn: Lô.'Trang trại'
+	toColumn: 'Trang trại'.'Trang trại'
+
+relationship market_date
+	fromColumn: 'Thị trường'.Ngày
+	toColumn: Lịch.Ngày
+
+relationship 6360cef0-3fd9-50cc-9536-597e1583f698
+	fromColumn: fact_batch_production.batch_key
+	toColumn: dim_batch.batch_key
+
+relationship 25ae5156-03dc-5488-98c4-d460009a2790
+	fromColumn: fact_batch_production.date_key
+	toColumn: dim_date.date_key
+
+relationship cba3fc26-7dfb-5fa6-b2bd-f7a78d919214
+	fromColumn: fact_batch_production.start_time_key
+	toColumn: dim_time.time_key
+
+relationship 86ce3d4e-aebb-5d6e-a9b0-779d43c144c8
+	fromColumn: fact_batch_production.line_key
+	toColumn: dim_line.line_key
+
+relationship e1f1d533-e25e-58d2-b57a-cca9c4703b3c
+	fromColumn: fact_batch_production.product_key
+	toColumn: dim_product.product_key
+
+relationship c8dcbd2b-7a50-51a5-be0a-9c8059d1208e
+	fromColumn: fact_batch_production.farm_key
+	toColumn: dim_farm.farm_key
+
+relationship 8a344c46-43fc-5974-a636-e1aec9755eda
+	fromColumn: batch_features.batch_key
+	toColumn: dim_batch.batch_key
+
+relationship 2b5ecb33-15c9-5e97-87ce-cd893a7a5c81
+	fromColumn: batch_features.date_key
+	toColumn: dim_date.date_key
+
+relationship 690526dc-6e4d-523b-a8c1-27f8964fd664
+	fromColumn: batch_features.start_time_key
+	toColumn: dim_time.time_key
+
+relationship cdab24ff-437c-5610-94f7-2b506518bf18
+	fromColumn: batch_features.line_key
+	toColumn: dim_line.line_key
+
+relationship 810fc7d4-8911-593d-bc99-a702ddedff94
+	fromColumn: batch_features.product_key
+	toColumn: dim_product.product_key
+
+relationship 60aeac76-8396-543c-94b0-3cff63b7b3b4
+	fromColumn: batch_features.farm_key
+	toColumn: dim_farm.farm_key
+
+relationship fed9ec09-1dee-5241-be73-980be0693652
+	fromColumn: sensor_telemetry_by_batch.batch_key
+	toColumn: dim_batch.batch_key
+
+relationship cec2177e-1d27-5328-8cc6-e7e6af366ffd
+	fromColumn: sensor_telemetry_by_batch.date_key
+	toColumn: dim_date.date_key
+
+relationship ffc0b8ab-ce97-5b3e-a633-8fb6a58ed640
+	fromColumn: sensor_telemetry_by_batch.start_time_key
+	toColumn: dim_time.time_key
+
+relationship a81eff71-a641-5669-b3df-c2bdb6216e8c
+	fromColumn: sensor_telemetry_by_batch.line_key
+	toColumn: dim_line.line_key
+
+relationship f9e4a4d7-8ce3-5650-bb4d-9ae3b57db208
+	fromColumn: sensor_telemetry_by_batch.product_key
+	toColumn: dim_product.product_key
+
+relationship 86025616-ee00-5671-aeec-b88d6ef35a0e
+	fromColumn: sensor_telemetry_by_batch.farm_key
+	toColumn: dim_farm.farm_key
+
+relationship dd323d96-6877-5d25-8c99-0dfdf1b39f77
+	fromColumn: fact_external_market_weather.date_key
+	toColumn: dim_date.date_key
+
+relationship c7b0e6a7-b96e-5265-952a-19ca0866ddb5
+	fromColumn: fact_external_market_weather.farm_key
+	toColumn: dim_farm.farm_key
+
+relationship 7f75611a-ee33-595d-9565-ccc89054ef9e
+	fromColumn: defect_predictions.batch_key
+	toColumn: dim_batch.batch_key
+
+relationship 70fcbe3b-f34a-57df-92d8-1b5b6eddc8c8
+	fromColumn: defect_predictions.full_date
+	toColumn: dim_date.full_date
+
+relationship 588c7810-2683-56a1-84a2-839f4ad9c654
+	fromColumn: defect_predictions.line_id
+	toColumn: dim_line.line_id
+
+relationship 1ae1f1fd-8bcc-5451-bea4-a7f293012cbb
+	fromColumn: defect_ranking.batch_key
+	toColumn: dim_batch.batch_key
+
+relationship 24f660e0-56d6-52f7-9779-7e7eb77bee8c
+	fromColumn: defect_ranking.full_date
+	toColumn: dim_date.full_date
+
+relationship e130d0f3-54ea-5378-ba52-cacfa10eb775
+	fromColumn: defect_ranking.line_id
+	toColumn: dim_line.line_id
+
+relationship 3bc91cac-7ae6-561c-a5f0-e2824a29d418
+	fromColumn: em_filled_valid_mat_tin_hieu_zscore.batch_key
+	toColumn: dim_batch.batch_key
+
+relationship 690fe79e-7f46-5a1d-8b67-f9dd6cd325a7
+	fromColumn: em_filled_valid_mcar_zscore.batch_key
+	toColumn: dim_batch.batch_key
+
+relationship 899db4e2-fd7b-57f4-96d8-5c6e04b936d8
+	fromColumn: em_hanh_dong_khi_mat_uht.batch_key
+	toColumn: dim_batch.batch_key
+
+relationship b66f3cf4-ee48-5900-898d-e631e52e95e4
+	fromColumn: lo_can_kiem_tra_phase2.batch_key
+	toColumn: dim_batch.batch_key
+
+relationship fc4c3a19-8ab2-5085-8d5c-9ae7a89d0aa6
+	fromColumn: lo_can_kiem_tra_phase2.full_date
+	toColumn: dim_date.full_date
+
+relationship 1b1ed79e-ac8d-5081-b143-9343f9b299a0
+	fromColumn: lo_can_kiem_tra_phase2.line_id
+	toColumn: dim_line.line_id
+
+relationship 969d50e3-efc8-5e0f-8db1-283b7692cfaf
+	fromColumn: yield_expected_per_batch.batch_key
+	toColumn: dim_batch.batch_key
+
+relationship a8371193-6653-5853-a4d8-82f8c77c37f8
+	fromColumn: yield_expected_per_batch.date_key
+	toColumn: dim_date.date_key
+
+relationship e0c5917d-39ad-567f-afc6-c5b420d9e757
+	fromColumn: yield_expected_per_batch.line_id
+	toColumn: dim_line.line_id
+
+relationship e69c4093-7933-585a-9337-07682c3fade1
+	fromColumn: yield_expected_per_batch.farm_id
+	toColumn: dim_farm.farm_id
+
+relationship 7f37fc42-2d26-5590-a49a-9ebfcf638fad
+	fromColumn: yield_expected_per_batch.sku_id
+	toColumn: dim_product.sku_id
+
+relationship e30e0e3b-a3a4-550c-b12f-a0a2b37a0c2b
+	fromColumn: yield_expected_per_batch.start_time_key
+	toColumn: dim_time.time_key
+
+relationship ede909d7-16b0-52f0-a8bf-fbe84ad745f7
+	fromColumn: yield_groups_farm_id_means.level
+	toColumn: dim_farm.farm_id
+
+relationship 8ebafdc9-5a92-5b86-b62c-ad1425396e91
+	fromColumn: yield_groups_line_id_means.level
+	toColumn: dim_line.line_id
+
+relationship 8320bb0a-252c-5ebf-8981-593ac0153c25
+	fromColumn: yield_groups_sku_id_means.level
+	toColumn: dim_product.sku_id
+
+relationship 57333acf-1b83-51d8-8bf9-90484644f142
+	fromColumn: yield_loss_per_batch.batch_id
+	toColumn: dim_batch.batch_id
+
+relationship 79cc05bc-a6dd-502f-9fd5-357402802afd
+	fromColumn: yield_loss_per_batch.full_date
+	toColumn: dim_date.full_date
+
+relationship 4ce79411-ae14-5f5f-8c01-e75a3085738b
+	fromColumn: yield_loss_per_batch.line_id
+	toColumn: dim_line.line_id
+
+relationship afc76935-b9a3-50b0-b564-551dd718c0d9
+	fromColumn: yield_loss_weekly.week_start
+	toColumn: dim_date.full_date
+
+relationship efe13f0a-a3b2-5242-8282-73e1a9df7b1f
+	fromColumn: yield_loss_weekly.line_id
+	toColumn: dim_line.line_id
+
+relationship ccb5ff90-23a6-53e5-a430-ec2fe196e03f
+	fromColumn: yield_loss_weekly_usd.week_start
+	toColumn: dim_date.full_date
+
+relationship 1547fe4d-39ab-504d-b911-027beee21cc0
+	fromColumn: yield_loss_weekly_usd.line_id
+	toColumn: dim_line.line_id
+
+relationship 57f14a25-490e-534b-be14-afebd31a54ed
+	fromColumn: yield_monitor_LINE_UHT_1.batch_id
+	toColumn: dim_batch.batch_id
+
+relationship 7849c1a1-e8cc-5e90-b578-cdd8807c1bf2
+	fromColumn: yield_monitor_LINE_UHT_1.full_date
+	toColumn: dim_date.full_date
+
+relationship c1e17c08-8733-512a-ac81-e2ecf78fd139
+	fromColumn: yield_monitor_LINE_UHT_1.line_id
+	toColumn: dim_line.line_id
+
+relationship bf3ec737-4234-59e3-91d3-751701432316
+	fromColumn: yield_monitor_LINE_UHT_2.batch_id
+	toColumn: dim_batch.batch_id
+
+relationship 417788ff-445a-537b-a7aa-b4fc21fa8e56
+	fromColumn: yield_monitor_LINE_UHT_2.full_date
+	toColumn: dim_date.full_date
+
+relationship 1d961743-9ff4-5ff1-b1ad-8c0d09252f46
+	fromColumn: yield_monitor_LINE_UHT_2.line_id
+	toColumn: dim_line.line_id
+
+relationship 655113e1-2af4-569c-b45e-1f0ec83974d4
+	fromColumn: spc_nelson_violations.batch_key
+	toColumn: dim_batch.batch_key
+
+relationship 4e7ea1c7-a252-55ef-84cf-6b0a048fed79
+	fromColumn: spc_series.batch_key
+	toColumn: dim_batch.batch_key
+
+relationship fd260603-7543-5fb3-86fd-5cd83c5fb025
+	fromColumn: spc_series_batch.batch_key
+	toColumn: dim_batch.batch_key
+
+relationship 421dcd8d-b226-5c23-8008-7fa725be1752
+	fromColumn: dq_rule_metrics.run_id
+	toColumn: dq_runs.run_id
+
+relationship 8a045eb7-7046-5a59-9f77-047283421a43
+	fromColumn: Lô.'Mã lô'
+	toColumn: dim_batch.batch_id
+
+relationship 55657664-9332-5f8b-acdb-50607407cbe9
+	fromColumn: Lô.Ngày
+	toColumn: dim_date.full_date
+
+relationship 5a2a55bf-f8d2-5d1e-b053-e57a1f7996ea
+	fromColumn: Lô.'Sản phẩm'
+	toColumn: dim_product.sku_id
+
+relationship 875ec0eb-83df-517d-8332-e8dd75d55c70
+	fromColumn: Lô.'Trang trại'
+	toColumn: dim_farm.farm_name
+
+relationship 73fe4988-b194-59c9-9ace-0f5fff159d77
+	fromColumn: 'Thị trường'.Ngày
+	toColumn: dim_date.full_date
+
+relationship 80451e10-5de8-5ac3-bc04-b258ea8ca252
+	fromColumn: 'Việc cần làm'.'Mã lô'
+	toColumn: dim_batch.batch_id
+
+relationship 0e5f74c2-0fe4-553a-966c-e1df4203db77
+	fromColumn: 'Việc cần làm'.Ngày
+	toColumn: dim_date.full_date
+
+relationship 7e233511-54af-5c71-9dcf-4dd730379812
+	fromColumn: '8 tuần'.Tuần
+	toColumn: dim_date.full_date
+
+relationship bce08a63-8c1b-59b0-bef1-5477952d86b6
+	fromColumn: Lô.'Dây chuyền'
+	toColumn: dim_line.'Dây chuyền'
+
+relationship 68b149a6-cf65-47fa-bc24-9ded4697ddcb
+	fromColumn: 'Phút máy'.Lô
+	toColumn: Lô.'Lô và giờ'
+
+relationship 3c486d49-3038-4346-907f-b1d3d09eb705
+	fromColumn: 'UHT theo lô'.'Mã lô'
+	toColumn: Lô.'Mã lô'
+

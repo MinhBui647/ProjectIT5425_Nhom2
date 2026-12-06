@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "f2d2f58a9a3fdd091b50",
   "position": {
-    "x": 24,
-    "y": 268,
-    "z": 150,
-    "height": 321,
-    "width": 1100,
-    "tabOrder": 150
+    "x": 24.000000000000004,
+    "y": 344.6190185546875,
+    "z": 15000,
+    "height": 362,
+    "width": 1080,
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "lineChart",
@@ -77,21 +77,6 @@
               },
               "queryRef": "Mất tín hiệu.Ước tính trong đoạn mất",
               "nativeQueryRef": "Ước tính trong đoạn mất",
-              "active": true
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Mất tín hiệu"
-                    }
-                  },
-                  "Property": "Trung bình tham chiếu"
-                }
-              },
-              "queryRef": "Mất tín hiệu.Trung bình tham chiếu",
-              "nativeQueryRef": "Trung bình tham chiếu",
               "active": true
             },
             {
@@ -181,7 +166,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
                 }
               }
             }
@@ -201,7 +186,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
                 }
               }
             },
@@ -228,7 +213,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
                 }
               }
             }
@@ -243,7 +228,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#28688A'"
+                      "Value": "'#207BB4'"
                     }
                   }
                 }
@@ -261,7 +246,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#28688A'"
+                      "Value": "'#207BB4'"
                     }
                   }
                 }
@@ -351,7 +336,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#708693'"
+                      "Value": "'#6D8DA2'"
                     }
                   }
                 }
@@ -566,7 +551,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#CDDCE4'"
+                      "Value": "'#D6E7F2'"
                     }
                   }
                 }
@@ -575,7 +560,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "9.0D"
+                  "Value": "15.0D"
                 }
               }
             }
@@ -595,7 +580,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Số đo, đoạn ước tính và đối chứng (°C)'"
+                  "Value": "'Nhiệt độ UHT trước, trong và sau khi mất tín hiệu (°C)'"
                 }
               }
             },
@@ -618,7 +603,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#112C3C'"
+                      "Value": "'#163850'"
                     }
                   }
                 }
@@ -627,7 +612,38 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#567B93'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87.0D"
                 }
               }
             }

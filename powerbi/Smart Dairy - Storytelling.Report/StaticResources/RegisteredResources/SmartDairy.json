@@ -1,34 +1,34 @@
 {
   "name": "Smart Dairy",
   "dataColors": [
-    "#28688A",
-    "#B85412",
-    "#BA3B3A",
-    "#708693",
-    "#197147",
-    "#829FAD",
-    "#5D6A8A",
-    "#567F72"
+    "#207BB4",
+    "#5BAADE",
+    "#ABCFE6",
+    "#466E8D",
+    "#2A9BC9",
+    "#9BC4DD",
+    "#408CB9",
+    "#7899B1"
   ],
   "background": "#FFFFFF",
-  "foreground": "#112C3C",
-  "tableAccent": "#28688A",
+  "foreground": "#163850",
+  "tableAccent": "#207BB4",
   "textClasses": {
     "callout": {
       "fontFace": "Segoe UI Semibold",
-      "color": "#112C3C"
+      "color": "#163850"
     },
     "title": {
       "fontFace": "Segoe UI Semibold",
-      "color": "#112C3C"
+      "color": "#163850"
     },
     "header": {
       "fontFace": "Segoe UI Semibold",
-      "color": "#112C3C"
+      "color": "#163850"
     },
     "label": {
       "fontFace": "Segoe UI",
-      "color": "#45606E"
+      "color": "#496778"
     }
   }
 }

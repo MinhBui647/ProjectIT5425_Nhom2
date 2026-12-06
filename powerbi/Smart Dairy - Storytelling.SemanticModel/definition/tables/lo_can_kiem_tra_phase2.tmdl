@@ -1,0 +1,100 @@
+/// Kết quả lo_can_kiem_tra_phase2 từ reports/models.
+table lo_can_kiem_tra_phase2
+	lineageTag: 9c7e0e6e-d226-537a-af9f-5e64d7a563bf
+
+	column batch_key
+		dataType: int64
+		lineageTag: b578b4b4-b378-55b1-89c8-d80bc509ee41
+		summarizeBy: none
+		sourceColumn: batch_key
+
+	column n_minutes
+		dataType: int64
+		lineageTag: 41ca2b72-354f-5b26-8220-9f32d3d8c780
+		summarizeBy: none
+		sourceColumn: n_minutes
+
+	column n_signals
+		dataType: int64
+		lineageTag: f72af55a-e6c2-5477-b854-c9c9ca197354
+		summarizeBy: none
+		sourceColumn: n_signals
+
+	column t2_max
+		dataType: double
+		lineageTag: db603ad2-73c1-5ffb-8860-a40c067fc28d
+		summarizeBy: none
+		sourceColumn: t2_max
+
+	column t2_mean
+		dataType: double
+		lineageTag: 9564100d-580d-5d2b-8424-6cbfa12d697b
+		summarizeBy: none
+		sourceColumn: t2_mean
+
+	column cam_bien_gop_nhieu_nhat
+		dataType: string
+		lineageTag: e305d2ba-d878-5da6-bd1a-64ed6805df39
+		summarizeBy: none
+		sourceColumn: cam_bien_gop_nhieu_nhat
+
+	column batch_id
+		dataType: string
+		lineageTag: 1dd12b16-9ca4-593b-bc3f-c92f37ba0c07
+		summarizeBy: none
+		sourceColumn: batch_id
+
+	column line_id
+		dataType: string
+		lineageTag: 424b1ffe-534e-5efb-9869-932cf70c960a
+		summarizeBy: none
+		sourceColumn: line_id
+
+	column full_date
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 4528fe5d-4417-5127-8b00-d5bb10dd0d44
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column batch_defect_flag
+		dataType: double
+		lineageTag: 93ad4249-2d58-53c4-814a-477838c54493
+		summarizeBy: none
+		sourceColumn: batch_defect_flag
+
+	column can_kiem_tra
+		dataType: boolean
+		lineageTag: 51a26c69-f598-51f0-a412-113333f10068
+		summarizeBy: none
+		sourceColumn: can_kiem_tra
+
+	column ly_do
+		dataType: string
+		lineageTag: 585722e0-a9d8-560a-82e0-767381040a89
+		summarizeBy: none
+		sourceColumn: ly_do
+
+	partition lo_can_kiem_tra_phase2 = m
+		mode: import
+		queryGroup: 'Kết quả mô hình'
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/models/lo_can_kiem_tra_phase2.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Normalized = Table.TransformColumns(Headers, {{"batch_key", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"n_minutes", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"n_signals", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"t2_max", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"t2_mean", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"batch_defect_flag", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}}),
+				    Flags = Table.TransformColumns(Normalized, {{"can_kiem_tra", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}}),
+				    Typed = Table.TransformColumnTypes(Flags, {{"batch_key", Int64.Type}, {"n_minutes", Int64.Type}, {"n_signals", Int64.Type}, {"t2_max", type number}, {"t2_mean", type number}, {"cam_bien_gop_nhieu_nhat", type text}, {"batch_id", type text}, {"line_id", type text}, {"full_date", type date}, {"batch_defect_flag", type number}, {"can_kiem_tra", type logical}, {"ly_do", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/models/lo_can_kiem_tra_phase2.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả lo_can_kiem_tra_phase2 từ reports/models.
+

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "a59dc1b25c5566137bec",
+  "position": {
+    "x": 42,
+    "y": 730,
+    "z": 25000,
+    "height": 146,
+    "width": 732,
+    "tabOrder": 25000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Thử các ngưỡng trên dữ liệu lịch sử. Tổng giả định = số lô gắn cờ × chi phí kiểm + số lô lỗi bỏ sót × chi phí bỏ sót. Chọn ngưỡng cho tổng thấp nhất.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "15pt",
+                      "fontWeight": "normal",
+                      "color": "#183B53"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

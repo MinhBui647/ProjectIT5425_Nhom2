@@ -2,16 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "12cfb9746e9b12b3570f",
   "position": {
-    "x": 1378,
-    "y": 634,
-    "z": 260,
-    "width": 198,
-    "height": 72,
-    "tabOrder": 260
+    "x": 548.56498616009367,
+    "y": 1728.8552294198973,
+    "z": 33000,
+    "height": 83,
+    "width": 244,
+    "tabOrder": 30000
   },
   "visual": {
     "visualType": "cardVisual",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Data": {
@@ -24,13 +23,13 @@
                       "Entity": "Lô"
                     }
                   },
-                  "Property": "Theo ngưỡng"
+                  "Property": "Chi phí theo ngưỡng trong kỳ"
                 }
               },
-              "queryRef": "Lô.Theo ngưỡng",
-              "nativeQueryRef": "Theo ưu tiên",
+              "queryRef": "Lô.Chi phí theo ngưỡng trong kỳ",
+              "nativeQueryRef": "Chi phí theo ngưỡng trong kỳ",
               "active": true,
-              "displayName": "Theo ưu tiên"
+              "displayName": "Theo ngưỡng"
             }
           ]
         }
@@ -43,7 +42,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "18.0D"
+                  "Value": "16.0D"
                 }
               }
             },
@@ -52,15 +51,50 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#28688A'"
+                      "Value": "'#207BB4'"
                     }
                   }
+                }
+              }
+            },
+            "horizontalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
                 }
               }
             }
           },
           "selector": {
             "id": "default"
+          }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Lô.Theo ngưỡng"
           }
         }
       ],
@@ -79,9 +113,30 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#45606E'"
+                      "Value": "'#456477'"
                     }
                   }
+                }
+              }
+            },
+            "horizontalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "matchValueAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -114,6 +169,13 @@
               "expr": {
                 "Literal": {
                   "Value": "0.0D"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
                 }
               }
             }
@@ -184,7 +246,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#CDDCE4'"
+                      "Value": "'#D6E7F2'"
                     }
                   }
                 }
@@ -193,7 +255,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "9.0D"
+                  "Value": "15.0D"
                 }
               }
             }
@@ -236,7 +298,39 @@
             "id": "default"
           }
         }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#567B93'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87.0D"
+                }
+              }
+            }
+          }
+        }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

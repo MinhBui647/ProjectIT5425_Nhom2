@@ -1,0 +1,54 @@
+/// Kết quả t2_bao_dong_theo_phut từ reports/models.
+table t2_bao_dong_theo_phut
+	lineageTag: 231d91b8-5469-5d13-adbf-b3be8057a304
+
+	column phuong_phap
+		dataType: string
+		lineageTag: 41582716-3d52-52c7-8774-f62451c797ab
+		summarizeBy: none
+		sourceColumn: phuong_phap
+
+	column tap
+		dataType: string
+		lineageTag: 4a58d7a3-3835-5e89-bc12-5c813267f401
+		summarizeBy: none
+		sourceColumn: tap
+
+	column so_phut
+		dataType: int64
+		lineageTag: bd705c4b-93d2-5511-8504-7c171215b023
+		summarizeBy: none
+		sourceColumn: so_phut
+
+	column ti_le_bao_dong
+		dataType: double
+		lineageTag: d664a51c-b487-5b87-ad89-5a14771ea46a
+		summarizeBy: none
+		sourceColumn: ti_le_bao_dong
+
+	column ky_vong_alpha
+		dataType: double
+		lineageTag: 4ff7da9d-4aeb-54c7-b9d7-7413128ce20c
+		summarizeBy: none
+		sourceColumn: ky_vong_alpha
+
+	partition t2_bao_dong_theo_phut = m
+		mode: import
+		queryGroup: 'Kết quả mô hình'
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/models/t2_bao_dong_theo_phut.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Normalized = Table.TransformColumns(Headers, {{"so_phut", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"ti_le_bao_dong", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"ky_vong_alpha", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}}),
+				    Typed = Table.TransformColumnTypes(Normalized, {{"phuong_phap", type text}, {"tap", type text}, {"so_phut", Int64.Type}, {"ti_le_bao_dong", type number}, {"ky_vong_alpha", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/models/t2_bao_dong_theo_phut.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả t2_bao_dong_theo_phut từ reports/models.
+

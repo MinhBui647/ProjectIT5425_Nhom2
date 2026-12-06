@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "6ebf6505959cddf9f115",
   "position": {
-    "x": 895,
-    "y": 608,
-    "z": 210,
-    "height": 225,
-    "width": 681,
-    "tabOrder": 210
+    "x": 944.28571428571433,
+    "y": 592.85714285714289,
+    "z": 21000,
+    "height": 244.28571428571431,
+    "width": 631.42857142857144,
+    "tabOrder": 21000
   },
   "visual": {
     "visualType": "lineChart",
@@ -20,15 +20,32 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "8 tuần"
+                      "Entity": "Lịch"
                     }
                   },
-                  "Property": "Tuần"
+                  "Property": "Ngày"
                 }
               },
-              "queryRef": "8 tuần.Tuần",
-              "nativeQueryRef": "Tuần",
-              "active": true
+              "queryRef": "Lịch.Ngày",
+              "nativeQueryRef": "Ngày",
+              "active": true,
+              "displayName": "Ngày"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Xem theo"
+                    }
+                  },
+                  "Property": "Xem theo"
+                }
+              },
+              "index": 0,
+              "length": 1
             }
           ]
         },
@@ -36,22 +53,17 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "8 tuần"
-                        }
-                      },
-                      "Property": "Thu hồi thực tế"
+                    "SourceRef": {
+                      "Entity": "Lô"
                     }
                   },
-                  "Function": 1
+                  "Property": "Tỷ lệ thu hồi"
                 }
               },
-              "queryRef": "Average(8 tuần.Thu hồi thực tế)",
-              "nativeQueryRef": "Thu hồi thực tế",
+              "queryRef": "Lô.Tỷ lệ thu hồi",
+              "nativeQueryRef": "Tỷ lệ thu hồi",
               "active": true
             }
           ]
@@ -64,15 +76,16 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "8 tuần"
+                    "Entity": "Lịch"
                   }
                 },
-                "Property": "Tuần"
+                "Property": "Ngày"
               }
             },
             "direction": "Ascending"
           }
-        ]
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
@@ -116,7 +129,21 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "9D"
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scalar'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -151,7 +178,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#28688A'"
+                      "Value": "'#207BB4'"
                     }
                   }
                 }
@@ -159,7 +186,7 @@
             }
           },
           "selector": {
-            "metadata": "Average(8 tuần.Thu hồi thực tế)"
+            "metadata": "Lô.Tỷ lệ thu hồi"
           }
         },
         {
@@ -169,9 +196,50 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#28688A'"
+                      "Value": "'#207BB4'"
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "lineChartType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'linear'"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "markerSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "3L"
+                }
+              }
+            },
+            "markerShape": {
+              "expr": {
+                "Literal": {
+                  "Value": "'circle'"
+                }
+              }
+            },
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2.4D"
                 }
               }
             }
@@ -239,7 +307,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#CDDCE4'"
+                      "Value": "'#D6E7F2'"
                     }
                   }
                 }
@@ -248,7 +316,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "9.0D"
+                  "Value": "15.0D"
                 }
               }
             }
@@ -268,7 +336,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tỷ lệ thu hồi trong 8 tuần cuối (%)'"
+                  "Value": "'Tỷ lệ thu hồi (%)'"
                 }
               }
             },
@@ -291,7 +359,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#112C3C'"
+                      "Value": "'#163850'"
                     }
                   }
                 }
@@ -300,7 +368,38 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#567B93'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87.0D"
                 }
               }
             }

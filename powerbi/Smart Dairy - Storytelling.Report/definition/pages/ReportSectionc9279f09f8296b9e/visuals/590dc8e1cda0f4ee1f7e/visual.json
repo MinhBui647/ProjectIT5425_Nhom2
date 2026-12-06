@@ -2,16 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "590dc8e1cda0f4ee1f7e",
   "position": {
-    "x": 1154,
-    "y": 180,
-    "z": 150,
-    "width": 422,
-    "height": 80,
-    "tabOrder": 150
+    "x": 335.66964285714289,
+    "y": 297.14285714285717,
+    "z": 16000,
+    "height": 92,
+    "width": 304,
+    "tabOrder": 15000
   },
   "visual": {
     "visualType": "cardVisual",
-    "drillFilterOtherVisuals": true,
     "query": {
       "queryState": {
         "Data": {
@@ -28,9 +27,9 @@
                 }
               },
               "queryRef": "Lô.Giá trị đang chọn",
-              "nativeQueryRef": "Giá trị theo giá đang chọn",
+              "nativeQueryRef": "Giá trị hao hụt",
               "active": true,
-              "displayName": "Giá trị theo giá đang chọn"
+              "displayName": "Giá trị hao hụt"
             }
           ]
         }
@@ -52,9 +51,30 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#28688A'"
+                      "Value": "'#207BB4'"
                     }
                   }
+                }
+              }
+            },
+            "horizontalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
                 }
               }
             }
@@ -79,9 +99,30 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#45606E'"
+                      "Value": "'#456477'"
                     }
                   }
+                }
+              }
+            },
+            "horizontalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "matchValueAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -114,6 +155,13 @@
               "expr": {
                 "Literal": {
                   "Value": "0.0D"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
                 }
               }
             }
@@ -184,7 +232,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#CDDCE4'"
+                      "Value": "'#D6E7F2'"
                     }
                   }
                 }
@@ -193,7 +241,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "9.0D"
+                  "Value": "15.0D"
                 }
               }
             }
@@ -236,7 +284,39 @@
             "id": "default"
           }
         }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#567B93'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87.0D"
+                }
+              }
+            }
+          }
+        }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

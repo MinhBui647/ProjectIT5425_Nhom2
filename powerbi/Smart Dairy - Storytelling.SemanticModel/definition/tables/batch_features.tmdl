@@ -1,0 +1,229 @@
+/// Bộ biến phân tích đã ghép theo lô, dùng để phân tích hoặc kiểm tra mô hình.
+table batch_features
+	lineageTag: 671b432e-9fab-57e0-bbe8-a333339d81e4
+
+	column batch_key
+		dataType: int64
+		lineageTag: e0009d7e-3083-533b-bcc6-00ed4071bff9
+		summarizeBy: none
+		sourceColumn: batch_key
+
+	column date_key
+		dataType: int64
+		lineageTag: 60ae5112-738e-5e9e-9a48-c19e0d2510f1
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column start_time_key
+		dataType: int64
+		lineageTag: 9d6321b5-8c6c-5bf9-910a-95e72de3ff09
+		summarizeBy: none
+		sourceColumn: start_time_key
+
+	column line_key
+		dataType: int64
+		lineageTag: 51bfdce9-df25-53b5-8fee-ef4eb567a88a
+		summarizeBy: none
+		sourceColumn: line_key
+
+	column product_key
+		dataType: int64
+		lineageTag: 116e455d-ca4d-5a27-a2c9-a51ad6f6f96f
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column farm_key
+		dataType: int64
+		lineageTag: 235a49cc-9b75-55b6-b9a1-0cc4e81547ff
+		summarizeBy: none
+		sourceColumn: farm_key
+
+	column duration_min
+		dataType: double
+		lineageTag: 158fabf3-a3da-50b8-ae73-76c876adb1c1
+		summarizeBy: none
+		sourceColumn: duration_min
+
+	column fat_in
+		dataType: double
+		lineageTag: 801a5f14-83d7-5f95-ba57-b8cdd9f9ab65
+		summarizeBy: none
+		sourceColumn: fat_in
+
+	column protein_in
+		dataType: double
+		lineageTag: 3baefd61-b9c4-5058-9645-92117ba87894
+		summarizeBy: none
+		sourceColumn: protein_in
+
+	column acidity_sh
+		dataType: double
+		lineageTag: 0acc5318-5cac-5b33-9c6f-718cdc71a0a7
+		summarizeBy: none
+		sourceColumn: acidity_sh
+
+	column yield_recovery_pct
+		dataType: double
+		lineageTag: 2153d23f-3b6c-58bf-94a9-546b4bcc28a5
+		summarizeBy: none
+		sourceColumn: yield_recovery_pct
+
+	column batch_defect_flag
+		dataType: int64
+		lineageTag: 17f0c497-06f0-5576-880c-ec9c760ee58c
+		summarizeBy: none
+		sourceColumn: batch_defect_flag
+
+	column n_readings
+		dataType: int64
+		lineageTag: d942d75e-d3ac-5a70-978c-cc08dbeeebef
+		summarizeBy: none
+		sourceColumn: n_readings
+
+	column uht_temp_avg
+		dataType: double
+		lineageTag: d8f0a789-380e-5ec3-b31d-63f63e72c210
+		summarizeBy: none
+		sourceColumn: uht_temp_avg
+
+	column uht_temp_std
+		dataType: double
+		lineageTag: ff4ccd81-7d26-5ede-b306-fd4e578d2007
+		summarizeBy: none
+		sourceColumn: uht_temp_std
+
+	column uht_temp_min
+		dataType: double
+		lineageTag: f98435f0-2056-50cc-a2d0-3ae0a90875e9
+		summarizeBy: none
+		sourceColumn: uht_temp_min
+
+	column uht_temp_max
+		dataType: double
+		lineageTag: f30d71f7-aae4-528e-9f58-4c1db270f923
+		summarizeBy: none
+		sourceColumn: uht_temp_max
+
+	column flow_rate_avg
+		dataType: double
+		lineageTag: 848359d7-254e-56b4-b90b-d2e068168486
+		summarizeBy: none
+		sourceColumn: flow_rate_avg
+
+	column power_kwh
+		dataType: double
+		lineageTag: 2da5b848-d24c-58c6-8f3b-dfc9689515cd
+		summarizeBy: none
+		sourceColumn: power_kwh
+
+	column n_anomalies
+		dataType: int64
+		lineageTag: cbbb6299-ad5e-5157-b15a-25a66653bc47
+		summarizeBy: none
+		sourceColumn: n_anomalies
+
+	column batch_id
+		dataType: string
+		lineageTag: 4c85118d-79bb-5c1e-a4e2-0cd08f2e126c
+		summarizeBy: none
+		sourceColumn: batch_id
+
+	column line_id
+		dataType: string
+		lineageTag: 8a99da61-6569-5fa0-a005-395ed0c69f2d
+		summarizeBy: none
+		sourceColumn: line_id
+
+	column sku_id
+		dataType: string
+		lineageTag: a04e4aa8-7866-5fd3-b12a-b3d21e55eba1
+		summarizeBy: none
+		sourceColumn: sku_id
+
+	column farm_id
+		dataType: string
+		lineageTag: 4db7c970-9626-5a55-b3fa-bf2a6fb90a28
+		summarizeBy: none
+		sourceColumn: farm_id
+
+	column full_date
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 7992a454-a06d-5e42-96d4-a6539e085064
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column day_of_week
+		dataType: int64
+		lineageTag: fb41b88e-482f-575d-aa06-6607a0b93a1b
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+	column shift_code
+		dataType: string
+		lineageTag: 7cbc131f-6285-5c5c-aea9-9ac37bc280a4
+		summarizeBy: none
+		sourceColumn: shift_code
+
+	column temperature_avg_c
+		dataType: double
+		lineageTag: 772e1138-ad8e-593b-aab3-bf15ab6c589d
+		summarizeBy: none
+		sourceColumn: temperature_avg_c
+
+	column humidity_avg_pct
+		dataType: double
+		lineageTag: b1427b3a-064e-5cd4-b208-29e349eb496c
+		summarizeBy: none
+		sourceColumn: humidity_avg_pct
+
+	column thi_index
+		dataType: double
+		lineageTag: 55175df5-8050-541b-8c9d-04030446c91e
+		summarizeBy: none
+		sourceColumn: thi_index
+
+	column is_heat_stress
+		dataType: int64
+		lineageTag: 85bf1be3-3c01-5471-8064-8512f5bd1bb3
+		summarizeBy: none
+		sourceColumn: is_heat_stress
+
+	column gdt_wmp_usd
+		dataType: double
+		lineageTag: 0bf0ab6b-1079-5b48-bf67-25cc8bf032a4
+		summarizeBy: none
+		sourceColumn: gdt_wmp_usd
+
+	column gdt_smp_usd
+		dataType: double
+		lineageTag: 2c37b936-d072-567d-a8ca-05d49453e555
+		summarizeBy: none
+		sourceColumn: gdt_smp_usd
+
+	column fao_dairy_index
+		dataType: double
+		lineageTag: 5b9912ec-4e33-5a85-871f-2e74d695c9f9
+		summarizeBy: none
+		sourceColumn: fao_dairy_index
+
+	partition batch_features = m
+		mode: import
+		queryGroup: Gold
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DuongDanDuAn & "data/03_gold_marts/batch_features.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"batch_key", Int64.Type}, {"date_key", Int64.Type}, {"start_time_key", Int64.Type}, {"line_key", Int64.Type}, {"product_key", Int64.Type}, {"farm_key", Int64.Type}, {"duration_min", type number}, {"fat_in", type number}, {"protein_in", type number}, {"acidity_sh", type number}, {"yield_recovery_pct", type number}, {"batch_defect_flag", Int64.Type}, {"n_readings", Int64.Type}, {"uht_temp_avg", type number}, {"uht_temp_std", type number}, {"uht_temp_min", type number}, {"uht_temp_max", type number}, {"flow_rate_avg", type number}, {"power_kwh", type number}, {"n_anomalies", Int64.Type}, {"batch_id", type text}, {"line_id", type text}, {"sku_id", type text}, {"farm_id", type text}, {"full_date", type date}, {"day_of_week", Int64.Type}, {"shift_code", type text}, {"temperature_avg_c", type number}, {"humidity_avg_pct", type number}, {"thi_index", type number}, {"is_heat_stress", Int64.Type}, {"gdt_wmp_usd", type number}, {"gdt_smp_usd", type number}, {"fao_dairy_index", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = data/03_gold_marts/batch_features.parquet
+
+	annotation 'SmartDairy.Notes' = Bộ biến phân tích đã ghép theo lô, dùng để phân tích hoặc kiểm tra mô hình.
+

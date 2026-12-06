@@ -1,0 +1,176 @@
+/// Kết quả spc_series_batch từ reports/spc.
+table spc_series_batch
+	lineageTag: 9a83fb90-ed6a-5431-ae9b-c380a7bd470e
+
+	column batch_order
+		dataType: int64
+		lineageTag: bf0012b7-4851-56ee-aef5-6d8ea23f4040
+		summarizeBy: none
+		sourceColumn: batch_order
+
+	column batch_key
+		dataType: int64
+		lineageTag: 9b7c40e1-d54a-5317-8062-9be88bb23997
+		summarizeBy: none
+		sourceColumn: batch_key
+
+	column timestamp
+		dataType: dateTime
+		formatString: dd/MM/yyyy HH:mm
+		lineageTag: be92e8c0-6242-54c5-96f7-b029e48a7290
+		summarizeBy: none
+		sourceColumn: timestamp
+
+	column mean
+		dataType: double
+		lineageTag: 7e8e8e2e-2d9c-5750-b8a6-51e9e287a7ab
+		summarizeBy: none
+		sourceColumn: mean
+
+	column std
+		dataType: double
+		lineageTag: 64bdb1ef-8acb-5681-9753-f894983d8a95
+		summarizeBy: none
+		sourceColumn: std
+
+	column n
+		dataType: int64
+		lineageTag: a5843849-1152-5529-9102-1f9510351b19
+		summarizeBy: none
+		sourceColumn: n
+
+	column month
+		dataType: int64
+		lineageTag: 8bc52199-2fba-5357-9d9a-fb8ab0b2bf35
+		summarizeBy: none
+		sourceColumn: month
+
+	column phase
+		dataType: string
+		lineageTag: c7c92407-832d-51fa-ad54-ffe24d3dfa55
+		summarizeBy: none
+		sourceColumn: phase
+
+	column i_rule_1
+		dataType: boolean
+		lineageTag: db14eaef-3083-5034-80fa-032a505f9ebf
+		summarizeBy: none
+		sourceColumn: i_rule_1
+
+	column i_rule_2
+		dataType: boolean
+		lineageTag: 3acdde1e-a581-5e15-9335-f690f15a8d62
+		summarizeBy: none
+		sourceColumn: i_rule_2
+
+	column i_rule_3
+		dataType: boolean
+		lineageTag: 0310ab9f-2522-5ce7-83c0-fcbcf937a560
+		summarizeBy: none
+		sourceColumn: i_rule_3
+
+	column i_rule_4
+		dataType: boolean
+		lineageTag: 16234e5e-7355-505b-9d52-3ce2f0368936
+		summarizeBy: none
+		sourceColumn: i_rule_4
+
+	column i_rule_5
+		dataType: boolean
+		lineageTag: 4117c2b2-9493-5e21-a688-5d06909adc46
+		summarizeBy: none
+		sourceColumn: i_rule_5
+
+	column i_rule_6
+		dataType: boolean
+		lineageTag: 130e0089-8859-5778-bfca-22e0c72aa742
+		summarizeBy: none
+		sourceColumn: i_rule_6
+
+	column i_rule_7
+		dataType: boolean
+		lineageTag: c8a984d4-0c56-50fa-b988-7083ceee6cac
+		summarizeBy: none
+		sourceColumn: i_rule_7
+
+	column i_rule_8
+		dataType: boolean
+		lineageTag: 6d57e7de-c810-5fe6-a83a-1532e9e4d01c
+		summarizeBy: none
+		sourceColumn: i_rule_8
+
+	column i_any_violation
+		dataType: boolean
+		lineageTag: b1ef0b31-85bd-52aa-9e6b-61823b4104dd
+		summarizeBy: none
+		sourceColumn: i_any_violation
+
+	column c_plus
+		dataType: double
+		lineageTag: eb5a3012-0d5d-56a3-bb1a-e70a8e861d44
+		summarizeBy: none
+		sourceColumn: c_plus
+
+	column c_minus
+		dataType: double
+		lineageTag: 695d0e92-8102-54a9-85ac-2da7c0ecad9b
+		summarizeBy: none
+		sourceColumn: c_minus
+
+	column signal_up
+		dataType: boolean
+		lineageTag: 314da803-0230-5ee1-9798-4018063e12d5
+		summarizeBy: none
+		sourceColumn: signal_up
+
+	column signal_down
+		dataType: boolean
+		lineageTag: 5f539ba1-5968-50ee-bf20-944f554e1e8c
+		summarizeBy: none
+		sourceColumn: signal_down
+
+	column ewma_z
+		dataType: double
+		lineageTag: 9d31f66e-6d7b-5460-809f-a018be5fd862
+		summarizeBy: none
+		sourceColumn: ewma_z
+
+	column ewma_ucl
+		dataType: double
+		lineageTag: a60a8d56-3206-5483-8a9e-679ef64e58dd
+		summarizeBy: none
+		sourceColumn: ewma_ucl
+
+	column ewma_lcl
+		dataType: double
+		lineageTag: b51ddfa2-d801-5138-9a9d-9e0bba284aa5
+		summarizeBy: none
+		sourceColumn: ewma_lcl
+
+	column ewma_signal
+		dataType: boolean
+		lineageTag: 4c16be78-9e2b-5f37-9ee2-22ab0d7e3792
+		summarizeBy: none
+		sourceColumn: ewma_signal
+
+	partition spc_series_batch = m
+		mode: import
+		queryGroup: SPC
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/spc/spc_series_batch.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Normalized = Table.TransformColumns(Headers, {{"batch_order", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"batch_key", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"mean", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"std", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"n", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"month", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"c_plus", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"c_minus", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"ewma_z", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"ewma_ucl", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"ewma_lcl", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"timestamp", (v) => if v = null or Text.Trim(Text.From(v)) = "" then null else try DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTimeZone.FromText(v), 0)) otherwise DateTime.FromText(v), type nullable datetime}}),
+				    Flags = Table.TransformColumns(Normalized, {{"i_rule_1", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"i_rule_2", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"i_rule_3", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"i_rule_4", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"i_rule_5", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"i_rule_6", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"i_rule_7", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"i_rule_8", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"i_any_violation", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"signal_up", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"signal_down", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"ewma_signal", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}}),
+				    Typed = Table.TransformColumnTypes(Flags, {{"batch_order", Int64.Type}, {"batch_key", Int64.Type}, {"timestamp", type datetime}, {"mean", type number}, {"std", type number}, {"n", Int64.Type}, {"month", Int64.Type}, {"phase", type text}, {"i_rule_1", type logical}, {"i_rule_2", type logical}, {"i_rule_3", type logical}, {"i_rule_4", type logical}, {"i_rule_5", type logical}, {"i_rule_6", type logical}, {"i_rule_7", type logical}, {"i_rule_8", type logical}, {"i_any_violation", type logical}, {"c_plus", type number}, {"c_minus", type number}, {"signal_up", type logical}, {"signal_down", type logical}, {"ewma_z", type number}, {"ewma_ucl", type number}, {"ewma_lcl", type number}, {"ewma_signal", type logical}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/spc/spc_series_batch.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả spc_series_batch từ reports/spc.
+

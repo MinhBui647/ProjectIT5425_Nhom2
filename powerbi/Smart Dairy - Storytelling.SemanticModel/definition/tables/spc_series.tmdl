@@ -1,0 +1,134 @@
+/// Kết quả spc_series từ reports/spc.
+table spc_series
+	lineageTag: fb88ca26-b148-5aec-92cc-030328725544
+
+	column subgroup_id
+		dataType: int64
+		lineageTag: 817aa2e6-0a2c-532d-882d-fef55bb45439
+		summarizeBy: none
+		sourceColumn: subgroup_id
+
+	column batch_key
+		dataType: int64
+		lineageTag: 0c4e9c64-7c47-509d-a7b2-32f4fea104a4
+		summarizeBy: none
+		sourceColumn: batch_key
+
+	column subgroup_in_batch
+		dataType: int64
+		lineageTag: 8badce8b-1010-57b6-992d-346f76f3a487
+		summarizeBy: none
+		sourceColumn: subgroup_in_batch
+
+	column timestamp
+		dataType: dateTime
+		formatString: dd/MM/yyyy HH:mm
+		lineageTag: c29315ec-9c96-5e1c-a64e-2b6b215ddaec
+		summarizeBy: none
+		sourceColumn: timestamp
+
+	column xbar
+		dataType: double
+		lineageTag: bcd937ac-b976-5304-90bc-f58f387a4a68
+		summarizeBy: none
+		sourceColumn: xbar
+
+	column s
+		dataType: double
+		lineageTag: 998f0f53-baeb-5b92-9039-f8e92430d999
+		summarizeBy: none
+		sourceColumn: s
+
+	column n
+		dataType: int64
+		lineageTag: c7806e77-6c1b-59bf-ae1c-d25c262332a0
+		summarizeBy: none
+		sourceColumn: n
+
+	column month
+		dataType: int64
+		lineageTag: 1b6d5f16-8495-51ac-a552-a3cd4dd3d0a1
+		summarizeBy: none
+		sourceColumn: month
+
+	column phase
+		dataType: string
+		lineageTag: 8980b31f-d410-5a18-b371-54ec076ea09b
+		summarizeBy: none
+		sourceColumn: phase
+
+	column rule_1
+		dataType: boolean
+		lineageTag: 4277c5a1-f62f-5e76-8485-05628678b7e1
+		summarizeBy: none
+		sourceColumn: rule_1
+
+	column rule_2
+		dataType: boolean
+		lineageTag: 785f428f-5c7e-5e3d-a1f5-e9a7fd393b0f
+		summarizeBy: none
+		sourceColumn: rule_2
+
+	column rule_3
+		dataType: boolean
+		lineageTag: 28b704df-5add-5d47-910b-07ebe6353874
+		summarizeBy: none
+		sourceColumn: rule_3
+
+	column rule_4
+		dataType: boolean
+		lineageTag: 0a9e1cb6-440f-529d-96ea-848941bd4f1e
+		summarizeBy: none
+		sourceColumn: rule_4
+
+	column rule_5
+		dataType: boolean
+		lineageTag: 9e608af0-4d8c-59a5-8c69-3f39901c3823
+		summarizeBy: none
+		sourceColumn: rule_5
+
+	column rule_6
+		dataType: boolean
+		lineageTag: 61302262-2962-541a-a0e4-55afa5ed270a
+		summarizeBy: none
+		sourceColumn: rule_6
+
+	column rule_7
+		dataType: boolean
+		lineageTag: 36ed42a4-ed5a-55cb-8b83-3318632e0bbd
+		summarizeBy: none
+		sourceColumn: rule_7
+
+	column rule_8
+		dataType: boolean
+		lineageTag: 6ac50514-f847-5cb5-97b6-d2be3688467f
+		summarizeBy: none
+		sourceColumn: rule_8
+
+	column any_violation
+		dataType: boolean
+		lineageTag: 97e75fc6-b256-591e-9b99-1ce06223f3e2
+		summarizeBy: none
+		sourceColumn: any_violation
+
+	partition spc_series = m
+		mode: import
+		queryGroup: SPC
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/spc/spc_series.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Normalized = Table.TransformColumns(Headers, {{"subgroup_id", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"batch_key", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"subgroup_in_batch", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"xbar", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"s", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"n", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"month", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"timestamp", (v) => if v = null or Text.Trim(Text.From(v)) = "" then null else try DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTimeZone.FromText(v), 0)) otherwise DateTime.FromText(v), type nullable datetime}}),
+				    Flags = Table.TransformColumns(Normalized, {{"rule_1", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"rule_2", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"rule_3", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"rule_4", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"rule_5", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"rule_6", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"rule_7", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"rule_8", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"any_violation", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}}),
+				    Typed = Table.TransformColumnTypes(Flags, {{"subgroup_id", Int64.Type}, {"batch_key", Int64.Type}, {"subgroup_in_batch", Int64.Type}, {"timestamp", type datetime}, {"xbar", type number}, {"s", type number}, {"n", Int64.Type}, {"month", Int64.Type}, {"phase", type text}, {"rule_1", type logical}, {"rule_2", type logical}, {"rule_3", type logical}, {"rule_4", type logical}, {"rule_5", type logical}, {"rule_6", type logical}, {"rule_7", type logical}, {"rule_8", type logical}, {"any_violation", type logical}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/spc/spc_series.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả spc_series từ reports/spc.
+

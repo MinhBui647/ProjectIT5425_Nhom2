@@ -1,0 +1,36 @@
+/// Kết quả em_loglik_history từ reports/models.
+table em_loglik_history
+	lineageTag: 9fdc70b7-157c-5b78-9eec-fcade327d7c1
+
+	column iteration
+		dataType: int64
+		lineageTag: cf9cfd32-79af-51b7-9106-1531e6bdc9d5
+		summarizeBy: none
+		sourceColumn: iteration
+
+	column observed_loglik
+		dataType: double
+		lineageTag: 54e86e61-8286-5631-987f-a886aa4b9860
+		summarizeBy: none
+		sourceColumn: observed_loglik
+
+	partition em_loglik_history = m
+		mode: import
+		queryGroup: 'Kết quả mô hình'
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/models/em_loglik_history.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Normalized = Table.TransformColumns(Headers, {{"iteration", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"observed_loglik", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}}),
+				    Typed = Table.TransformColumnTypes(Normalized, {{"iteration", Int64.Type}, {"observed_loglik", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/models/em_loglik_history.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả em_loglik_history từ reports/models.
+

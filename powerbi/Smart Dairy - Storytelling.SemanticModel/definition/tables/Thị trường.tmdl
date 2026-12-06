@@ -1,0 +1,44 @@
+table 'Thị trường'
+	lineageTag: 7ecdb935-6936-4d95-b98a-d8bcf7e0566e
+
+	column Ngày
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: a32f85bf-e95c-4a0d-a437-b34ed2f1be7e
+		summarizeBy: none
+		sourceColumn: Ngày
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'GDT WMP (USD/tấn)'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 06b1c110-f895-4e21-95f0-236eebfb9e8b
+		summarizeBy: none
+		sourceColumn: GDT WMP (USD/tấn)
+
+	column 'Chỉ số FAO'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9c8b71a2-5e9b-4bc0-aa0c-e71dc8f10c45
+		summarizeBy: none
+		sourceColumn: Chỉ số FAO
+
+	partition 'Thị trường' = m
+		mode: import
+		source =
+				let
+				    Encoded = Text.Combine({
+				        "fdc7jtVAFEXRnFG8ECRj6txb3xDRgoiPBIghQEQCCUMgZAYkTIIOGcmbCbabxkndbTlbkbd0VOVXH//8/La8uHl3+fDyzeXh+7c3T75ef//6/Gh59ul6+/3y5Xr74/L86esHlqw8TtrexXvKa1pkvlpXq6cZmINlsAJWwRpYBxuxKYFBF0EXQRdBF0EXQRdBF0EXQReDLrZ1Gb3PzcAcLIMVsArWwDrYiM0TWNjFjo3dW1utDtNpBuZgecmqY24FrII1sA42Yts2FpvADMzBoIugi6CLoIv2LsXnNmKzBCYwA3OwDFbAKlgDC7v4vof/1lc17/U0A3Ow7ftS1dwKWAVrYB1sxLbvITSBGZiDQRdBF0EXQZd9D6nY3EZs+x5CE5iBOVgGK2AVrIFBF4MuDl087JKPjaV6mKe15SqdZmAOlsEKWAVrYB1sxHa3scCgi6CLoIugy3HmNM2tgjWwDjZiO86cyARmYA6WwaCLQReDLgZdDLp42KXcnVX/zFbvzew0A3OwDFbAti7e8twaWAcbse07Ck1gBuZgGayAQRdBF0EXQZd9R+42N4EZmINlsAJWwRpYBxuxOXTxsEs9NnZvW/HtqacZ2LExn1sGK2AVrIF1sBHb8X8UmcAMDLoIugi6CLoc98Ge59bBRmzHfTAygRmYg2WwAlbBoItBF5t0+Qs="
+				    }),
+				    Bytes = Binary.Decompress(Binary.FromText(Encoded, BinaryEncoding.Base64), Compression.Deflate),
+				    Data = Csv.Document(Bytes, [Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Data, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Ngày", type date}, {"GDT WMP (USD/tấn)", type number}, {"Chỉ số FAO", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

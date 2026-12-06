@@ -1,0 +1,54 @@
+/// Kết quả yield_groups_anova từ reports/models.
+table yield_groups_anova
+	lineageTag: 5c6e25ad-ff18-5849-91cc-e15d5a9ebd2f
+
+	column term
+		dataType: string
+		lineageTag: bff3fce8-87df-5900-ad40-637e4f5cfae2
+		summarizeBy: none
+		sourceColumn: term
+
+	column sum_sq
+		dataType: double
+		lineageTag: 5e049151-f605-599d-8431-c0ba4967f972
+		summarizeBy: none
+		sourceColumn: sum_sq
+
+	column df
+		dataType: double
+		lineageTag: ed4a4a37-f21a-52f2-8ee3-f752411e578b
+		summarizeBy: none
+		sourceColumn: df
+
+	column F
+		dataType: double
+		lineageTag: 87c61280-bf36-5e7f-b39d-80dbc4ec7b72
+		summarizeBy: none
+		sourceColumn: F
+
+	column p_value
+		dataType: double
+		lineageTag: a0f3f11d-9e6e-5d20-8813-958802f42c6c
+		summarizeBy: none
+		sourceColumn: p_value
+
+	partition yield_groups_anova = m
+		mode: import
+		queryGroup: 'Kết quả mô hình'
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/models/yield_groups_anova.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Normalized = Table.TransformColumns(Headers, {{"sum_sq", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"df", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"F", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"p_value", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}}),
+				    Typed = Table.TransformColumnTypes(Normalized, {{"term", type text}, {"sum_sq", type number}, {"df", type number}, {"F", type number}, {"p_value", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/models/yield_groups_anova.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả yield_groups_anova từ reports/models.
+

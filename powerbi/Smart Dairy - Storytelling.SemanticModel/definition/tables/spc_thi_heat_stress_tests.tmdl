@@ -1,0 +1,84 @@
+/// Kết quả thi_heat_stress_tests từ reports/spc.
+table spc_thi_heat_stress_tests
+	lineageTag: 6ca19a78-bbf4-5ad6-8e11-996dac9474fb
+
+	column test
+		dataType: string
+		lineageTag: 5eb24cda-28f5-5802-a1dd-27825ebf19e9
+		summarizeBy: none
+		sourceColumn: test
+
+	column variable
+		dataType: string
+		lineageTag: b19232d0-871a-54f8-a752-e123b382eab9
+		summarizeBy: none
+		sourceColumn: variable
+
+	column n_group0
+		dataType: int64
+		lineageTag: 466800a9-fded-50e4-9904-e0b61ec33980
+		summarizeBy: none
+		sourceColumn: n_group0
+
+	column n_group1
+		dataType: int64
+		lineageTag: 9ec32c1d-be05-52b7-86f6-ff4930a36925
+		summarizeBy: none
+		sourceColumn: n_group1
+
+	column median_group0
+		dataType: double
+		lineageTag: 3f8e0755-b2dd-591d-9535-806d2e6cb256
+		summarizeBy: none
+		sourceColumn: median_group0
+
+	column median_group1
+		dataType: double
+		lineageTag: d34d7905-d18c-5f5a-afff-cf13db2fd1d4
+		summarizeBy: none
+		sourceColumn: median_group1
+
+	column statistic
+		dataType: double
+		lineageTag: fbe40963-ec5f-5fa2-a60c-0e5546f4ffa6
+		summarizeBy: none
+		sourceColumn: statistic
+
+	column p_value
+		dataType: double
+		lineageTag: 6b11ad63-d1f0-546a-96f8-b58a62bdad37
+		summarizeBy: none
+		sourceColumn: p_value
+
+	column effect_rank_biserial
+		dataType: double
+		lineageTag: 53661f6d-ec74-5dcc-8f50-46ff2f0ee021
+		summarizeBy: none
+		sourceColumn: effect_rank_biserial
+
+	column note
+		dataType: string
+		lineageTag: bfec5f80-756f-5eed-abc5-e8ff3a565692
+		summarizeBy: none
+		sourceColumn: note
+
+	partition spc_thi_heat_stress_tests = m
+		mode: import
+		queryGroup: SPC
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/spc/thi_heat_stress_tests.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Normalized = Table.TransformColumns(Headers, {{"n_group0", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"n_group1", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"median_group0", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"median_group1", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"statistic", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"p_value", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"effect_rank_biserial", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}}),
+				    Typed = Table.TransformColumnTypes(Normalized, {{"test", type text}, {"variable", type text}, {"n_group0", Int64.Type}, {"n_group1", Int64.Type}, {"median_group0", type number}, {"median_group1", type number}, {"statistic", type number}, {"p_value", type number}, {"effect_rank_biserial", type number}, {"note", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/spc/thi_heat_stress_tests.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả thi_heat_stress_tests từ reports/spc.
+

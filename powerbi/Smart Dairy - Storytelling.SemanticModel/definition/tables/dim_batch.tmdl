@@ -1,0 +1,55 @@
+/// Một dòng mỗi lô; giờ bắt đầu và kết thúc UTC.
+table dim_batch
+	lineageTag: 6e2353b7-38ae-516b-8c15-3106344f3413
+
+	column batch_key
+		dataType: int64
+		lineageTag: fc491c33-d690-5419-8c26-62865c1b0452
+		summarizeBy: none
+		sourceColumn: batch_key
+
+	column batch_id
+		dataType: string
+		lineageTag: b82b668a-f82f-57fd-8b4e-7a0f75d8b039
+		summarizeBy: none
+		sourceColumn: batch_id
+
+	column production_start
+		dataType: dateTime
+		formatString: dd/MM/yyyy HH:mm
+		lineageTag: c791bc87-f6db-5f8f-864a-f068c03270ea
+		summarizeBy: none
+		sourceColumn: production_start
+
+	column production_end
+		dataType: dateTime
+		formatString: dd/MM/yyyy HH:mm
+		lineageTag: c22ec1c0-c2db-50b4-864a-c07c18f5462b
+		summarizeBy: none
+		sourceColumn: production_end
+
+	column microbiology_status
+		dataType: string
+		lineageTag: d1a39975-3289-5a1b-a0cb-37d27137cb69
+		summarizeBy: none
+		sourceColumn: microbiology_status
+
+	partition dim_batch = m
+		mode: import
+		queryGroup: Gold
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DuongDanDuAn & "data/03_gold_marts/dim_batch.parquet")),
+				    UTC = Table.TransformColumns(Source, {{"production_start", (v) => if v = null then null else if Value.Is(v, type datetimezone) then DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(v, 0)) else DateTime.From(v), type nullable datetime}, {"production_end", (v) => if v = null then null else if Value.Is(v, type datetimezone) then DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(v, 0)) else DateTime.From(v), type nullable datetime}}),
+				    Typed = Table.TransformColumnTypes(UTC, {{"batch_key", Int64.Type}, {"batch_id", type text}, {"production_start", type datetime}, {"production_end", type datetime}, {"microbiology_status", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = data/03_gold_marts/dim_batch.parquet
+
+	annotation 'SmartDairy.Notes' = Một dòng mỗi lô; giờ bắt đầu và kết thúc UTC.
+

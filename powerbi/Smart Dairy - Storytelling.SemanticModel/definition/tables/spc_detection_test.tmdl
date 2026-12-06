@@ -1,0 +1,91 @@
+/// Kết quả detection_test từ reports/spc.
+table spc_detection_test
+	lineageTag: e5e221d5-663f-5ffe-9f31-148281c7f215
+
+	column scenario
+		dataType: string
+		lineageTag: 2110dd3f-faf1-58fb-88b3-c94877cbd1eb
+		summarizeBy: none
+		sourceColumn: scenario
+
+	column description
+		dataType: string
+		lineageTag: feccb8a8-5e5b-552d-aba1-59301823c302
+		summarizeBy: none
+		sourceColumn: description
+
+	column method
+		dataType: string
+		lineageTag: 026b4757-884b-59e3-878c-938ac6c408c3
+		summarizeBy: none
+		sourceColumn: method
+
+	column inject_batch_order
+		dataType: int64
+		lineageTag: 1387f19f-237e-5751-b2f4-b9bbcb411acb
+		summarizeBy: none
+		sourceColumn: inject_batch_order
+
+	column inject_batch_id
+		dataType: int64
+		lineageTag: 2f76e500-77f0-51f8-96a5-474df65e5243
+		summarizeBy: none
+		sourceColumn: inject_batch_id
+
+	column detected
+		dataType: boolean
+		lineageTag: 153f09ac-96bf-515c-8106-4afe61319e20
+		summarizeBy: none
+		sourceColumn: detected
+
+	column first_detect_batch_order
+		dataType: int64
+		lineageTag: 55aa8774-192d-5b72-8a6c-2f1b93040f94
+		summarizeBy: none
+		sourceColumn: first_detect_batch_order
+
+	column first_detect_batch_id
+		dataType: int64
+		lineageTag: 8a3f12f3-e0df-5975-8444-1477d328557d
+		summarizeBy: none
+		sourceColumn: first_detect_batch_id
+
+	column delay_batches
+		dataType: int64
+		lineageTag: 20bacf97-01be-5e1d-8282-ac183ca0d75a
+		summarizeBy: none
+		sourceColumn: delay_batches
+
+	column false_alarm_before_injection
+		dataType: boolean
+		lineageTag: 0a65ab93-0804-587a-92c1-966bbc4a5959
+		summarizeBy: none
+		sourceColumn: false_alarm_before_injection
+
+	column n_batches_phase2
+		dataType: int64
+		lineageTag: f0c8948e-0808-5813-99d4-c3a70b163698
+		summarizeBy: none
+		sourceColumn: n_batches_phase2
+
+	partition spc_detection_test = m
+		mode: import
+		queryGroup: SPC
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/spc/detection_test.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Normalized = Table.TransformColumns(Headers, {{"inject_batch_order", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"inject_batch_id", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"first_detect_batch_order", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"first_detect_batch_id", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"delay_batches", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"n_batches_phase2", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}}),
+				    Flags = Table.TransformColumns(Normalized, {{"detected", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"false_alarm_before_injection", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}}),
+				    Typed = Table.TransformColumnTypes(Flags, {{"scenario", type text}, {"description", type text}, {"method", type text}, {"inject_batch_order", Int64.Type}, {"inject_batch_id", Int64.Type}, {"detected", type logical}, {"first_detect_batch_order", Int64.Type}, {"first_detect_batch_id", Int64.Type}, {"delay_batches", Int64.Type}, {"false_alarm_before_injection", type logical}, {"n_batches_phase2", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/spc/detection_test.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả detection_test từ reports/spc.
+

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "da494907a17d0a44feed",
+  "position": {
+    "x": 42,
+    "y": 499,
+    "z": 30000,
+    "height": 146,
+    "width": 732,
+    "tabOrder": 30000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Lấy thu hồi thực tế trừ mức kỳ vọng theo độ béo và đạm. Dải hiệu suất 95% thể hiện độ bất định của trung bình nhóm. Để kết luận khác biệt giữa hai nhóm, đọc khoảng của chính chênh lệch đó.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "15pt",
+                      "fontWeight": "normal",
+                      "color": "#183B53"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

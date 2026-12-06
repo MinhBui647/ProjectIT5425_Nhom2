@@ -2,16 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "19ee2c24c7630d478164",
   "position": {
-    "x": 22,
-    "y": 27,
-    "z": 30,
-    "width": 1240,
-    "height": 55,
-    "tabOrder": 30
+    "x": 121,
+    "y": 14,
+    "z": 3000,
+    "height": 40,
+    "width": 1070,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "textbox",
-    "drillFilterOtherVisuals": true,
     "objects": {
       "general": [
         {
@@ -23,7 +22,7 @@
                     "value": "Nhiệt UHT mất tín hiệu giữa ca",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "28pt",
+                      "fontSize": "22pt",
                       "color": "#FFFFFF",
                       "fontWeight": "bold"
                     }
@@ -35,6 +34,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

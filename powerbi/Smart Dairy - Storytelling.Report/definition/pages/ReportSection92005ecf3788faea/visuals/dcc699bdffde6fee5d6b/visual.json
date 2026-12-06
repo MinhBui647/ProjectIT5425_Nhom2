@@ -1,0 +1,62 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "dcc699bdffde6fee5d6b",
+  "position": {
+    "x": 45.238211495535737,
+    "y": 777.14285714285734,
+    "z": 34000,
+    "height": 90,
+    "width": 1517.1428571428573,
+    "tabOrder": 34000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "QA nhập số lô có thể kiểm mỗi ngày và hai mức chi phí. Hệ thống xếp lô theo rủi ro trong từng ngày.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "15pt",
+                      "color": "#183b53"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "▲ Cao lấy mẫu trước, ◆ Trung bình kiểm khi còn suất, ○ Thấp theo lịch định kỳ. Kết quả xét nghiệm ở phần đối chiếu.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "15pt",
+                      "color": "#183b53"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Ngưỡng theo chi phí thay đổi theo số nhập. Hai đường hiệu quả cho biết chọn theo ưu tiên giúp bắt thêm bao nhiêu lô lỗi so với chọn ngẫu nhiên.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "15pt",
+                      "color": "#183b53"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

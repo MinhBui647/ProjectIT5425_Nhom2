@@ -1,0 +1,42 @@
+table 'Đường hiệu quả'
+	lineageTag: c68cdbc3-8c53-487a-a0f1-1069dfc22ef1
+
+	column 'Lô kiểm/ngày'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6b1cdd09-1916-4dce-983a-72d4d0ff78d7
+		summarizeBy: none
+		sourceColumn: Lô kiểm/ngày
+
+	column 'Theo ưu tiên'
+		dataType: int64
+		formatString: #,0
+		lineageTag: b90e3288-3e46-4341-916f-53ec0df2e09b
+		summarizeBy: none
+		sourceColumn: Theo ưu tiên
+
+	column 'Ngẫu nhiên'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d78b7a65-e109-46c3-934f-4c888c875b86
+		summarizeBy: none
+		sourceColumn: Ngẫu nhiên
+
+	partition 'Đường hiệu quả' = m
+		mode: import
+		source =
+				let
+				    Encoded = Text.Combine({
+				        "LZAxTsQwEAD7vCIPWJl4vbt2/oCo+AK6OyFCwxXUfIT6aCiooIzEP+4njBOUImPJk9nN7fo1Pp6uP29PN8thfX+V++PD8/j7eR5fTutlkbvD9fvjPC7HfhqmNAlPmiCVbJJTBU1UpSQDQ4qKpww2KSGR2pCxLEtLDqoYGjpsYlVyTjMc4pPkkgJu4lmypzIoqnO/klRcd8mNpuLCShvGbYxAVbs7ixayBTcmUadbcCOLVroMKlFEG116EiaFweEm4cxP17rLLrxh3djpWnfhSte6C890rbshxtaD764pXd9d4xvw5prT9d21Stf/3Zlu7K7zy+DNdaUbu+v04c31oBu765Vu7W5lfbq1u5WV6dbuck3p1u7CzA63jYNu624/0v0D"
+				    }),
+				    Bytes = Binary.Decompress(Binary.FromText(Encoded, BinaryEncoding.Base64), Compression.Deflate),
+				    Data = Csv.Document(Bytes, [Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Data, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Lô kiểm/ngày", type number}, {"Theo ưu tiên", Int64.Type}, {"Ngẫu nhiên", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

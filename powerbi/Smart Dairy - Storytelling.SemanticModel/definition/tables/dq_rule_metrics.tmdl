@@ -1,0 +1,79 @@
+/// Chi tiết từng quy tắc của mỗi lần kiểm tra chất lượng.
+table dq_rule_metrics
+	lineageTag: f42dbea0-4472-57a8-ab14-a32b0cae0865
+
+	column run_id
+		dataType: string
+		lineageTag: 897d56dd-a79a-5863-b540-5a535469d0a5
+		summarizeBy: none
+		sourceColumn: run_id
+
+	column rule_id
+		dataType: string
+		lineageTag: 2a4e37cf-0ed9-5035-8aad-908c972996b2
+		summarizeBy: none
+		sourceColumn: rule_id
+
+	column dimension
+		dataType: string
+		lineageTag: 38f313eb-e4fe-5f13-aeac-bfde8479d5b3
+		summarizeBy: none
+		sourceColumn: dimension
+
+	column severity
+		dataType: string
+		lineageTag: 4f0c9d53-963c-5500-a22d-220ab8ddfbdc
+		summarizeBy: none
+		sourceColumn: severity
+
+	column description
+		dataType: string
+		lineageTag: 90274c45-0ef5-523b-bac0-bbcb8ee0059f
+		summarizeBy: none
+		sourceColumn: description
+
+	column passed
+		dataType: boolean
+		lineageTag: cab9e83a-4cf6-52b9-9444-f2cd59b378ca
+		summarizeBy: none
+		sourceColumn: passed
+
+	column row_count
+		dataType: int64
+		lineageTag: 368ebc19-c913-5ef0-ac27-44594fb7b8df
+		summarizeBy: none
+		sourceColumn: row_count
+
+	column invalid_count
+		dataType: int64
+		lineageTag: c5a7fc6c-950e-576f-9e60-629826ef57c7
+		summarizeBy: none
+		sourceColumn: invalid_count
+
+	partition dq_rule_metrics = m
+		mode: import
+		queryGroup: 'Chất lượng dữ liệu'
+		source =
+				let
+				    Rows = List.Combine(List.Transform(dq_summary_json[document], (d) =>
+				         let Rules=Record.FieldOrDefault(d,"rule_metrics", []),
+				             RuleRecords=if Value.Is(Rules,type record) then Table.ToRecords(Record.ToTable(Rules)) else {}
+				         in List.Transform(RuleRecords, (r) =>
+				              let v = r[Value]
+				              in [run_id=d[run_id],rule_id=r[Name],dimension=Record.FieldOrDefault(v,"dimension"),
+				                  severity=Record.FieldOrDefault(v,"severity"),description=Record.FieldOrDefault(v,"description"),
+				                  passed=Record.FieldOrDefault(v,"passed"),row_count=Record.FieldOrDefault(v,"row_count"),
+				                  invalid_count=Record.FieldOrDefault(v,"invalid_count",Record.FieldOrDefault(v,"invalid_row_count"))]))),
+				    Data = Table.FromRecords(Rows, {"run_id", "rule_id", "dimension", "severity", "description", "passed", "row_count", "invalid_count"}, MissingField.UseNull),
+				    Typed = Table.TransformColumnTypes(Data, {{"run_id", type text}, {"rule_id", type text}, {"dimension", type text}, {"severity", type text}, {"description", type text}, {"passed", type logical}, {"row_count", Int64.Type}, {"invalid_count", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/data_quality
+
+	annotation 'SmartDairy.Notes' = Chi tiết từng quy tắc của mỗi lần kiểm tra chất lượng.
+

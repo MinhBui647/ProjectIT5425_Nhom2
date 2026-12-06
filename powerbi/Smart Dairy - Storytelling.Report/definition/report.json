@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "Smart Dairy",
+      "name": "Custom3524460802309407.json",
       "reportVersionAtImport": {
         "visual": "2.15.0",
         "report": "3.4.0",
@@ -65,18 +65,18 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "FarmMap.png",
-          "path": "FarmMap.png",
-          "type": "Image"
-        },
-        {
-          "name": "Smart Dairy",
-          "path": "Smart Dairy",
+          "name": "Custom3524460802309407.json",
+          "path": "Custom3524460802309407.json",
           "type": "CustomTheme"
         },
         {
-          "name": "YieldGroups.png",
-          "path": "YieldGroups.png",
+          "name": "MilkDropMascot.png",
+          "path": "MilkDropMascot.png",
+          "type": "Image"
+        },
+        {
+          "name": "VietnamFarmRegions.png",
+          "path": "VietnamFarmRegions.png",
           "type": "Image"
         }
       ]

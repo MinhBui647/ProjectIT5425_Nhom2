@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "123767f127fa76984e90",
   "position": {
-    "x": 799,
-    "y": 748,
-    "z": 230,
-    "height": 155,
-    "width": 777,
-    "tabOrder": 230
+    "x": 987.14285714285722,
+    "y": 1172.8571428571429,
+    "z": 24000,
+    "height": 292.85714285714289,
+    "width": 588.57142857142856,
+    "tabOrder": 24000
   },
   "visual": {
     "visualType": "tableEx",
@@ -20,63 +20,100 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Năng lực UHT"
+                      "Entity": "Lịch"
                     }
                   },
-                  "Property": "Giai đoạn"
+                  "Property": "Ngày"
                 }
               },
-              "queryRef": "Năng lực UHT.Giai đoạn",
-              "nativeQueryRef": "Giai đoạn",
-              "active": true
+              "queryRef": "Lịch.Ngày",
+              "nativeQueryRef": "Ngày",
+              "active": true,
+              "displayName": "Ngày"
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Năng lực UHT"
+                      "Entity": "UHT theo lô"
                     }
                   },
-                  "Property": "Cpk"
+                  "Property": "Cpk trong kỳ"
                 }
               },
-              "queryRef": "Năng lực UHT.Cpk",
-              "nativeQueryRef": "Cpk",
-              "active": true
+              "queryRef": "UHT theo lô.Cpk trong kỳ",
+              "nativeQueryRef": "Cpk trong kỳ",
+              "active": true,
+              "displayName": "Cpk"
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Năng lực UHT"
+                      "Entity": "UHT theo lô"
                     }
                   },
-                  "Property": "Ngoài chuẩn (ppm)"
+                  "Property": "Ngoài dải trong kỳ"
                 }
               },
-              "queryRef": "Năng lực UHT.Ngoài chuẩn (ppm)",
-              "nativeQueryRef": "Ngoài chuẩn (ppm)",
-              "active": true
+              "queryRef": "UHT theo lô.Ngoài dải trong kỳ",
+              "nativeQueryRef": "Ngoài dải trong kỳ",
+              "active": true,
+              "displayName": "Ngoài dải (ppm)"
             },
             {
               "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "UHT theo lô"
+                    }
+                  },
+                  "Property": "Đánh giá theo kỳ"
+                }
+              },
+              "queryRef": "UHT theo lô.Đánh giá theo kỳ",
+              "nativeQueryRef": "Đánh giá theo kỳ",
+              "active": true,
+              "displayName": "Đánh giá"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Năng lực UHT"
+                      "Entity": "Xem theo"
                     }
                   },
-                  "Property": "Đánh giá"
+                  "Property": "Xem theo"
                 }
               },
-              "queryRef": "Năng lực UHT.Đánh giá",
-              "nativeQueryRef": "Đánh giá",
-              "active": true
+              "index": 0,
+              "length": 1
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "UHT theo lô"
+                  }
+                },
+                "Property": "Đánh giá theo kỳ"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
       }
     },
     "objects": {
@@ -95,7 +132,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E4EDF1'"
+                      "Value": "'#E8F1F7'"
                     }
                   }
                 }
@@ -119,7 +156,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#163850'"
                     }
                   }
                 }
@@ -130,7 +167,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#123042'"
+                      "Value": "'#E3F3FC'"
                     }
                   }
                 }
@@ -139,11 +176,32 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11.0D"
+                  "Value": "12.0D"
                 }
               }
             },
             "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "bold": {
               "expr": {
                 "Literal": {
                   "Value": "true"
@@ -161,7 +219,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#112C3C'"
+                      "Value": "'#163850'"
                     }
                   }
                 }
@@ -181,7 +239,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11.0D"
+                  "Value": "12.0D"
                 }
               }
             },
@@ -189,6 +247,13 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -217,13 +282,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "146.0D"
+                  "Value": "208.0301983517074D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Năng lực UHT.Giai đoạn"
+            "metadata": "UHT theo lô.Đánh giá theo kỳ"
           }
         },
         {
@@ -231,13 +296,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "85.0D"
+                  "Value": "105.65252178737111D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Năng lực UHT.Cpk"
+            "metadata": "Lịch.Ngày"
           }
         },
         {
@@ -245,27 +310,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "145.0D"
+                  "Value": "185.36358694100136D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Năng lực UHT.Ngoài chuẩn (ppm)"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "330.0D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Năng lực UHT.Đánh giá"
+            "metadata": "UHT theo lô.Ngoài dải trong kỳ"
           }
         }
       ]
@@ -308,7 +359,28 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Theo kỳ và dây chuyền đã chọn · độ biến thiên chuẩn lấy từ tháng 1'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11.0D"
                 }
               }
             }
@@ -330,7 +402,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#CDDCE4'"
+                      "Value": "'#D6E7F2'"
                     }
                   }
                 }
@@ -339,7 +411,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "9.0D"
+                  "Value": "15.0D"
                 }
               }
             }
@@ -359,7 +431,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Năng lực giữ nhiệt trong dải 137–142 °C'"
+                  "Value": "'Năng lực giữ nhiệt UHT trong dải 137–142 °C'"
                 }
               }
             },
@@ -382,7 +454,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#112C3C'"
+                      "Value": "'#163850'"
                     }
                   }
                 }
@@ -391,7 +463,38 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#567B93'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87.0D"
                 }
               }
             }

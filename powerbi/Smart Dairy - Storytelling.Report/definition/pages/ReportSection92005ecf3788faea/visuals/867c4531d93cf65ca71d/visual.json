@@ -1,0 +1,62 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "867c4531d93cf65ca71d",
+  "position": {
+    "x": 45.238037109375014,
+    "y": 941.90477643694214,
+    "z": 27000,
+    "height": 91.428571428571431,
+    "width": 1517.1428571428573,
+    "tabOrder": 27000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Cột xanh là hao hụt thường ngày, phần đỏ là hao hụt quy cho lô lỗi. Mốc tuần đủ 7 ngày giúp nhận ra kỳ bất thường.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "15pt",
+                      "color": "#183b53"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Nhập giá thu mua theo đồng/lít, hoặc nhập 0 để dùng GDT tham chiếu (USD). Chấm đỏ ở biểu đồ theo lô là lô dưới giới hạn từng dây chuyền.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "15pt",
+                      "color": "#183b53"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Chênh lệch thu hồi so với mức kỳ vọng đã xét độ béo và đạm đầu vào. Đọc khoảng 95% để biết độ bất định.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "15pt",
+                      "color": "#183b53"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

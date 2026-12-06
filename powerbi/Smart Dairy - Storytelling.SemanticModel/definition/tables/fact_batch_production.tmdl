@@ -1,0 +1,142 @@
+/// Bảng chỉ số sản xuất chính; một dòng mỗi lô.
+table fact_batch_production
+	lineageTag: 5fc35157-eaf9-52f2-b251-bda135494c58
+
+	column batch_key
+		dataType: int64
+		lineageTag: 029003ce-931a-51f0-a335-7125d4b91c49
+		summarizeBy: none
+		sourceColumn: batch_key
+
+	column date_key
+		dataType: int64
+		lineageTag: c4eb13fe-04ca-5b38-b6e4-95a6d7049edd
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column start_time_key
+		dataType: int64
+		lineageTag: 7849a9ba-2139-522a-ac36-f511d50335ec
+		summarizeBy: none
+		sourceColumn: start_time_key
+
+	column line_key
+		dataType: int64
+		lineageTag: 99c603c8-e138-5323-a2e5-7eede9d97d82
+		summarizeBy: none
+		sourceColumn: line_key
+
+	column product_key
+		dataType: int64
+		lineageTag: 6da77f56-e674-5e6d-beef-39bd937a479c
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column farm_key
+		dataType: int64
+		lineageTag: 45a2cbcf-f94d-5158-89f2-ffd559930884
+		summarizeBy: none
+		sourceColumn: farm_key
+
+	column duration_min
+		dataType: double
+		lineageTag: 712a2cd6-fe4f-54be-9f13-60edcf858cac
+		summarizeBy: none
+		sourceColumn: duration_min
+
+	column fat_in
+		dataType: double
+		lineageTag: 9041884e-18ba-52e4-bbb4-6c37b93af8f6
+		summarizeBy: none
+		sourceColumn: fat_in
+
+	column protein_in
+		dataType: double
+		lineageTag: 5ddafb3c-ce44-5793-b58c-ca2ef9810c8d
+		summarizeBy: none
+		sourceColumn: protein_in
+
+	column acidity_sh
+		dataType: double
+		lineageTag: 66b04e47-7c19-582f-844d-b374d62a0948
+		summarizeBy: none
+		sourceColumn: acidity_sh
+
+	column yield_recovery_pct
+		dataType: double
+		lineageTag: 3774ed22-90b5-549e-8093-4e7d253b64ce
+		summarizeBy: none
+		sourceColumn: yield_recovery_pct
+
+	column batch_defect_flag
+		dataType: int64
+		lineageTag: cc07f3bd-24fb-5675-913a-1ac55716d761
+		summarizeBy: none
+		sourceColumn: batch_defect_flag
+
+	column n_readings
+		dataType: int64
+		lineageTag: b473736d-c1c6-53d1-8307-4e5e6ffa379c
+		summarizeBy: none
+		sourceColumn: n_readings
+
+	column uht_temp_avg
+		dataType: double
+		lineageTag: 125a0dba-406d-5ca1-9f9e-7a5f55b757dd
+		summarizeBy: none
+		sourceColumn: uht_temp_avg
+
+	column uht_temp_std
+		dataType: double
+		lineageTag: 67ad9a16-c424-50a7-aaea-1f450fe1ae99
+		summarizeBy: none
+		sourceColumn: uht_temp_std
+
+	column uht_temp_min
+		dataType: double
+		lineageTag: d3807327-b52d-56b6-a859-1f9c868001cd
+		summarizeBy: none
+		sourceColumn: uht_temp_min
+
+	column uht_temp_max
+		dataType: double
+		lineageTag: 2a780a9a-972e-5dad-bdaf-0442d1222073
+		summarizeBy: none
+		sourceColumn: uht_temp_max
+
+	column flow_rate_avg
+		dataType: double
+		lineageTag: df94b017-d0e9-526c-9ea4-a69165ef1cd2
+		summarizeBy: none
+		sourceColumn: flow_rate_avg
+
+	column power_kwh
+		dataType: double
+		lineageTag: a93fe3b3-11ca-5e40-ada8-3ee6028d918d
+		summarizeBy: none
+		sourceColumn: power_kwh
+
+	column n_anomalies
+		dataType: int64
+		lineageTag: 7bbe58bf-64c7-5847-b66e-caa1f63a7669
+		summarizeBy: none
+		sourceColumn: n_anomalies
+
+	partition fact_batch_production = m
+		mode: import
+		queryGroup: Gold
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DuongDanDuAn & "data/03_gold_marts/fact_batch_production.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"batch_key", Int64.Type}, {"date_key", Int64.Type}, {"start_time_key", Int64.Type}, {"line_key", Int64.Type}, {"product_key", Int64.Type}, {"farm_key", Int64.Type}, {"duration_min", type number}, {"fat_in", type number}, {"protein_in", type number}, {"acidity_sh", type number}, {"yield_recovery_pct", type number}, {"batch_defect_flag", Int64.Type}, {"n_readings", Int64.Type}, {"uht_temp_avg", type number}, {"uht_temp_std", type number}, {"uht_temp_min", type number}, {"uht_temp_max", type number}, {"flow_rate_avg", type number}, {"power_kwh", type number}, {"n_anomalies", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = data/03_gold_marts/fact_batch_production.parquet
+
+	annotation 'SmartDairy.Notes' = Bảng chỉ số sản xuất chính; một dòng mỗi lô.
+

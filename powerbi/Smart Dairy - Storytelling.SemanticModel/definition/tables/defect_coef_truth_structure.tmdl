@@ -1,0 +1,103 @@
+/// Kết quả defect_coef_truth_structure từ reports/models.
+table defect_coef_truth_structure
+	lineageTag: 37576379-12d0-539e-a5ef-59fd0a064f9a
+
+	column term
+		dataType: string
+		lineageTag: 74ab2409-7774-5c78-a0a2-b4abc09e70e1
+		summarizeBy: none
+		sourceColumn: term
+
+	column beta_std
+		dataType: double
+		lineageTag: b9641b82-f0f2-5f94-ace8-590ed1d151f4
+		summarizeBy: none
+		sourceColumn: beta_std
+
+	column se_std
+		dataType: double
+		lineageTag: 49646c52-2b36-5388-a2bd-977c695546b8
+		summarizeBy: none
+		sourceColumn: se_std
+
+	column p_value
+		dataType: double
+		lineageTag: 8a1afe9a-6f17-5351-87df-c827944df88d
+		summarizeBy: none
+		sourceColumn: p_value
+
+	column or_per_sd
+		dataType: double
+		lineageTag: c6e66107-103b-5e35-ad62-1e1fef2e2fd3
+		summarizeBy: none
+		sourceColumn: or_per_sd
+
+	column or_per_sd_ci_low
+		dataType: double
+		lineageTag: fec35978-ed58-5fce-9c34-c94bb06eb5bd
+		summarizeBy: none
+		sourceColumn: or_per_sd_ci_low
+
+	column or_per_sd_ci_high
+		dataType: double
+		lineageTag: 6b9777f4-e5c4-51fe-8567-7ca483e11413
+		summarizeBy: none
+		sourceColumn: or_per_sd_ci_high
+
+	column beta_per_unit
+		dataType: double
+		lineageTag: 1aee636f-c699-51e6-9c4c-3a77ee1756fd
+		summarizeBy: none
+		sourceColumn: beta_per_unit
+
+	column beta_per_unit_ci_low
+		dataType: double
+		lineageTag: 2c7215f5-d597-5590-8b5d-9cb1e76ff156
+		summarizeBy: none
+		sourceColumn: beta_per_unit_ci_low
+
+	column beta_per_unit_ci_high
+		dataType: double
+		lineageTag: 206c1d63-58e4-5f5b-b883-f7fc69e48c6d
+		summarizeBy: none
+		sourceColumn: beta_per_unit_ci_high
+
+	column truth_per_unit
+		dataType: double
+		lineageTag: 7a033598-9e24-51b5-aa6a-c87b9210f06e
+		summarizeBy: none
+		sourceColumn: truth_per_unit
+
+	column truth_in_ci
+		dataType: boolean
+		lineageTag: bb8fc506-4932-56dc-a27e-16e22ab0351f
+		summarizeBy: none
+		sourceColumn: truth_in_ci
+
+	column sign_ok
+		dataType: boolean
+		lineageTag: 7964ece9-cbe3-504d-a4e3-09981d23eea8
+		summarizeBy: none
+		sourceColumn: sign_ok
+
+	partition defect_coef_truth_structure = m
+		mode: import
+		queryGroup: 'Kết quả mô hình'
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/models/defect_coef_truth_structure.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Normalized = Table.TransformColumns(Headers, {{"beta_std", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"se_std", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"p_value", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"or_per_sd", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"or_per_sd_ci_low", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"or_per_sd_ci_high", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"beta_per_unit", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"beta_per_unit_ci_low", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"beta_per_unit_ci_high", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"truth_per_unit", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}}),
+				    Flags = Table.TransformColumns(Normalized, {{"truth_in_ci", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"sign_ok", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}}),
+				    Typed = Table.TransformColumnTypes(Flags, {{"term", type text}, {"beta_std", type number}, {"se_std", type number}, {"p_value", type number}, {"or_per_sd", type number}, {"or_per_sd_ci_low", type number}, {"or_per_sd_ci_high", type number}, {"beta_per_unit", type number}, {"beta_per_unit_ci_low", type number}, {"beta_per_unit_ci_high", type number}, {"truth_per_unit", type number}, {"truth_in_ci", type logical}, {"sign_ok", type logical}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/models/defect_coef_truth_structure.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả defect_coef_truth_structure từ reports/models.
+

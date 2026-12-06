@@ -1,0 +1,102 @@
+expression DuongDanDuAn = "D:\2026_1\data_visualization\milk_factory_test_for_visualize\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 25c9c692-738f-4c12-a5ae-7557588433f3
+	queryGroup: 'Nguồn và tham số'
+
+	annotation PBI_ResultType = Text
+
+expression fact_sensor_telemetry =
+		let
+		    Source = Parquet.Document(File.Contents(DuongDanDuAn & "data/03_gold_marts/fact_sensor_telemetry.parquet")),
+		    UTC = Table.TransformColumns(Source, {{"timestamp", (v) => if v = null then null else if Value.Is(v, type datetimezone) then DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(v, 0)) else DateTime.From(v), type nullable datetime}}),
+		    Typed = Table.TransformColumnTypes(UTC, {{"timestamp", type datetime}, {"date_key", Int64.Type}, {"time_key", Int64.Type}, {"line_key", Int64.Type}, {"batch_key", Int64.Type}, {"preheat_temp", type number}, {"uht_temp", type number}, {"homo_press_stage1", type number}, {"homo_press_stage2", type number}, {"flow_rate", type number}, {"conductivity", type number}, {"power_kw", type number}, {"is_anomaly_flag", Int64.Type}}, "en-US")
+		in
+		    Typed
+	lineageTag: c4733190-19d7-41e2-bf8a-950064f442b1
+	queryGroup: Gold
+
+	annotation PBI_ResultType = Table
+
+expression spc_nelson_violations_parquet =
+		let
+		    Source = Parquet.Document(File.Contents(DuongDanDuAn & "reports/spc/nelson_violations.parquet")),
+		    UTC = Table.TransformColumns(Source, {{"timestamp", (v) => if v = null then null else if Value.Is(v, type datetimezone) then DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(v, 0)) else DateTime.From(v), type nullable datetime}}),
+		    Typed = Table.TransformColumnTypes(UTC, {{"point_id", Int64.Type}, {"timestamp", type datetime}, {"batch_key", Int64.Type}, {"value", type number}, {"chart", type text}, {"rule", Int64.Type}, {"description", type text}, {"phase", type text}}, "en-US")
+		in
+		    Typed
+	lineageTag: 061d0728-66ca-40d2-97eb-bb7eb1a6c935
+	queryGroup: SPC
+
+	annotation PBI_ResultType = Table
+
+expression dq_summary_json =
+		let
+		    Files = Folder.Files(DuongDanDuAn & "reports/data_quality"),
+		    Summaries = Table.SelectRows(Files, each [Name] = "summary.json"),
+		    Parsed = Table.AddColumn(Summaries, "document", each Json.Document([Content]), type record)
+		in
+		    Table.SelectColumns(Parsed, {"document"})
+	lineageTag: b4315eea-189c-48bc-ba96-0ad72e994bfb
+	queryGroup: 'Chất lượng dữ liệu'
+
+	annotation PBI_ResultType = Table
+
+expression model_json_monitoring_t2 = Json.Document(File.Contents(DuongDanDuAn & "models/monitoring_t2.json"))
+	lineageTag: e4a6ce73-6692-4e40-8d0a-216cfe3a71a0
+	queryGroup: 'Tham số mô hình'
+
+	annotation PBI_ResultType = Record
+
+expression model_json_em_sensor_mvn = Json.Document(File.Contents(DuongDanDuAn & "models/em_sensor_mvn.json"))
+	lineageTag: bf43cfd0-962a-409b-baa6-bd79cbdf9106
+	queryGroup: 'Tham số mô hình'
+
+	annotation PBI_ResultType = Record
+
+expression model_json_defect_model_real = Json.Document(File.Contents(DuongDanDuAn & "models/defect_model_real.json"))
+	lineageTag: b4cbe5a0-c69a-49df-8950-db7333a33da0
+	queryGroup: 'Tham số mô hình'
+
+	annotation PBI_ResultType = Record
+
+expression model_json_yield_monitor = Json.Document(File.Contents(DuongDanDuAn & "models/yield_monitor.json"))
+	lineageTag: 62a725d1-f02f-4069-83e2-a918e03c1195
+	queryGroup: 'Tham số mô hình'
+
+	annotation PBI_ResultType = Record
+
+expression model_json_yield_expected = Json.Document(File.Contents(DuongDanDuAn & "models/yield_expected.json"))
+	lineageTag: 225579a1-7167-47ab-9764-2483b8a9bfb5
+	queryGroup: 'Tham số mô hình'
+
+	annotation PBI_ResultType = Record
+
+expression model_json_yield_groups = Json.Document(File.Contents(DuongDanDuAn & "models/yield_groups.json"))
+	lineageTag: 84f4130e-87ef-4d4c-bcfb-eedb9f8e4709
+	queryGroup: 'Tham số mô hình'
+
+	annotation PBI_ResultType = Record
+
+expression model_json_yield_loss = Json.Document(File.Contents(DuongDanDuAn & "models/yield_loss.json"))
+	lineageTag: 6101ad8c-8d43-4166-9425-9549ab7434a2
+	queryGroup: 'Tham số mô hình'
+
+	annotation PBI_ResultType = Record
+
+expression rpt_json_summary = Json.Document(File.Contents(DuongDanDuAn & "reports/models/summary.json"))
+	lineageTag: ff4fd4c2-7f3a-49ef-a348-597ae43068c4
+	queryGroup: 'Kết quả mô hình'
+
+	annotation PBI_ResultType = Record
+
+expression rpt_json_spc_limits = Json.Document(File.Contents(DuongDanDuAn & "reports/spc/spc_limits.json"))
+	lineageTag: 5455e4a0-7cc0-49b9-b5d3-073a09047ead
+	queryGroup: SPC
+
+	annotation PBI_ResultType = Record
+
+expression rpt_json_selected_features = Json.Document(File.Contents(DuongDanDuAn & "reports/spc/selected_features.json"))
+	lineageTag: a6fb5182-1d76-4e67-aab6-65698cc1ab64
+	queryGroup: SPC
+
+	annotation PBI_ResultType = Record
+

@@ -1,0 +1,131 @@
+model Model
+	culture: vi-VN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Gold
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Kết quả mô hình'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup SPC
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup 'Chất lượng dữ liệu'
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup 'Tham số mô hình'
+
+	annotation PBI_QueryGroupOrder = 4
+
+queryGroup Benchmark
+
+	annotation PBI_QueryGroupOrder = 5
+
+queryGroup 'Nguồn và tham số'
+
+	annotation PBI_QueryGroupOrder = 6
+
+annotation PBI_QueryOrder = ["Lô", "Lịch", "Việc cần làm", "8 tuần", "Phút máy", "Mất tín hiệu", "Quy tắc cảm biến", "Năng lực UHT", "Ngưỡng QA", "Đường hiệu quả", "Nhóm thu hồi", "Trang trại", "Thị trường", "Nhân lực QA", "Chi phí kiểm", "Chi phí bỏ sót", "Giá thu mua", "Thử mất UHT", "DuongDanDuAn", "fact_sensor_telemetry", "spc_nelson_violations_parquet", "dq_summary_json", "model_json_monitoring_t2", "model_json_em_sensor_mvn", "model_json_defect_model_real", "model_json_yield_monitor", "model_json_yield_expected", "model_json_yield_groups", "model_json_yield_loss", "rpt_json_summary", "rpt_json_spc_limits", "rpt_json_selected_features", "batch_features", "dim_batch", "dim_date", "dim_farm", "dim_line", "dim_product", "dim_time", "fact_batch_production", "fact_external_market_weather", "sensor_telemetry_by_batch", "defect_calibration", "defect_coef_selected", "defect_coef_truth_structure", "defect_cost_curve", "defect_cv_folds", "defect_gain", "defect_hosmer_lemeshow_oof", "defect_predictions", "defect_ranking", "defect_selection_frequency", "em_cach_dien_tung_cam_bien", "em_filled_valid_mat_tin_hieu_zscore", "em_filled_valid_mcar_zscore", "em_hanh_dong_khi_mat_uht", "em_loglik_history", "em_rmse_original_units", "em_rmse_zscore", "lo_can_kiem_tra_phase2", "t2_bao_dong_theo_phut", "t2_gan_co_theo_lo", "t2_loi_gia_lap", "yield_expected_coef", "yield_expected_coef_full", "yield_expected_per_batch", "yield_groups_anova", "yield_groups_farm_id_means", "yield_groups_farm_id_tukey", "yield_groups_line_id_means", "yield_groups_line_id_tukey", "yield_groups_shift_code_means", "yield_groups_shift_code_tukey", "yield_groups_sku_id_means", "yield_groups_sku_id_tukey", "yield_loss_per_batch", "yield_loss_weekly", "yield_loss_weekly_usd", "yield_monitor_LINE_UHT_1", "yield_monitor_LINE_UHT_2", "spc_capability", "spc_correlation_pearson", "spc_correlation_pearson_pvalues", "spc_correlation_spearman", "spc_correlation_spearman_pvalues", "spc_correlation_target", "spc_correlation_thi", "spc_detection_montecarlo", "spc_detection_test", "spc_eda_summary", "spc_nelson_summary", "spc_nelson_violations", "spc_series", "spc_series_batch", "spc_thi_heat_stress_tests", "spc_vif", "benchmark_results", "dq_runs", "dq_rule_metrics", "model_parameters"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Lô
+ref table Lịch
+ref table 'Việc cần làm'
+ref table '8 tuần'
+ref table 'Phút máy'
+ref table 'Mất tín hiệu'
+ref table 'Quy tắc cảm biến'
+ref table 'Năng lực UHT'
+ref table 'Ngưỡng QA'
+ref table 'Đường hiệu quả'
+ref table 'Nhóm thu hồi'
+ref table 'Trang trại'
+ref table 'Thị trường'
+ref table 'Nhân lực QA'
+ref table 'Chi phí kiểm'
+ref table 'Chi phí bỏ sót'
+ref table 'Giá thu mua'
+ref table 'Thử mất UHT'
+ref table batch_features
+ref table dim_batch
+ref table dim_date
+ref table dim_farm
+ref table dim_line
+ref table dim_product
+ref table dim_time
+ref table fact_batch_production
+ref table fact_external_market_weather
+ref table sensor_telemetry_by_batch
+ref table defect_calibration
+ref table defect_coef_selected
+ref table defect_coef_truth_structure
+ref table defect_cost_curve
+ref table defect_cv_folds
+ref table defect_gain
+ref table defect_hosmer_lemeshow_oof
+ref table defect_predictions
+ref table defect_ranking
+ref table defect_selection_frequency
+ref table em_cach_dien_tung_cam_bien
+ref table em_filled_valid_mat_tin_hieu_zscore
+ref table em_filled_valid_mcar_zscore
+ref table em_hanh_dong_khi_mat_uht
+ref table em_loglik_history
+ref table em_rmse_original_units
+ref table em_rmse_zscore
+ref table lo_can_kiem_tra_phase2
+ref table t2_bao_dong_theo_phut
+ref table t2_gan_co_theo_lo
+ref table t2_loi_gia_lap
+ref table yield_expected_coef
+ref table yield_expected_coef_full
+ref table yield_expected_per_batch
+ref table yield_groups_anova
+ref table yield_groups_farm_id_means
+ref table yield_groups_farm_id_tukey
+ref table yield_groups_line_id_means
+ref table yield_groups_line_id_tukey
+ref table yield_groups_shift_code_means
+ref table yield_groups_shift_code_tukey
+ref table yield_groups_sku_id_means
+ref table yield_groups_sku_id_tukey
+ref table yield_loss_per_batch
+ref table yield_loss_weekly
+ref table yield_loss_weekly_usd
+ref table yield_monitor_LINE_UHT_1
+ref table yield_monitor_LINE_UHT_2
+ref table spc_capability
+ref table spc_correlation_pearson
+ref table spc_correlation_pearson_pvalues
+ref table spc_correlation_spearman
+ref table spc_correlation_spearman_pvalues
+ref table spc_correlation_target
+ref table spc_correlation_thi
+ref table spc_detection_montecarlo
+ref table spc_detection_test
+ref table spc_eda_summary
+ref table spc_nelson_summary
+ref table spc_nelson_violations
+ref table spc_series
+ref table spc_series_batch
+ref table spc_thi_heat_stress_tests
+ref table spc_vif
+ref table benchmark_results
+ref table dq_runs
+ref table dq_rule_metrics
+ref table model_parameters
+ref table 'Xem theo'
+ref table 'UHT theo lô'
+

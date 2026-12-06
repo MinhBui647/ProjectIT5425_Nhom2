@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "f530fb0b5d3dd10908d3",
+  "position": {
+    "x": 826,
+    "y": 730,
+    "z": 32000,
+    "height": 146,
+    "width": 732,
+    "tabOrder": 32000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Năng lực QA là số lô tối đa có thể lấy mẫu mỗi ngày. Biểu đồ hiệu quả so số lô lỗi bắt được theo thứ tự ưu tiên với kỳ vọng nếu chọn ngẫu nhiên trong ngày.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "15pt",
+                      "fontWeight": "normal",
+                      "color": "#183B53"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

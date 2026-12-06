@@ -1,0 +1,90 @@
+/// Kết quả detection_montecarlo từ reports/spc.
+table spc_detection_montecarlo
+	lineageTag: 9fe91d8e-18a7-5bd5-929d-dcab59a976d2
+
+	column scenario
+		dataType: string
+		lineageTag: 2f2e2ff3-adf4-559a-8ee0-40988f38078e
+		summarizeBy: none
+		sourceColumn: scenario
+
+	column description
+		dataType: string
+		lineageTag: 51912f91-8586-53b1-8a0c-d1dba4c10142
+		summarizeBy: none
+		sourceColumn: description
+
+	column method
+		dataType: string
+		lineageTag: 64caf700-0a0a-510f-8378-442be51b9660
+		summarizeBy: none
+		sourceColumn: method
+
+	column n_rep
+		dataType: int64
+		lineageTag: c1601b6e-b5cd-57d2-9b9f-eebaae1a7367
+		summarizeBy: none
+		sourceColumn: n_rep
+
+	column inject_at
+		dataType: int64
+		lineageTag: b1861bcc-4aaa-5579-a752-9e0155d271bb
+		summarizeBy: none
+		sourceColumn: inject_at
+
+	column horizon
+		dataType: int64
+		lineageTag: efce8147-eb6f-56fc-885d-fbda0c11c934
+		summarizeBy: none
+		sourceColumn: horizon
+
+	column detect_rate
+		dataType: double
+		lineageTag: cf3f72c0-a547-5abb-8337-538942f0a236
+		summarizeBy: none
+		sourceColumn: detect_rate
+
+	column detect_within_10_rate
+		dataType: double
+		lineageTag: 1f058801-021e-52ad-a2e7-20eb4f4ca38d
+		summarizeBy: none
+		sourceColumn: detect_within_10_rate
+
+	column mean_delay_subgroups
+		dataType: double
+		lineageTag: a78c2c85-4c48-5723-9665-a1b9d01498f1
+		summarizeBy: none
+		sourceColumn: mean_delay_subgroups
+
+	column median_delay_subgroups
+		dataType: double
+		lineageTag: 0ad97367-d7e3-54e1-89a3-924cb5fa3d86
+		summarizeBy: none
+		sourceColumn: median_delay_subgroups
+
+	column false_alarm_before_rate
+		dataType: double
+		lineageTag: 2dc223d0-4a44-56c6-b8ca-e8279acd232c
+		summarizeBy: none
+		sourceColumn: false_alarm_before_rate
+
+	partition spc_detection_montecarlo = m
+		mode: import
+		queryGroup: SPC
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/spc/detection_montecarlo.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Normalized = Table.TransformColumns(Headers, {{"n_rep", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"inject_at", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"horizon", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"detect_rate", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"detect_within_10_rate", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"mean_delay_subgroups", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"median_delay_subgroups", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"false_alarm_before_rate", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}}),
+				    Typed = Table.TransformColumnTypes(Normalized, {{"scenario", type text}, {"description", type text}, {"method", type text}, {"n_rep", Int64.Type}, {"inject_at", Int64.Type}, {"horizon", Int64.Type}, {"detect_rate", type number}, {"detect_within_10_rate", type number}, {"mean_delay_subgroups", type number}, {"median_delay_subgroups", type number}, {"false_alarm_before_rate", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/spc/detection_montecarlo.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả detection_montecarlo từ reports/spc.
+

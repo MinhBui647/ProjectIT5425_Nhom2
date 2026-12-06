@@ -1,0 +1,66 @@
+/// Kết quả em_rmse_original_units từ reports/models.
+table em_rmse_original_units
+	lineageTag: a42e230d-b0ed-5baf-a11a-bb128d970291
+
+	column bien
+		dataType: string
+		lineageTag: 9ad1ec8c-4582-5451-bd14-9ad58a13df75
+		summarizeBy: none
+		sourceColumn: bien
+
+	column tap
+		dataType: string
+		lineageTag: 5c65a22f-b0b2-53e5-a164-fb2f5213717e
+		summarizeBy: none
+		sourceColumn: tap
+
+	column so_o_bi_xoa
+		dataType: int64
+		lineageTag: 871fcbad-9e00-58b4-b994-585e5f7bffff
+		summarizeBy: none
+		sourceColumn: so_o_bi_xoa
+
+	column EM
+		dataType: double
+		lineageTag: c3de76bb-b30a-5d85-8105-c6e3d5eccaf5
+		summarizeBy: none
+		sourceColumn: EM
+
+	column trung_binh
+		dataType: double
+		lineageTag: af96d1a8-b924-589d-a2c2-b2900e1cdd9d
+		summarizeBy: none
+		sourceColumn: trung_binh
+
+	column giam_rmse_pct
+		dataType: double
+		lineageTag: 9e0f5e4b-3d78-5ae2-aef7-da130be60b6c
+		summarizeBy: none
+		sourceColumn: giam_rmse_pct
+
+	column noi_suy_thoi_gian
+		dataType: double
+		lineageTag: e28d5cc5-6568-5928-aec0-9422c6893c29
+		summarizeBy: none
+		sourceColumn: noi_suy_thoi_gian
+
+	partition em_rmse_original_units = m
+		mode: import
+		queryGroup: 'Kết quả mô hình'
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/models/em_rmse_original_units.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Normalized = Table.TransformColumns(Headers, {{"so_o_bi_xoa", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"EM", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"trung_binh", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"giam_rmse_pct", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"noi_suy_thoi_gian", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}}),
+				    Typed = Table.TransformColumnTypes(Normalized, {{"bien", type text}, {"tap", type text}, {"so_o_bi_xoa", Int64.Type}, {"EM", type number}, {"trung_binh", type number}, {"giam_rmse_pct", type number}, {"noi_suy_thoi_gian", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/models/em_rmse_original_units.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả em_rmse_original_units từ reports/models.
+

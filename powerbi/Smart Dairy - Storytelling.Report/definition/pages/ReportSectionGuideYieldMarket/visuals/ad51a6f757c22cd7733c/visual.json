@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ad51a6f757c22cd7733c",
+  "position": {
+    "x": 42,
+    "y": 268,
+    "z": 24000,
+    "height": 146,
+    "width": 732,
+    "tabOrder": 24000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Thu hồi từng lô = sản phẩm thu về ÷ sữa đầu vào, biểu thị bằng %. Hao hụt cộng theo lít. Tỷ trọng do lô lỗi là phần hao hụt quy cho lô lỗi chia tổng hao hụt.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "15pt",
+                      "fontWeight": "normal",
+                      "color": "#183B53"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

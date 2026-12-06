@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "e2a79ef3d7a72bf4147c",
+  "position": {
+    "x": 42,
+    "y": 268,
+    "z": 30000,
+    "height": 146,
+    "width": 732,
+    "tabOrder": 30000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Mức bất thường kết hợp 7 cảm biến. Mỗi cột đỏ là một phút vượt ngưỡng. Khi có ít nhất 2 phút vượt ngưỡng, đưa lô vào danh sách kiểm thiết bị.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "15pt",
+                      "fontWeight": "normal",
+                      "color": "#183B53"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

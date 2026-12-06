@@ -1,0 +1,163 @@
+/// Kết quả eda_summary từ reports/spc.
+table spc_eda_summary
+	lineageTag: 07e1c986-168a-5b40-85be-7d13784d4013
+
+	column source
+		dataType: string
+		lineageTag: ab8adaf5-d62e-57be-966c-be43eeec905e
+		summarizeBy: none
+		sourceColumn: source
+
+	column variable
+		dataType: string
+		lineageTag: 8f89ee3d-1a64-5a8f-b941-08d91cb40450
+		summarizeBy: none
+		sourceColumn: variable
+
+	column n
+		dataType: int64
+		lineageTag: 35a4d701-c644-507c-b625-06b17ffff4a2
+		summarizeBy: none
+		sourceColumn: n
+
+	column missing_pct
+		dataType: double
+		lineageTag: bc26e4b4-f58b-5b0e-bb24-d5dfa1c721ab
+		summarizeBy: none
+		sourceColumn: missing_pct
+
+	column mean
+		dataType: double
+		lineageTag: 62333c77-667e-5310-984c-bd988070dfac
+		summarizeBy: none
+		sourceColumn: mean
+
+	column std
+		dataType: double
+		lineageTag: 6ba30afc-cf13-5783-b418-60a2a04327f8
+		summarizeBy: none
+		sourceColumn: std
+
+	column min
+		dataType: double
+		lineageTag: d8bf5dcb-410a-5198-aef9-d64a58929e1c
+		summarizeBy: none
+		sourceColumn: min
+
+	column p1
+		dataType: double
+		lineageTag: 00571290-bd63-562c-be79-77da2fbf3031
+		summarizeBy: none
+		sourceColumn: p1
+
+	column p5
+		dataType: double
+		lineageTag: 8bddfa4c-9d0c-5e88-a58a-88ea744ecbe2
+		summarizeBy: none
+		sourceColumn: p5
+
+	column q1
+		dataType: double
+		lineageTag: 205d0ff7-e0b7-5628-b3e4-baa4c3120f67
+		summarizeBy: none
+		sourceColumn: q1
+
+	column median
+		dataType: double
+		lineageTag: 4e0ff1f7-60d5-52a8-b10f-388201a9a5c3
+		summarizeBy: none
+		sourceColumn: median
+
+	column q3
+		dataType: double
+		lineageTag: 40b3c33d-e646-5f3f-a539-63de2e9cd041
+		summarizeBy: none
+		sourceColumn: q3
+
+	column p95
+		dataType: double
+		lineageTag: 0264a847-70fb-5b7e-ae41-13c79df726cd
+		summarizeBy: none
+		sourceColumn: p95
+
+	column p99
+		dataType: double
+		lineageTag: 1ea70d95-2389-5907-8c89-c6abd347893c
+		summarizeBy: none
+		sourceColumn: p99
+
+	column max
+		dataType: double
+		lineageTag: 0102fd8a-4dbb-5c07-a360-c7605c7c72a8
+		summarizeBy: none
+		sourceColumn: max
+
+	column skewness
+		dataType: double
+		lineageTag: 3261fd0c-920d-5d86-baee-b1d14539da19
+		summarizeBy: none
+		sourceColumn: skewness
+
+	column excess_kurtosis
+		dataType: double
+		lineageTag: 615fbf31-f565-59da-9a69-0af16c0518d0
+		summarizeBy: none
+		sourceColumn: excess_kurtosis
+
+	column normality_p
+		dataType: double
+		lineageTag: dbaaf4f3-9bb4-5ad4-9c07-4a629a65ea6c
+		summarizeBy: none
+		sourceColumn: normality_p
+
+	column outliers_3sigma_n
+		dataType: int64
+		lineageTag: 7ed7d150-07e5-5c73-a312-aac670f6cd58
+		summarizeBy: none
+		sourceColumn: outliers_3sigma_n
+
+	column outliers_3sigma_pct
+		dataType: double
+		lineageTag: 17579be9-1e7a-5bc0-a469-aee2347b5ba6
+		summarizeBy: none
+		sourceColumn: outliers_3sigma_pct
+
+	column outliers_iqr_n
+		dataType: int64
+		lineageTag: 1038afb9-b0b8-5fcd-a86c-30adaf175e34
+		summarizeBy: none
+		sourceColumn: outliers_iqr_n
+
+	column outliers_iqr_pct
+		dataType: double
+		lineageTag: 2b1398de-3be8-5729-9ae4-fd7d59011f2e
+		summarizeBy: none
+		sourceColumn: outliers_iqr_pct
+
+	column is_constant
+		dataType: boolean
+		lineageTag: 1fdcdc4a-0ec9-5b47-bcd3-20cf3592c775
+		summarizeBy: none
+		sourceColumn: is_constant
+
+	partition spc_eda_summary = m
+		mode: import
+		queryGroup: SPC
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/spc/eda_summary.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Normalized = Table.TransformColumns(Headers, {{"n", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"missing_pct", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"mean", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"std", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"min", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"p1", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"p5", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"q1", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"median", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"q3", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"p95", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"p99", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"max", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"skewness", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"excess_kurtosis", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"normality_p", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"outliers_3sigma_n", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"outliers_3sigma_pct", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"outliers_iqr_n", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"outliers_iqr_pct", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}}),
+				    Flags = Table.TransformColumns(Normalized, {{"is_constant", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}}),
+				    Typed = Table.TransformColumnTypes(Flags, {{"source", type text}, {"variable", type text}, {"n", Int64.Type}, {"missing_pct", type number}, {"mean", type number}, {"std", type number}, {"min", type number}, {"p1", type number}, {"p5", type number}, {"q1", type number}, {"median", type number}, {"q3", type number}, {"p95", type number}, {"p99", type number}, {"max", type number}, {"skewness", type number}, {"excess_kurtosis", type number}, {"normality_p", type number}, {"outliers_3sigma_n", Int64.Type}, {"outliers_3sigma_pct", type number}, {"outliers_iqr_n", Int64.Type}, {"outliers_iqr_pct", type number}, {"is_constant", type logical}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/spc/eda_summary.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả eda_summary từ reports/spc.
+

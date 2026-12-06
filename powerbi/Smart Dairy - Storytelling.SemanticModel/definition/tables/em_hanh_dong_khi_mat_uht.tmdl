@@ -1,0 +1,42 @@
+/// Kết quả em_hanh_dong_khi_mat_uht từ reports/models.
+table em_hanh_dong_khi_mat_uht
+	lineageTag: c5c057d6-21f8-5396-aa67-6e98693731d8
+
+	column batch_key
+		dataType: int64
+		lineageTag: 16c1bffd-5f1a-5212-a9ae-3b07c82afa35
+		summarizeBy: none
+		sourceColumn: batch_key
+
+	column phut_mat_uht
+		dataType: int64
+		lineageTag: ef9b9095-e21c-5e4c-a9c4-c94d5f97305f
+		summarizeBy: none
+		sourceColumn: phut_mat_uht
+
+	column hanh_dong
+		dataType: string
+		lineageTag: 232e7f24-8d35-5ac2-b6bb-1c40e7579994
+		summarizeBy: none
+		sourceColumn: hanh_dong
+
+	partition em_hanh_dong_khi_mat_uht = m
+		mode: import
+		queryGroup: 'Kết quả mô hình'
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/models/em_hanh_dong_khi_mat_uht.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Normalized = Table.TransformColumns(Headers, {{"batch_key", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"phut_mat_uht", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}}),
+				    Typed = Table.TransformColumnTypes(Normalized, {{"batch_key", Int64.Type}, {"phut_mat_uht", Int64.Type}, {"hanh_dong", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/models/em_hanh_dong_khi_mat_uht.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả em_hanh_dong_khi_mat_uht từ reports/models.
+

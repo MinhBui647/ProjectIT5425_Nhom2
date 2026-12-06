@@ -1,0 +1,122 @@
+/// Kết quả em_filled_valid_mat_tin_hieu_zscore từ reports/models.
+table em_filled_valid_mat_tin_hieu_zscore
+	lineageTag: 155c280e-6a12-5dff-8b3f-54dac4267972
+
+	column batch_key
+		dataType: int64
+		lineageTag: 5d13c6e1-192b-5bdd-a592-e80ea6f48566
+		summarizeBy: none
+		sourceColumn: batch_key
+
+	column minute
+		dataType: dateTime
+		formatString: dd/MM/yyyy HH:mm
+		lineageTag: 74a3a1ba-d5b7-5f4e-aa74-a997891453d2
+		summarizeBy: none
+		sourceColumn: minute
+
+	column uht_temp
+		dataType: double
+		lineageTag: 5b2e4b14-73cb-530b-a3af-6c4857a0f9ec
+		summarizeBy: none
+		sourceColumn: uht_temp
+
+	column preheat_temp
+		dataType: double
+		lineageTag: 7732dbe2-dac1-5caa-9edf-d11b0c176fb2
+		summarizeBy: none
+		sourceColumn: preheat_temp
+
+	column homo_press_stage1
+		dataType: double
+		lineageTag: 655811e3-d36a-5060-8cac-703beee4f3a3
+		summarizeBy: none
+		sourceColumn: homo_press_stage1
+
+	column homo_press_stage2
+		dataType: double
+		lineageTag: 46d26267-0ed9-5b08-9059-205cec8ad7ae
+		summarizeBy: none
+		sourceColumn: homo_press_stage2
+
+	column flow_rate
+		dataType: double
+		lineageTag: 08109fc6-0481-549e-97dc-6911616714c1
+		summarizeBy: none
+		sourceColumn: flow_rate
+
+	column conductivity
+		dataType: double
+		lineageTag: 41bb0089-f3f3-5f4c-aeb0-3c077ed08c27
+		summarizeBy: none
+		sourceColumn: conductivity
+
+	column power_kw
+		dataType: double
+		lineageTag: 0bffc727-659c-5ca9-92b9-4ec7b00f0728
+		summarizeBy: none
+		sourceColumn: power_kw
+
+	column uht_temp_was_missing
+		dataType: boolean
+		lineageTag: 31ff64fa-f66a-530d-8b6b-756d43db9274
+		summarizeBy: none
+		sourceColumn: uht_temp_was_missing
+
+	column preheat_temp_was_missing
+		dataType: boolean
+		lineageTag: 84b37871-deab-5950-8eb1-a056bac6add7
+		summarizeBy: none
+		sourceColumn: preheat_temp_was_missing
+
+	column homo_press_stage1_was_missing
+		dataType: boolean
+		lineageTag: 3139112a-2a87-5183-93b5-fe4440391034
+		summarizeBy: none
+		sourceColumn: homo_press_stage1_was_missing
+
+	column homo_press_stage2_was_missing
+		dataType: boolean
+		lineageTag: 5b2bd70b-a292-5495-a947-85980b480cb7
+		summarizeBy: none
+		sourceColumn: homo_press_stage2_was_missing
+
+	column flow_rate_was_missing
+		dataType: boolean
+		lineageTag: 4f06f7f3-645b-5a5e-b72b-8e2b76e7f9a8
+		summarizeBy: none
+		sourceColumn: flow_rate_was_missing
+
+	column conductivity_was_missing
+		dataType: boolean
+		lineageTag: 66b3e673-784e-59d3-9918-bfd9698120fa
+		summarizeBy: none
+		sourceColumn: conductivity_was_missing
+
+	column power_kw_was_missing
+		dataType: boolean
+		lineageTag: 66b79737-458a-5576-bc9e-a46fa0215e41
+		summarizeBy: none
+		sourceColumn: power_kw_was_missing
+
+	partition em_filled_valid_mat_tin_hieu_zscore = m
+		mode: import
+		queryGroup: 'Kết quả mô hình'
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/models/em_filled_valid_mat_tin_hieu_zscore.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Normalized = Table.TransformColumns(Headers, {{"batch_key", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"uht_temp", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"preheat_temp", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"homo_press_stage1", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"homo_press_stage2", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"flow_rate", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"conductivity", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"power_kw", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"minute", (v) => if v = null or Text.Trim(Text.From(v)) = "" then null else try DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTimeZone.FromText(v), 0)) otherwise DateTime.FromText(v), type nullable datetime}}),
+				    Flags = Table.TransformColumns(Normalized, {{"uht_temp_was_missing", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"preheat_temp_was_missing", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"homo_press_stage1_was_missing", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"homo_press_stage2_was_missing", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"flow_rate_was_missing", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"conductivity_was_missing", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"power_kw_was_missing", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}}),
+				    Typed = Table.TransformColumnTypes(Flags, {{"batch_key", Int64.Type}, {"minute", type datetime}, {"uht_temp", type number}, {"preheat_temp", type number}, {"homo_press_stage1", type number}, {"homo_press_stage2", type number}, {"flow_rate", type number}, {"conductivity", type number}, {"power_kw", type number}, {"uht_temp_was_missing", type logical}, {"preheat_temp_was_missing", type logical}, {"homo_press_stage1_was_missing", type logical}, {"homo_press_stage2_was_missing", type logical}, {"flow_rate_was_missing", type logical}, {"conductivity_was_missing", type logical}, {"power_kw_was_missing", type logical}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/models/em_filled_valid_mat_tin_hieu_zscore.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả em_filled_valid_mat_tin_hieu_zscore từ reports/models.
+

@@ -1,0 +1,357 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 1,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 841.42103437231276,
+            "y": 0
+          },
+          "nodeIndex": "dim_batch",
+          "nodeLineageTag": "6e2353b7-38ae-516b-8c15-3106344f3413",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 200
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "dim_line",
+          "nodeLineageTag": "9a1d92a3-fe2c-54e1-8cef-4321fdcbaf36",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 152
+        },
+        {
+          "location": {
+            "x": 305.78595344809469,
+            "y": 0
+          },
+          "nodeIndex": "dim_product",
+          "nodeLineageTag": "7505ef62-72bb-5e5f-ad15-bf2045aa6e39",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 128
+        },
+        {
+          "location": {
+            "x": 557.66478408395415,
+            "y": 0
+          },
+          "nodeIndex": "dim_time",
+          "nodeLineageTag": "01c2345d-cfb0-54b2-9289-0896e0d24565",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 176
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 196.75766127171877
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "6b3a6c46-e2b7-5983-972b-7b3bbd94e753",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 272
+        },
+        {
+          "location": {
+            "x": 323.39133121257669,
+            "y": 629.41774334937156
+          },
+          "nodeIndex": "dim_farm",
+          "nodeLineageTag": "4a090f92-b958-5d03-8c75-db5f6e288823",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 272
+        },
+        {
+          "location": {
+            "x": 333.81518755160971,
+            "y": 302.14758150093547
+          },
+          "nodeIndex": "fact_batch_production",
+          "nodeLineageTag": "5fc35157-eaf9-52f2-b251-bda135494c58",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 615.9655910192655,
+            "y": 296.54173468023242
+          },
+          "nodeIndex": "batch_features",
+          "nodeLineageTag": "671b432e-9fab-57e0-bbe8-a333339d81e4",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 455.6364919075782
+          },
+          "nodeIndex": "fact_external_market_weather",
+          "nodeLineageTag": "6ca6c11e-2e8f-547a-80e3-264a5af40a47",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 869.07970546660533,
+            "y": 466.18104855453083
+          },
+          "nodeIndex": "sensor_telemetry_by_batch",
+          "nodeLineageTag": "0452a60c-cb5d-5296-8196-40ffb6d99103",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 898.36256616528271,
+            "y": 289.3635080924218
+          },
+          "nodeIndex": "spc_series",
+          "nodeLineageTag": "fb88ca26-b148-5aec-92cc-030328725544",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 300
+        }
+      ],
+      "name": "Gold va SPC",
+      "zoomValue": 89.192590520569482,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 2,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0.33333206176757813,
+            "y": -9
+          },
+          "nodeIndex": "dim_batch",
+          "nodeLineageTag": "6e2353b7-38ae-516b-8c15-3106344f3413",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 253.33333206176758,
+            "y": -9
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "6b3a6c46-e2b7-5983-972b-7b3bbd94e753",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 272
+        },
+        {
+          "location": {
+            "x": 507.33333206176758,
+            "y": -9
+          },
+          "nodeIndex": "dim_line",
+          "nodeLineageTag": "9a1d92a3-fe2c-54e1-8cef-4321fdcbaf36",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 757.33333206176758,
+            "y": -9
+          },
+          "nodeIndex": "dq_runs",
+          "nodeLineageTag": "6246cf3f-3a97-5eda-a35c-d357feef64b4",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 0.33333206176757813,
+            "y": 181
+          },
+          "nodeIndex": "defect_ranking",
+          "nodeLineageTag": "105f9ddf-76f3-546f-a0cc-56c01b76d84f",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 253.33333206176758,
+            "y": 181
+          },
+          "nodeIndex": "yield_expected_per_batch",
+          "nodeLineageTag": "7d794629-7ff3-56cc-9cb5-3cd015ba56ef",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 507.33333206176758,
+            "y": 181
+          },
+          "nodeIndex": "yield_loss_per_batch",
+          "nodeLineageTag": "9592f601-20bb-54f4-ada7-333c87334a1c",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 300
+        },
+        {
+          "location": {
+            "x": 757.33333206176758,
+            "y": 181
+          },
+          "nodeIndex": "dq_rule_metrics",
+          "nodeLineageTag": "f42dbea0-4472-57a8-ab14-a32b0cae0865",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 272
+        },
+        {
+          "location": {
+            "x": 0.33333206176757813,
+            "y": 421
+          },
+          "nodeIndex": "spc_nelson_violations",
+          "nodeLineageTag": "a81afae7-1b59-5415-8cd7-89a66da27c9a",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 272
+        },
+        {
+          "location": {
+            "x": 253.33333206176758,
+            "y": 421
+          },
+          "nodeIndex": "em_hanh_dong_khi_mat_uht",
+          "nodeLineageTag": "c5c057d6-21f8-5396-aa67-6e98693731d8",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 152
+        },
+        {
+          "location": {
+            "x": 507.33333206176758,
+            "y": 421
+          },
+          "nodeIndex": "yield_loss_weekly_usd",
+          "nodeLineageTag": "88ccaac2-933c-55ee-acbf-cc0a61d5a892",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 224
+        }
+      ],
+      "name": "Lien ket bao cao",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Gold va SPC",
+  "defaultDiagram": "All tables"
+}

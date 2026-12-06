@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "b9dfbd187bb6a0878fd4",
   "position": {
-    "x": 815,
-    "y": 268,
-    "z": 170,
-    "height": 271,
-    "width": 761,
-    "tabOrder": 170
+    "x": 873.99982561383911,
+    "y": 410.904776436942,
+    "z": 18000,
+    "height": 369,
+    "width": 702,
+    "tabOrder": 18000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -76,12 +76,29 @@
                       "Entity": "Lô"
                     }
                   },
-                  "Property": "Độ béo sữa vào"
+                  "Property": "Độ béo khi mát"
                 }
               },
-              "queryRef": "Lô.Độ béo sữa vào",
-              "nativeQueryRef": "Độ béo sữa vào",
-              "active": true
+              "queryRef": "Lô.Độ béo khi mát",
+              "nativeQueryRef": "Không nắng nóng",
+              "active": true,
+              "displayName": "Không nắng nóng"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lô"
+                    }
+                  },
+                  "Property": "Độ béo khi nóng"
+                }
+              },
+              "queryRef": "Lô.Độ béo khi nóng",
+              "nativeQueryRef": "Nắng nóng",
+              "active": true,
+              "displayName": "Nắng nóng"
             }
           ]
         }
@@ -111,7 +128,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -125,7 +142,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
                 }
               }
             }
@@ -145,7 +162,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
                 }
               }
             }
@@ -165,7 +182,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
                 }
               }
             }
@@ -180,7 +197,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#28688A'"
+                      "Value": "'#277FA6'"
                     }
                   }
                 }
@@ -188,19 +205,49 @@
             }
           },
           "selector": {
-            "metadata": "Lô.Độ béo sữa vào"
+            "metadata": "Lô.Độ béo khi mát"
           }
         },
         {
           "properties": {
-            "defaultColor": {
+            "fill": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#28688A'"
+                      "Value": "'#C86D2E'"
                     }
                   }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Lô.Độ béo khi nóng"
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
                 }
               }
             }
@@ -268,7 +315,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#CDDCE4'"
+                      "Value": "'#D6E7F2'"
                     }
                   }
                 }
@@ -277,7 +324,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "9.0D"
+                  "Value": "15.0D"
                 }
               }
             }
@@ -297,7 +344,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Độ béo sữa đầu vào theo trang trại (%)'"
+                  "Value": "'Độ béo trung vị theo trang trại và nắng nóng (%)'"
                 }
               }
             },
@@ -320,7 +367,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#112C3C'"
+                      "Value": "'#163850'"
                     }
                   }
                 }
@@ -329,7 +376,38 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#567B93'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87.0D"
                 }
               }
             }

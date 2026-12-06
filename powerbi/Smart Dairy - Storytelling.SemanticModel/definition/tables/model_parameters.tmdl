@@ -1,0 +1,60 @@
+/// Thông số và kết quả tổng hợp từ 7 file JSON trong models; value_number dùng được khi tạo biểu đồ.
+table model_parameters
+	lineageTag: d4533b32-b4a9-549b-b990-61f6e8875b56
+
+	column model_file
+		dataType: string
+		lineageTag: 47a173a5-07f6-534f-bde1-2fb1168831b4
+		summarizeBy: none
+		sourceColumn: model_file
+
+	column parameter
+		dataType: string
+		lineageTag: 1ce83771-2a95-54a6-854c-6fb0d310fae1
+		summarizeBy: none
+		sourceColumn: parameter
+
+	column value_text
+		dataType: string
+		lineageTag: e8549377-d073-5b64-a6cc-c9a5db15d166
+		summarizeBy: none
+		sourceColumn: value_text
+
+	column value_number
+		dataType: double
+		lineageTag: fbd85510-564c-5695-af29-279ea4b17852
+		summarizeBy: none
+		sourceColumn: value_number
+
+	partition model_parameters = m
+		mode: import
+		queryGroup: 'Tham số mô hình'
+		source =
+				let
+				    Keep = [#"monitoring_t2.json" = {"model", "variables", "alpha", "limit_chi2_full", "rule_lo_can_kiem_tra", "mu_original", "sigma_original", "train_phase1", "validate_phase2"}, #"em_sensor_mvn.json" = {"model", "variables", "mu_hat_original", "sigma_hat_original", "hold_rule", "fill_method"}, #"defect_model_real.json" = {"target", "scoring", "auc_oof", "risk_labels", "threshold"}, #"yield_monitor.json" = {"part", "method", "nelson_rules", "lines"}, #"yield_expected.json" = {"part", "formula", "n", "r2", "r2_adj", "coefficients"}, #"yield_groups.json" = {"part", "method", "anova", "factors"}, #"yield_loss.json" = {"part", "formula", "assumption", "price_vnd_per_litre", "total", "total_usd", "line2_gap"}],
+				    Flatten = (v as any, path as text, f as text) as list =>
+				        if Value.Is(v, type record) then
+				            List.Combine(List.Transform(Record.FieldNames(v), (key) =>
+				                @Flatten(Record.Field(v,key), if path="" then key else path & "." & key, f)))
+				        else if Value.Is(v, type list) then
+				            if List.Count(v) > 32 then {} else
+				                List.Combine(List.Transform(List.Positions(v), (i) => @Flatten(v{i}, path & "[" & Text.From(i) & "]", f)))
+				        else
+				            {[model_file=f,parameter=path,value_text=if v=null then null else Text.From(v,"en-US"),
+				               value_number=if Value.Is(v,type number) then v else null]},
+				    Files = Table.SelectRows(Folder.Contents(DuongDanDuAn & "models"), each Record.HasFields(Keep,[Name])),
+				    Lists = List.Transform(Table.ToRecords(Files), (r) =>
+				        Flatten(Record.SelectFields(Json.Document(r[Content]),Record.Field(Keep,r[Name]),MissingField.Ignore),"",r[Name])),
+				    Rows = Table.FromRecords(List.Combine(Lists), {"model_file", "parameter", "value_text", "value_number"}, MissingField.UseNull),
+				    Typed = Table.TransformColumnTypes(Rows, {{"model_file", type text}, {"parameter", type text}, {"value_text", type text}, {"value_number", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = models
+
+	annotation 'SmartDairy.Notes' = Thông số và kết quả tổng hợp từ 7 file JSON trong models; value_number dùng được khi tạo biểu đồ.
+

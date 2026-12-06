@@ -1,0 +1,60 @@
+/// Kết quả defect_hosmer_lemeshow_oof từ reports/models.
+table defect_hosmer_lemeshow_oof
+	lineageTag: b7dd16fc-4fbc-5d48-90e6-824d0990a863
+
+	column n
+		dataType: int64
+		lineageTag: 38f951c7-46d5-554a-a11c-1cc09430bbc1
+		summarizeBy: none
+		sourceColumn: n
+
+	column p_mean
+		dataType: double
+		lineageTag: 0648cd1b-d732-5181-bf04-710c3372541d
+		summarizeBy: none
+		sourceColumn: p_mean
+
+	column observed_1
+		dataType: double
+		lineageTag: f25e87c6-19e0-5dae-92fa-c6fc77156754
+		summarizeBy: none
+		sourceColumn: observed_1
+
+	column expected_1
+		dataType: double
+		lineageTag: e11e3bcb-b8e7-55a4-bb23-9960680bb7eb
+		summarizeBy: none
+		sourceColumn: expected_1
+
+	column observed_0
+		dataType: double
+		lineageTag: 16a29c4b-0519-5976-8621-40dd44cea05f
+		summarizeBy: none
+		sourceColumn: observed_0
+
+	column expected_0
+		dataType: double
+		lineageTag: 601616af-d46c-568e-ab3e-d25fba0467d8
+		summarizeBy: none
+		sourceColumn: expected_0
+
+	partition defect_hosmer_lemeshow_oof = m
+		mode: import
+		queryGroup: 'Kết quả mô hình'
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/models/defect_hosmer_lemeshow_oof.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Normalized = Table.TransformColumns(Headers, {{"n", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"p_mean", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"observed_1", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"expected_1", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"observed_0", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"expected_0", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}}),
+				    Typed = Table.TransformColumnTypes(Normalized, {{"n", Int64.Type}, {"p_mean", type number}, {"observed_1", type number}, {"expected_1", type number}, {"observed_0", type number}, {"expected_0", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/models/defect_hosmer_lemeshow_oof.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả defect_hosmer_lemeshow_oof từ reports/models.
+

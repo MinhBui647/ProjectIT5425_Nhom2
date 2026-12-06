@@ -1,0 +1,73 @@
+/// Kết quả nelson_violations từ reports/spc.
+table spc_nelson_violations
+	lineageTag: a81afae7-1b59-5415-8cd7-89a66da27c9a
+
+	column point_id
+		dataType: int64
+		lineageTag: 877b7875-e6f8-5b71-ae50-705344e3b5bd
+		summarizeBy: none
+		sourceColumn: point_id
+
+	column timestamp
+		dataType: dateTime
+		formatString: dd/MM/yyyy HH:mm
+		lineageTag: 7816c376-0721-5669-9500-36dd1f931795
+		summarizeBy: none
+		sourceColumn: timestamp
+
+	column batch_key
+		dataType: int64
+		lineageTag: 50508480-655a-5a1b-8f2c-ea98f4ffadb7
+		summarizeBy: none
+		sourceColumn: batch_key
+
+	column value
+		dataType: double
+		lineageTag: 095ee1c5-751b-5bdf-a397-7f88f11f8550
+		summarizeBy: none
+		sourceColumn: value
+
+	column chart
+		dataType: string
+		lineageTag: ad33cf23-0fbd-588a-ab32-792e14f3b3df
+		summarizeBy: none
+		sourceColumn: chart
+
+	column rule
+		dataType: int64
+		lineageTag: 7585953a-f6e6-5ea2-abc2-340ca0f33411
+		summarizeBy: none
+		sourceColumn: rule
+
+	column description
+		dataType: string
+		lineageTag: 99c07a30-fffd-5921-8942-9bda5b04c516
+		summarizeBy: none
+		sourceColumn: description
+
+	column phase
+		dataType: string
+		lineageTag: 243160a2-51c4-5c58-8058-2f260dc3094d
+		summarizeBy: none
+		sourceColumn: phase
+
+	partition spc_nelson_violations = m
+		mode: import
+		queryGroup: SPC
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/spc/nelson_violations.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Normalized = Table.TransformColumns(Headers, {{"point_id", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"batch_key", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"value", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"rule", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"timestamp", (v) => if v = null or Text.Trim(Text.From(v)) = "" then null else try DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTimeZone.FromText(v), 0)) otherwise DateTime.FromText(v), type nullable datetime}}),
+				    Typed = Table.TransformColumnTypes(Normalized, {{"point_id", Int64.Type}, {"timestamp", type datetime}, {"batch_key", Int64.Type}, {"value", type number}, {"chart", type text}, {"rule", Int64.Type}, {"description", type text}, {"phase", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/spc/nelson_violations.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả nelson_violations từ reports/spc.
+

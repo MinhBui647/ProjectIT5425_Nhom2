@@ -1,0 +1,73 @@
+/// Kết quả correlation_target từ reports/spc.
+table spc_correlation_target
+	lineageTag: 33707ccf-8302-5c43-91d5-879644cd9c7a
+
+	column target
+		dataType: string
+		lineageTag: c0f57e8c-58c3-5fde-8592-886adfac9072
+		summarizeBy: none
+		sourceColumn: target
+
+	column feature
+		dataType: string
+		lineageTag: eaf3d71e-888d-5cb6-8802-d07ba0853686
+		summarizeBy: none
+		sourceColumn: feature
+
+	column n
+		dataType: int64
+		lineageTag: 884c2763-a5b2-52e7-a7da-4279a72ed739
+		summarizeBy: none
+		sourceColumn: n
+
+	column spearman
+		dataType: double
+		lineageTag: ec23e583-d5b6-5608-9a2b-23e47abd3174
+		summarizeBy: none
+		sourceColumn: spearman
+
+	column pearson
+		dataType: double
+		lineageTag: 3b117569-7cba-5222-9814-339f0e43f580
+		summarizeBy: none
+		sourceColumn: pearson
+
+	column p_value
+		dataType: double
+		lineageTag: 81c01370-9603-5874-909a-b5707c65c0ed
+		summarizeBy: none
+		sourceColumn: p_value
+
+	column q_value_bh
+		dataType: double
+		lineageTag: c7ad6241-0611-5459-940e-9cec3a23f818
+		summarizeBy: none
+		sourceColumn: q_value_bh
+
+	column significant_q_lt_0_05
+		dataType: boolean
+		lineageTag: aaf621a2-94cd-5699-a267-c844dc155ca7
+		summarizeBy: none
+		sourceColumn: significant_q_lt_0_05
+
+	partition spc_correlation_target = m
+		mode: import
+		queryGroup: SPC
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/spc/correlation_target.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Normalized = Table.TransformColumns(Headers, {{"n", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"spearman", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"pearson", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"p_value", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"q_value_bh", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}}),
+				    Flags = Table.TransformColumns(Normalized, {{"significant_q_lt_0_05", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}}),
+				    Typed = Table.TransformColumnTypes(Flags, {{"target", type text}, {"feature", type text}, {"n", Int64.Type}, {"spearman", type number}, {"pearson", type number}, {"p_value", type number}, {"q_value_bh", type number}, {"significant_q_lt_0_05", type logical}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/spc/correlation_target.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả correlation_target từ reports/spc.
+

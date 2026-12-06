@@ -1,0 +1,43 @@
+table 'Trang trại'
+	lineageTag: 8fcaea14-3076-4ea3-b922-88f50e2558bd
+
+	column 'Trang trại'
+		dataType: string
+		lineageTag: 38532523-5b05-4f5c-90f3-abeaa437c066
+		summarizeBy: none
+		sourceColumn: Trang trại
+
+	column 'Vĩ độ'
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 16685d5d-96b7-4ee3-9113-b46a7a1b6f7d
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: Vĩ độ
+
+	column 'Kinh độ'
+		dataType: double
+		formatString: 0.0000
+		lineageTag: e27b51e9-fc06-4c26-b27d-3034a73a4d92
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: Kinh độ
+
+	partition 'Trang trại' = m
+		mode: import
+		source =
+				let
+				    Encoded = Text.Combine({
+				        "CylKzEtXKCl6uGthpk7YkZUKRyY+3D1TxzszLwPC5HJKVAjL1DEy1DOw0DE0MNUzNudyLlVwzsgE8vQsLIGkmZ6pIZdPYq6CS35euo6hoZ6lCVDUQs/ElMs3PxmoNLFUxwioFiRqomdmzOWXnpGq4JinY2ihZ2YONtTMggsA"
+				    }),
+				    Bytes = Binary.Decompress(Binary.FromText(Encoded, BinaryEncoding.Base64), Compression.Deflate),
+				    Data = Csv.Document(Bytes, [Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Data, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Trang trại", type text}, {"Vĩ độ", type number}, {"Kinh độ", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

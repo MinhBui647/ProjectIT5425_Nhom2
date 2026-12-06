@@ -1,0 +1,63 @@
+/// Kết quả yield_loss_weekly_usd từ reports/models.
+table yield_loss_weekly_usd
+	lineageTag: 88ccaac2-933c-55ee-acbf-cc0a61d5a892
+
+	column week_start
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 1b9acdff-527a-5988-ac63-9dfc4e483bdd
+		summarizeBy: none
+		sourceColumn: week_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column line_id
+		dataType: string
+		lineageTag: 177d9130-f0aa-52db-98a0-ddefcb339960
+		summarizeBy: none
+		sourceColumn: line_id
+
+	column loss_usd
+		dataType: double
+		lineageTag: d49a14ea-1c8e-5af8-a89b-1bababd1aad5
+		summarizeBy: none
+		sourceColumn: loss_usd
+
+	column loss_due_to_defect_usd
+		dataType: double
+		lineageTag: 21e3fe11-f30b-58c7-aeef-1ac864c45d3d
+		summarizeBy: none
+		sourceColumn: loss_due_to_defect_usd
+
+	column loss_other_usd
+		dataType: double
+		lineageTag: 25db3d09-69dd-55b2-850a-8b1a4cf5361d
+		summarizeBy: none
+		sourceColumn: loss_other_usd
+
+	column price_usd_per_litre
+		dataType: double
+		lineageTag: 846c73c1-66bf-560c-949b-8ff9d2c990fb
+		summarizeBy: none
+		sourceColumn: price_usd_per_litre
+
+	partition yield_loss_weekly_usd = m
+		mode: import
+		queryGroup: 'Kết quả mô hình'
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/models/yield_loss_weekly_usd.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Normalized = Table.TransformColumns(Headers, {{"loss_usd", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"loss_due_to_defect_usd", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"loss_other_usd", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"price_usd_per_litre", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}}),
+				    Typed = Table.TransformColumnTypes(Normalized, {{"week_start", type date}, {"line_id", type text}, {"loss_usd", type number}, {"loss_due_to_defect_usd", type number}, {"loss_other_usd", type number}, {"price_usd_per_litre", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/models/yield_loss_weekly_usd.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả yield_loss_weekly_usd từ reports/models.
+

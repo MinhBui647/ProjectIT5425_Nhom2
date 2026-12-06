@@ -1,0 +1,73 @@
+/// Kết quả yield_groups_farm_id_tukey từ reports/models.
+table yield_groups_farm_id_tukey
+	lineageTag: b669b2eb-f0eb-58f4-a536-70edf406425d
+
+	column level_a
+		dataType: string
+		lineageTag: 37690dd7-8e10-5dd0-94ab-43e5ee63386f
+		summarizeBy: none
+		sourceColumn: level_a
+
+	column level_b
+		dataType: string
+		lineageTag: e40ffbac-8387-58d9-996c-0c347ffec72d
+		summarizeBy: none
+		sourceColumn: level_b
+
+	column diff_b_minus_a
+		dataType: double
+		lineageTag: 2eee1576-7a4e-5976-b3f9-682d3bd4c708
+		summarizeBy: none
+		sourceColumn: diff_b_minus_a
+
+	column p_adj
+		dataType: double
+		lineageTag: 80b75e66-72a6-5dc8-8eee-08f3cf68477f
+		summarizeBy: none
+		sourceColumn: p_adj
+
+	column ci_low
+		dataType: double
+		lineageTag: 89a8c2af-dd3b-521c-acb6-119b433e6c25
+		summarizeBy: none
+		sourceColumn: ci_low
+
+	column ci_high
+		dataType: double
+		lineageTag: cdcb3e24-be85-5bda-9a40-362f55f39810
+		summarizeBy: none
+		sourceColumn: ci_high
+
+	column different
+		dataType: boolean
+		lineageTag: 45241f64-9835-592e-9234-e15797da20ed
+		summarizeBy: none
+		sourceColumn: different
+
+	column verdict
+		dataType: string
+		lineageTag: 33f2b540-ec62-51c3-b1ff-e32d935c829e
+		summarizeBy: none
+		sourceColumn: verdict
+
+	partition yield_groups_farm_id_tukey = m
+		mode: import
+		queryGroup: 'Kết quả mô hình'
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/models/yield_groups_farm_id_tukey.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Normalized = Table.TransformColumns(Headers, {{"diff_b_minus_a", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"p_adj", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"ci_low", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"ci_high", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}}),
+				    Flags = Table.TransformColumns(Normalized, {{"different", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}}),
+				    Typed = Table.TransformColumnTypes(Flags, {{"level_a", type text}, {"level_b", type text}, {"diff_b_minus_a", type number}, {"p_adj", type number}, {"ci_low", type number}, {"ci_high", type number}, {"different", type logical}, {"verdict", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/models/yield_groups_farm_id_tukey.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả yield_groups_farm_id_tukey từ reports/models.
+

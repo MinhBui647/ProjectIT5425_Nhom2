@@ -2,16 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "549de931ff5f639ea182",
   "position": {
-    "x": 22,
-    "y": 81,
-    "z": 40,
-    "width": 1550,
-    "height": 38,
-    "tabOrder": 40
+    "x": 122,
+    "y": 55,
+    "z": 4000,
+    "height": 25,
+    "width": 1110,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "textbox",
-    "drillFilterOtherVisuals": true,
     "objects": {
       "general": [
         {
@@ -23,8 +22,8 @@
                     "value": "Đặt số đo, cảnh báo thiết bị, kết quả vi sinh và hao hụt của cùng một lô cạnh nhau.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "13pt",
-                      "color": "#DBE8EF"
+                      "fontSize": "11pt",
+                      "color": "#EDF8FF"
                     }
                   }
                 ],
@@ -34,6 +33,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

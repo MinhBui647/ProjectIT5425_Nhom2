@@ -1,0 +1,66 @@
+table 'Quy tắc cảm biến'
+	lineageTag: 7046976f-6c89-4506-a821-648bb0a088a1
+
+	column 'Cảm biến'
+		dataType: string
+		lineageTag: ceb032ff-641b-4836-abbb-01314118512c
+		summarizeBy: none
+		sourceColumn: Cảm biến
+
+	column 'Khi đang mất'
+		dataType: string
+		lineageTag: d5af98ac-07ac-4285-9d01-6ba6c0e93e02
+		summarizeBy: none
+		sourceColumn: Khi đang mất
+
+	column 'Khi đo lại'
+		dataType: string
+		lineageTag: 1ea12c93-87b4-443f-92ee-6ba8e6974f92
+		summarizeBy: none
+		sourceColumn: Khi đo lại
+
+	column 'Sai số EM'
+		dataType: double
+		formatString: 0.000
+		lineageTag: 59ed09f9-2f1a-4f8e-b4f4-282205647aaa
+		summarizeBy: none
+		sourceColumn: Sai số EM
+
+	column 'Sai số nối hai đầu'
+		dataType: double
+		formatString: 0.000
+		lineageTag: c7854c96-d592-4ece-bd73-af398a8ccbfe
+		summarizeBy: none
+		sourceColumn: Sai số nối hai đầu
+
+	column 'Sai số điền trung bình'
+		dataType: double
+		formatString: 0.000
+		lineageTag: ebd884c4-f26c-476b-a96c-d7747b65fa4b
+		summarizeBy: none
+		sourceColumn: Sai số điền trung bình
+
+	column 'Hành động'
+		dataType: string
+		lineageTag: 2a3ec30a-732a-45c0-816f-c0a88d507646
+		summarizeBy: none
+		sourceColumn: Hành động
+
+	partition 'Quy tắc cảm biến' = m
+		mode: import
+		source =
+				let
+				    Encoded = Text.Combine({
+				        "rZQ9axtBEIZ7/4rB9SFmd/azCSQmYHBiCPnoT1LQHbZWJr4LqDQp3MakCiliYUyKWNgQp8ipcHHG/+P+SWZPJrKdOIiQRtyNBu0zz76jtaY6GkI3b6qLkGxkOVwepGEAw6Y6Lq7fR7DdVJM8eZ7msNvMDuDx08Vz4I8csjQ2NtWXcvHN5UHezPYCFG9K/sFufRKyZL0+DFnsnH0Mg5XNjDv2C3i5/iK5Om1mn3pQ1FNu4APuvmPHOqs9oSDnPBEXvLSGjBTSSoWaEtFBtFYpVAKlV1xZ3chGMOBDTmG7PmfW6qKEB6BhJ6urIoFnD+Nox+M47tcS3taH0GUfI2auT+IU0/R6rKihs/qLeJCnEObPv5Fu3jXC6Aq9N15JSc6j81wyxqAi7Qwp45RQkZ6k1NxnCL0kJZNXTTUNkLXOiuz1CPr19xwKvoxhy7rFAO+GDHuTEnbTEnppZ6Xe22lNf2D7Wf0thR6PugNiCdXeCEfCOmmF8VY4hiPUVlvmkhaNRRm7nJFITmrR8rrk0cLdDbRhPRnfBgmDdNyBy/ecAijyEMGmY55owlNGxnvZ5RLsLNN47bUVWpCxKoJ6VFJ5paThgagtacYW2guvyWl3S3W//sHHLjR368noZi56ZXvD0fGTq7MStq/OmtlRGCyTBBclIpLVpIi85RI6R0p5L6T0GoVl2QLJcNTRoxHGib/S3V1A2OKljQjQ5rNk5mb2eb7CnZW59D7HPcwXdD8s41RYgQoNktasUM6dckZsG2cW6GJJeaudJYeab0DKf5W6Vp9z624Z/4LuhfyTW7Zo+VJZnpC8X1wSZJlceOM4Fuy+3TI0JAVfgud8OPkf5f4E"
+				    }),
+				    Bytes = Binary.Decompress(Binary.FromText(Encoded, BinaryEncoding.Base64), Compression.Deflate),
+				    Data = Csv.Document(Bytes, [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Data, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Cảm biến", type text}, {"Khi đang mất", type text}, {"Khi đo lại", type text}, {"Sai số EM", type number}, {"Sai số nối hai đầu", type number}, {"Sai số điền trung bình", type number}, {"Hành động", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

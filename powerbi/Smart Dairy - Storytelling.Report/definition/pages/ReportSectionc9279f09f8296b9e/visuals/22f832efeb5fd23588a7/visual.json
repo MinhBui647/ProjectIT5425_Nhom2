@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "22f832efeb5fd23588a7",
   "position": {
-    "x": 911,
-    "y": 273,
-    "z": 170,
-    "height": 256,
-    "width": 665,
-    "tabOrder": 170
+    "x": 940.00000000000011,
+    "y": 422.85714285714289,
+    "z": 19000,
+    "height": 252,
+    "width": 636,
+    "tabOrder": 18000
   },
   "visual": {
     "visualType": "lineChart",
@@ -20,15 +20,32 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Lô"
+                      "Entity": "Lịch"
                     }
                   },
-                  "Property": "Tuần"
+                  "Property": "Tuần bắt đầu"
                 }
               },
-              "queryRef": "Lô.Tuần",
+              "queryRef": "Lịch.Tuần bắt đầu",
               "nativeQueryRef": "Tuần",
-              "active": true
+              "active": true,
+              "displayName": "Tuần"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Xem theo"
+                    }
+                  },
+                  "Property": "Xem theo"
+                }
+              },
+              "index": 0,
+              "length": 1
             }
           ]
         },
@@ -62,7 +79,8 @@
               },
               "queryRef": "Lô.Theo giá thu mua",
               "nativeQueryRef": "Theo giá thu mua",
-              "active": true
+              "active": true,
+              "displayName": "Theo giá thu mua (đồng)"
             }
           ]
         },
@@ -76,32 +94,32 @@
                       "Entity": "Lô"
                     }
                   },
-                  "Property": "Tiền theo giá đang chọn"
+                  "Property": "Giá trị theo GDT đang chọn"
                 }
               },
-              "queryRef": "Lô.Tiền theo giá đang chọn",
-              "nativeQueryRef": "Tiền theo giá đang chọn",
-              "active": true
+              "queryRef": "Lô.Giá trị theo GDT đang chọn",
+              "nativeQueryRef": "Giá trị theo GDT đang chọn",
+              "active": true,
+              "displayName": "Theo GDT (USD)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lô"
+                    }
+                  },
+                  "Property": "Theo giá thu mua"
+                }
+              },
+              "queryRef": "Lô.Theo giá thu mua",
+              "nativeQueryRef": "Theo giá thu mua",
+              "active": true,
+              "displayName": "Theo giá thu mua (đồng)"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Lô"
-                  }
-                },
-                "Property": "Tuần"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ]
       }
     },
     "objects": {
@@ -125,7 +143,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
                 }
               }
             }
@@ -145,7 +163,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scalar'"
                 }
               }
             }
@@ -165,7 +190,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
                 }
               }
             }
@@ -180,7 +205,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#28688A'"
+                      "Value": "'#206D96'"
                     }
                   }
                 }
@@ -188,22 +213,25 @@
             }
           },
           "selector": {
-            "metadata": "Lô.Tiền theo giá đang chọn"
+            "metadata": "Lô.Giá trị theo GDT đang chọn"
           }
         },
         {
           "properties": {
-            "defaultColor": {
+            "fill": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#28688A'"
+                      "Value": "'#206D96'"
                     }
                   }
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Lô.Theo giá thu mua"
           }
         }
       ]
@@ -268,7 +296,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#CDDCE4'"
+                      "Value": "'#D6E7F2'"
                     }
                   }
                 }
@@ -277,7 +305,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "9.0D"
+                  "Value": "15.0D"
                 }
               }
             }
@@ -296,8 +324,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Giá trị theo giá đang chọn · USD hoặc đồng'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Lô"
+                    }
+                  },
+                  "Property": "Tiêu đề giá hao hụt"
                 }
               }
             },
@@ -320,7 +353,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#112C3C'"
+                      "Value": "'#163850'"
                     }
                   }
                 }
@@ -329,7 +362,38 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#567B93'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87.0D"
                 }
               }
             }

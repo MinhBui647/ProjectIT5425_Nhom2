@@ -1,0 +1,88 @@
+/// Thời tiết và thị trường; một dòng mỗi ngày và trang trại.
+table fact_external_market_weather
+	lineageTag: 6ca6c11e-2e8f-547a-80e3-264a5af40a47
+
+	column date_key
+		dataType: int64
+		lineageTag: 09c77cee-d693-5e10-8379-f8acd54bf61a
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column farm_key
+		dataType: int64
+		lineageTag: 1f62d036-f793-5c79-98ea-c1230e9fdf65
+		summarizeBy: none
+		sourceColumn: farm_key
+
+	column temperature_avg_c
+		dataType: double
+		lineageTag: 293dd384-afa8-5eae-8e39-02c8dcd6d567
+		summarizeBy: none
+		sourceColumn: temperature_avg_c
+
+	column humidity_avg_pct
+		dataType: double
+		lineageTag: 8bf03a17-025b-5aac-90f3-c57cf47847d5
+		summarizeBy: none
+		sourceColumn: humidity_avg_pct
+
+	column precipitation_mm
+		dataType: double
+		lineageTag: 52a5b432-499a-55ec-91c0-556e1cf48d39
+		summarizeBy: none
+		sourceColumn: precipitation_mm
+
+	column thi_index
+		dataType: double
+		lineageTag: 5ed2d550-72d0-5719-96e5-eec422d7d328
+		summarizeBy: none
+		sourceColumn: thi_index
+
+	column is_heat_stress
+		dataType: int64
+		lineageTag: 701fd716-8a82-5214-86ba-68447f160480
+		summarizeBy: none
+		sourceColumn: is_heat_stress
+
+	column gdt_wmp_usd
+		dataType: double
+		lineageTag: 8d4c8de1-8a6c-5ed0-bd1b-2b37824b4343
+		summarizeBy: none
+		sourceColumn: gdt_wmp_usd
+
+	column gdt_smp_usd
+		dataType: double
+		lineageTag: d9b67e46-2a51-548e-99ed-7a061c02a786
+		summarizeBy: none
+		sourceColumn: gdt_smp_usd
+
+	column gdt_amf_usd
+		dataType: double
+		lineageTag: cd1f2171-ba5b-5a2f-90d7-f5c729eaea72
+		summarizeBy: none
+		sourceColumn: gdt_amf_usd
+
+	column fao_dairy_index
+		dataType: double
+		lineageTag: efb87c24-f3e6-5ca3-9c95-1af8be5a1e9e
+		summarizeBy: none
+		sourceColumn: fao_dairy_index
+
+	partition fact_external_market_weather = m
+		mode: import
+		queryGroup: Gold
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DuongDanDuAn & "data/03_gold_marts/fact_external_market_weather.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"date_key", Int64.Type}, {"farm_key", Int64.Type}, {"temperature_avg_c", type number}, {"humidity_avg_pct", type number}, {"precipitation_mm", type number}, {"thi_index", type number}, {"is_heat_stress", Int64.Type}, {"gdt_wmp_usd", type number}, {"gdt_smp_usd", type number}, {"gdt_amf_usd", type number}, {"fao_dairy_index", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = data/03_gold_marts/fact_external_market_weather.parquet
+
+	annotation 'SmartDairy.Notes' = Thời tiết và thị trường; một dòng mỗi ngày và trang trại.
+

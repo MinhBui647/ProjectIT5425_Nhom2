@@ -1,0 +1,73 @@
+/// Một dòng mỗi ngày; dùng để lọc số liệu sản xuất và thị trường.
+table dim_date
+	lineageTag: 6b3a6c46-e2b7-5983-972b-7b3bbd94e753
+
+	column date_key
+		dataType: int64
+		lineageTag: 3d221925-2c76-542a-b643-dd8bd0db96f9
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column full_date
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: b0b4aa87-bed6-5d4a-9404-2002bb6eefc6
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column day
+		dataType: int64
+		lineageTag: 876d670b-02e9-5399-95b4-b8fbe5ecac2e
+		summarizeBy: none
+		sourceColumn: day
+
+	column month
+		dataType: int64
+		lineageTag: face7d19-cb8b-5c60-9dcb-9c5a9d32808b
+		summarizeBy: none
+		sourceColumn: month
+
+	column quarter
+		dataType: int64
+		lineageTag: 24af8267-b257-5bb7-ae79-8f5d216fecd6
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column year
+		dataType: int64
+		lineageTag: 2fae4446-01e6-597f-a817-87ec36e0c98f
+		summarizeBy: none
+		sourceColumn: year
+
+	column day_of_week
+		dataType: int64
+		lineageTag: 2616d1c5-8dbe-54df-bef3-bc8700945234
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+	column is_weekend
+		dataType: int64
+		lineageTag: b180c593-ff45-5b3b-8d25-832fe20df165
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+	partition dim_date = m
+		mode: import
+		queryGroup: Gold
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DuongDanDuAn & "data/03_gold_marts/dim_date.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"date_key", Int64.Type}, {"full_date", type date}, {"day", Int64.Type}, {"month", Int64.Type}, {"quarter", Int64.Type}, {"year", Int64.Type}, {"day_of_week", Int64.Type}, {"is_weekend", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = data/03_gold_marts/dim_date.parquet
+
+	annotation 'SmartDairy.Notes' = Một dòng mỗi ngày; dùng để lọc số liệu sản xuất và thị trường.
+

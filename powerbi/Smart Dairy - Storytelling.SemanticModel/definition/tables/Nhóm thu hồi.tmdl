@@ -1,0 +1,72 @@
+table 'Nhóm thu hồi'
+	lineageTag: 42c68bdd-d771-477c-9d26-093ad4a350a4
+
+	column Nhóm
+		dataType: string
+		lineageTag: f601724b-4576-4235-a1e3-f61742046cd7
+		summarizeBy: none
+		sourceColumn: Nhóm
+
+	column 'Đối tượng'
+		dataType: string
+		lineageTag: fbc7b82e-7310-40df-89f5-5a5a7c36f8b6
+		summarizeBy: none
+		sourceColumn: Đối tượng
+
+	column 'Số lô'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6ef35611-c154-4e64-bd39-af48fac5176e
+		summarizeBy: none
+		sourceColumn: Số lô
+
+	column 'Chênh (điểm)'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 18d60314-1b92-4716-b1b4-549327d4408d
+		summarizeBy: none
+		sourceColumn: Chênh (điểm)
+
+	column 'Cận dưới 95%'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 553a55f0-4377-42b4-ae74-34556ef04d8e
+		summarizeBy: none
+		sourceColumn: Cận dưới 95%
+
+	column 'Cận trên 95%'
+		dataType: double
+		formatString: 0.00
+		lineageTag: ea3155d3-fe2f-4db7-b842-524d4eb34aed
+		summarizeBy: none
+		sourceColumn: Cận trên 95%
+
+	column 'Kết luận'
+		dataType: string
+		lineageTag: 3000a436-7d48-403c-ba75-11316f367883
+		summarizeBy: none
+		sourceColumn: Kết luận
+
+	column 'Tên nhóm' = SWITCH([Đối tượng],"AFTERNOON","Ca chiều","MORNING","Ca sáng","UHT_PURE","Sữa nguyên chất","UHT_SWEETENED","Sữa có đường","UHT_LOWFAT","Sữa ít béo",[Đối tượng])
+		dataType: string
+		lineageTag: 5f7603c2-46e3-47b7-89e1-c81e6ac772fd
+		summarizeBy: none
+
+	partition 'Nhóm thu hồi' = m
+		mode: import
+		source =
+				let
+				    Encoded = Text.Combine({
+				        "jZK/alRBFMZ7n2IaQWGU83fmTBk2NyrRXdndkFJiBO9idpGwKVKKha2prTSVghBQm93C4oa8x30Tz71JEzSSbs43H+c35zszrJsf83j+sV2fzMLy4qxdny5ex4mX4aD5GQd1821Rh3vnJ7N2/X5+Pw7a1fdFeNUZP81C0btXyvLQjX293a5+L8PBUSff2Wy+HIf9+ui4Xb9bxGtVwJgJIjxkppxT4SRISUBdIj8lYOIsnErKLomSFVYpYKgmHLfr5vN+eOnv+rAMh82v/7KoZz24DhPC3GkiJgSqIEKpmHSaXyG7mdgIRf+mDfbixta0Gg9Ho2Hk1DeHbJb9yagEZmp9I05qoOxzkGnBeGkjTRmSIlgWT/nibC+8+Qfi2Wg8fDJ8FN3XRQWUqJDkjJkdJJdQIZ/AoxMyNnd5eEYlG+QCbKnc1H/Srk4X4W3drr7O487j6Yuno92tjWlU6FiILAWNso9kVyjfCyevi7H6HrpNOZm68TIXLAlvzXq+M66iL7Xva5q9raetiblcLkBRVT185Fy0dF/AMwB0ckrknwHs1qzJblVNq2G1GcX6pYBPIQjdHGxQtNPQK2UoIAmFeiBCwgyF3cjmxU3APw=="
+				    }),
+				    Bytes = Binary.Decompress(Binary.FromText(Encoded, BinaryEncoding.Base64), Compression.Deflate),
+				    Data = Csv.Document(Bytes, [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Data, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Nhóm", type text}, {"Đối tượng", type text}, {"Số lô", Int64.Type}, {"Chênh (điểm)", type number}, {"Cận dưới 95%", type number}, {"Cận trên 95%", type number}, {"Kết luận", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

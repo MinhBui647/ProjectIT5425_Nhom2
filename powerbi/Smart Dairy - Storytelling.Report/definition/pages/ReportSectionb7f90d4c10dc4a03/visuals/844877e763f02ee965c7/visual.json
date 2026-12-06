@@ -2,16 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "844877e763f02ee965c7",
   "position": {
-    "x": 24,
-    "y": 935,
-    "z": 220,
-    "width": 235,
+    "x": 41.428571428571431,
+    "y": 1755.7142857142858,
+    "z": 22000,
     "height": 42,
-    "tabOrder": 220
+    "width": 270,
+    "tabOrder": 22000
   },
   "visual": {
     "visualType": "actionButton",
-    "drillFilterOtherVisuals": true,
     "objects": {
       "text": [
         {
@@ -146,7 +145,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#244C61'"
+                      "Value": "'#146A9F'"
                     }
                   }
                 }
@@ -260,7 +259,8 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   },
   "howCreated": "InsertVisualButton"
 }

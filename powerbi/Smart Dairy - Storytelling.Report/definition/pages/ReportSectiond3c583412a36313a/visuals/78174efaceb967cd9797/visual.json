@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "78174efaceb967cd9797",
   "position": {
-    "x": 974,
-    "y": 368,
-    "z": 210,
-    "height": 213,
-    "width": 602,
-    "tabOrder": 210
+    "x": 814.28571428571433,
+    "y": 1534.2857142857144,
+    "z": 29000,
+    "height": 341.63231657048635,
+    "width": 765.045342126958,
+    "tabOrder": 26000
   },
   "visual": {
     "visualType": "lineChart",
@@ -36,43 +36,35 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Đường hiệu quả"
-                        }
-                      },
-                      "Property": "Theo ưu tiên"
+                    "SourceRef": {
+                      "Entity": "Lô"
                     }
                   },
-                  "Function": 0
+                  "Property": "Tìm theo ưu tiên trên đường hiệu quả"
                 }
               },
-              "queryRef": "Sum(Đường hiệu quả.Theo ưu tiên)",
-              "nativeQueryRef": "Theo ưu tiên",
-              "active": true
+              "queryRef": "Lô.Tìm theo ưu tiên trên đường hiệu quả",
+              "nativeQueryRef": "Tìm theo ưu tiên trên đường hiệu quả",
+              "active": true,
+              "displayName": "Theo thứ tự ưu tiên"
             },
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Đường hiệu quả"
-                        }
-                      },
-                      "Property": "Ngẫu nhiên"
+                    "SourceRef": {
+                      "Entity": "Lô"
                     }
                   },
-                  "Function": 0
+                  "Property": "Kỳ vọng ngẫu nhiên trên đường hiệu quả"
                 }
               },
-              "queryRef": "Sum(Đường hiệu quả.Ngẫu nhiên)",
-              "nativeQueryRef": "Ngẫu nhiên",
-              "active": true
+              "queryRef": "Lô.Kỳ vọng ngẫu nhiên trên đường hiệu quả",
+              "nativeQueryRef": "Kỳ vọng ngẫu nhiên trên đường hiệu quả",
+              "active": true,
+              "displayName": "Kỳ vọng nếu lấy ngẫu nhiên"
             }
           ]
         }
@@ -116,7 +108,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
                 }
               }
             }
@@ -136,7 +128,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
                 }
               }
             },
@@ -163,52 +155,35 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
                 }
               }
             }
-          }
-        }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#28688A'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Sum(Đường hiệu quả.Theo ưu tiên)"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#708693'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Sum(Đường hiệu quả.Ngẫu nhiên)"
           }
         }
       ],
       "lineStyles": [
+        {
+          "properties": {
+            "lineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'solid'"
+                }
+              }
+            },
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2.5D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Lô.Tìm theo ưu tiên trên đường hiệu quả"
+          }
+        },
         {
           "properties": {
             "lineStyle": {
@@ -221,20 +196,51 @@
             "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "2.0D"
-                }
-              }
-            },
-            "showMarker": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
+                  "Value": "2.5D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Sum(Đường hiệu quả.Ngẫu nhiên)"
+            "metadata": "Lô.Kỳ vọng ngẫu nhiên trên đường hiệu quả"
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#176A9A'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Lô.Tìm theo ưu tiên trên đường hiệu quả"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#697784'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Lô.Kỳ vọng ngẫu nhiên trên đường hiệu quả"
           }
         }
       ]
@@ -277,7 +283,28 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'So sánh cùng số lô kiểm mỗi ngày trên kết quả trong kỳ'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11.0D"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
                 }
               }
             }
@@ -299,7 +326,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#CDDCE4'"
+                      "Value": "'#D6E7F2'"
                     }
                   }
                 }
@@ -308,7 +335,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "9.0D"
+                  "Value": "15.0D"
                 }
               }
             }
@@ -328,7 +355,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Xếp ưu tiên giúp tìm nhiều lô lỗi hơn'"
+                  "Value": "'Kiểm thêm lô mỗi ngày giúp phát hiện thêm bao nhiêu?'"
                 }
               }
             },
@@ -351,7 +378,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#112C3C'"
+                      "Value": "'#163850'"
                     }
                   }
                 }
@@ -360,7 +387,38 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#567B93'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87.0D"
                 }
               }
             }

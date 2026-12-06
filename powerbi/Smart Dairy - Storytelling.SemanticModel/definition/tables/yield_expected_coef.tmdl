@@ -1,0 +1,73 @@
+/// Kết quả yield_expected_coef từ reports/models.
+table yield_expected_coef
+	lineageTag: 644cb772-7d4f-5e88-9c00-12e8e3c19d00
+
+	column term
+		dataType: string
+		lineageTag: c40b22ee-c172-5384-bf5c-addbaf520945
+		summarizeBy: none
+		sourceColumn: term
+
+	column coef
+		dataType: double
+		lineageTag: c912537a-88f8-5b1d-bd5a-93632936c033
+		summarizeBy: none
+		sourceColumn: coef
+
+	column se
+		dataType: double
+		lineageTag: 780e437b-25ec-5fd2-8b89-38e6c354a122
+		summarizeBy: none
+		sourceColumn: se
+
+	column ci_low
+		dataType: double
+		lineageTag: c2c739bf-4b5f-577d-bc1f-d1547399276d
+		summarizeBy: none
+		sourceColumn: ci_low
+
+	column ci_high
+		dataType: double
+		lineageTag: 69e9fe0f-cd89-5032-be49-70739b1b143a
+		summarizeBy: none
+		sourceColumn: ci_high
+
+	column p_value
+		dataType: double
+		lineageTag: 37be3d1a-ab01-50a8-be7d-ec97916511d9
+		summarizeBy: none
+		sourceColumn: p_value
+
+	column truth
+		dataType: double
+		lineageTag: a1791498-2bea-53e1-bfa0-db9e4bde2790
+		summarizeBy: none
+		sourceColumn: truth
+
+	column truth_in_ci
+		dataType: boolean
+		lineageTag: e37a93be-9d2f-56ba-b185-e5172da3be45
+		summarizeBy: none
+		sourceColumn: truth_in_ci
+
+	partition yield_expected_coef = m
+		mode: import
+		queryGroup: 'Kết quả mô hình'
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/models/yield_expected_coef.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Normalized = Table.TransformColumns(Headers, {{"coef", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"se", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"ci_low", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"ci_high", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"p_value", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"truth", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}}),
+				    Flags = Table.TransformColumns(Normalized, {{"truth_in_ci", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}}),
+				    Typed = Table.TransformColumnTypes(Flags, {{"term", type text}, {"coef", type number}, {"se", type number}, {"ci_low", type number}, {"ci_high", type number}, {"p_value", type number}, {"truth", type number}, {"truth_in_ci", type logical}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/models/yield_expected_coef.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả yield_expected_coef từ reports/models.
+

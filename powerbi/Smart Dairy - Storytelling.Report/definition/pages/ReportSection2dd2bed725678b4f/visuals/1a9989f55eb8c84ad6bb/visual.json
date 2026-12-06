@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "1a9989f55eb8c84ad6bb",
   "position": {
-    "x": 895,
-    "y": 377,
-    "z": 200,
-    "height": 220,
-    "width": 681,
-    "tabOrder": 200
+    "x": 944.28571428571433,
+    "y": 858.57142857142867,
+    "z": 20000,
+    "height": 258.57142857142861,
+    "width": 631.42857142857144,
+    "tabOrder": 20000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -20,15 +20,32 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "8 tuần"
+                      "Entity": "Lịch"
                     }
                   },
-                  "Property": "Tuần"
+                  "Property": "Ngày"
                 }
               },
-              "queryRef": "8 tuần.Tuần",
-              "nativeQueryRef": "Tuần",
-              "active": true
+              "queryRef": "Lịch.Ngày",
+              "nativeQueryRef": "Ngày",
+              "active": true,
+              "displayName": "Ngày"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Xem theo"
+                    }
+                  },
+                  "Property": "Xem theo"
+                }
+              },
+              "index": 0,
+              "length": 1
             }
           ]
         },
@@ -36,22 +53,17 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "8 tuần"
-                        }
-                      },
-                      "Property": "Hao hụt (lít)"
+                    "SourceRef": {
+                      "Entity": "Lô"
                     }
                   },
-                  "Function": 0
+                  "Property": "Sữa hao hụt"
                 }
               },
-              "queryRef": "Sum(8 tuần.Hao hụt (lít))",
-              "nativeQueryRef": "Hao hụt (lít)",
+              "queryRef": "Lô.Sữa hao hụt",
+              "nativeQueryRef": "Sữa hao hụt",
               "active": true
             }
           ]
@@ -64,15 +76,16 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "8 tuần"
+                    "Entity": "Lịch"
                   }
                 },
-                "Property": "Tuần"
+                "Property": "Ngày"
               }
             },
             "direction": "Ascending"
           }
-        ]
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
@@ -116,7 +129,21 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "9D"
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scalar'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -151,7 +178,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#28688A'"
+                      "Value": "'#207BB4'"
                     }
                   }
                 }
@@ -159,7 +186,7 @@
             }
           },
           "selector": {
-            "metadata": "Sum(8 tuần.Hao hụt (lít))"
+            "metadata": "Lô.Sữa hao hụt"
           }
         },
         {
@@ -169,7 +196,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#28688A'"
+                      "Value": "'#207BB4'"
                     }
                   }
                 }
@@ -239,7 +266,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#CDDCE4'"
+                      "Value": "'#D6E7F2'"
                     }
                   }
                 }
@@ -248,7 +275,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "9.0D"
+                  "Value": "15.0D"
                 }
               }
             }
@@ -268,7 +295,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Hao hụt sữa trong 8 tuần cuối (lít)'"
+                  "Value": "'Sữa hao hụt (lít)'"
                 }
               }
             },
@@ -291,7 +318,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#112C3C'"
+                      "Value": "'#163850'"
                     }
                   }
                 }
@@ -300,7 +327,38 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#567B93'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87.0D"
                 }
               }
             }

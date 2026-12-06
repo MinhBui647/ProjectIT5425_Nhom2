@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "b420a79afa256f3aff3b",
   "position": {
-    "x": 24,
-    "y": 561,
-    "z": 190,
-    "height": 251,
-    "width": 1552,
-    "tabOrder": 190
+    "x": 40,
+    "y": 1120,
+    "z": 20000,
+    "height": 282.85714285714289,
+    "width": 854.28571428571433,
+    "tabOrder": 20000
   },
   "visual": {
     "visualType": "tableEx",
@@ -43,51 +43,6 @@
               },
               "queryRef": "Lô.Nhiệt UHT TB (°C)",
               "nativeQueryRef": "Nhiệt UHT TB (°C)",
-              "active": true
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Lô"
-                    }
-                  },
-                  "Property": "Vi sinh"
-                }
-              },
-              "queryRef": "Lô.Vi sinh",
-              "nativeQueryRef": "Vi sinh",
-              "active": true
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Lô"
-                    }
-                  },
-                  "Property": "Rủi ro ngoài mẫu"
-                }
-              },
-              "queryRef": "Lô.Rủi ro ngoài mẫu",
-              "nativeQueryRef": "Rủi ro ngoài mẫu",
-              "active": true
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Lô"
-                    }
-                  },
-                  "Property": "Lý do ưu tiên"
-                }
-              },
-              "queryRef": "Lô.Lý do ưu tiên",
-              "nativeQueryRef": "Lý do ưu tiên",
               "active": true
             },
             {
@@ -155,7 +110,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E4EDF1'"
+                      "Value": "'#E8F1F7'"
                     }
                   }
                 }
@@ -179,7 +134,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#163850'"
                     }
                   }
                 }
@@ -190,7 +145,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#123042'"
+                      "Value": "'#E3F3FC'"
                     }
                   }
                 }
@@ -199,11 +154,32 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11.0D"
+                  "Value": "12.0D"
                 }
               }
             },
             "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "bold": {
               "expr": {
                 "Literal": {
                   "Value": "true"
@@ -221,7 +197,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#112C3C'"
+                      "Value": "'#163850'"
                     }
                   }
                 }
@@ -241,7 +217,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11.0D"
+                  "Value": "12.0D"
                 }
               }
             },
@@ -249,6 +225,13 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -446,7 +429,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#CDDCE4'"
+                      "Value": "'#D6E7F2'"
                     }
                   }
                 }
@@ -455,7 +438,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "9.0D"
+                  "Value": "15.0D"
                 }
               }
             }
@@ -475,7 +458,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Thiết bị, vi sinh và ước tính khi mất tín hiệu'"
+                  "Value": "'Cảnh báo thiết bị'"
                 }
               }
             },
@@ -498,7 +481,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#112C3C'"
+                      "Value": "'#163850'"
                     }
                   }
                 }
@@ -507,7 +490,38 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#567B93'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87.0D"
                 }
               }
             }

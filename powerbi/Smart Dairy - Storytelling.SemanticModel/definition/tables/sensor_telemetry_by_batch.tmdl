@@ -1,0 +1,101 @@
+/// Tổng hợp theo lô gồm nhiệt UHT, lưu lượng, điện năng và số tín hiệu bất thường.
+table sensor_telemetry_by_batch
+	lineageTag: 0452a60c-cb5d-5296-8196-40ffb6d99103
+
+	column batch_key
+		dataType: int64
+		lineageTag: 594b6d97-8a1f-57c3-94e4-34c39674b030
+		summarizeBy: none
+		sourceColumn: batch_key
+
+	column date_key
+		dataType: int64
+		lineageTag: eff672a9-44c8-5c18-a5e0-3cc7a4d1a493
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column start_time_key
+		dataType: int64
+		lineageTag: 5bc0c765-8130-599d-bc01-e4e119f68bb2
+		summarizeBy: none
+		sourceColumn: start_time_key
+
+	column line_key
+		dataType: int64
+		lineageTag: 6bd0522f-5141-5735-9503-f6dd787d8d01
+		summarizeBy: none
+		sourceColumn: line_key
+
+	column product_key
+		dataType: int64
+		lineageTag: 926aa593-0a64-5eff-98a3-7e36189f137a
+		summarizeBy: none
+		sourceColumn: product_key
+
+	column farm_key
+		dataType: int64
+		lineageTag: c91037fd-9b81-5ac9-9d49-2f780fc2fc54
+		summarizeBy: none
+		sourceColumn: farm_key
+
+	column n_readings
+		dataType: int64
+		lineageTag: 7d53a7cf-c523-5f9a-8b5a-113261e594d8
+		summarizeBy: none
+		sourceColumn: n_readings
+
+	column uht_temp_avg
+		dataType: double
+		lineageTag: 2a98a640-d4a7-51cf-9b3f-7a5fddcf0a07
+		summarizeBy: none
+		sourceColumn: uht_temp_avg
+
+	column uht_temp_std
+		dataType: double
+		lineageTag: 2237f655-dd7a-50de-be3e-a733d24c795c
+		summarizeBy: none
+		sourceColumn: uht_temp_std
+
+	column uht_temp_min
+		dataType: double
+		lineageTag: e196d39d-59cc-5c34-9e6b-70f4d9178357
+		summarizeBy: none
+		sourceColumn: uht_temp_min
+
+	column uht_temp_max
+		dataType: double
+		lineageTag: 5f2bf7d5-337c-57ec-9e59-366c3beaae28
+		summarizeBy: none
+		sourceColumn: uht_temp_max
+
+	column flow_rate_avg
+		dataType: double
+		lineageTag: 1172b1d7-6c91-550c-a255-5ee6d8960344
+		summarizeBy: none
+		sourceColumn: flow_rate_avg
+
+	column power_kwh
+		dataType: double
+		lineageTag: ddbda5f3-80a9-5e9d-9a27-47bdd8a92f63
+		summarizeBy: none
+		sourceColumn: power_kwh
+
+	column n_anomalies
+		dataType: int64
+		lineageTag: d152bd98-1ad0-5482-be6e-76c380eb6c86
+		summarizeBy: none
+		sourceColumn: n_anomalies
+
+	partition sensor_telemetry_by_batch = m
+		mode: import
+		queryGroup: Gold
+		source = Table.SelectColumns(fact_batch_production, {"batch_key", "date_key", "start_time_key", "line_key", "product_key", "farm_key", "n_readings", "uht_temp_avg", "uht_temp_std", "uht_temp_min", "uht_temp_max", "flow_rate_avg", "power_kwh", "n_anomalies"})
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = data/03_gold_marts/fact_batch_production.parquet
+
+	annotation 'SmartDairy.Notes' = Tổng hợp theo lô gồm nhiệt UHT, lưu lượng, điện năng và số tín hiệu bất thường.
+

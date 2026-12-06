@@ -1,0 +1,46 @@
+/// Một dòng mỗi phút trong ngày; dùng khóa thời gian của lô.
+table dim_time
+	lineageTag: 01c2345d-cfb0-54b2-9289-0896e0d24565
+
+	column time_key
+		dataType: int64
+		lineageTag: 98840003-3c10-515d-b7ea-27b852da8b31
+		summarizeBy: none
+		sourceColumn: time_key
+
+	column hour
+		dataType: int64
+		lineageTag: a7f4e1ed-0d92-592e-aa63-30e1f93291bc
+		summarizeBy: none
+		sourceColumn: hour
+
+	column minute
+		dataType: int64
+		lineageTag: 70d5a089-83e1-544f-82fa-739e8ac34941
+		summarizeBy: none
+		sourceColumn: minute
+
+	column shift_code
+		dataType: string
+		lineageTag: 05bd9b49-a918-51c7-b4fd-826db7846174
+		summarizeBy: none
+		sourceColumn: shift_code
+
+	partition dim_time = m
+		mode: import
+		queryGroup: Gold
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DuongDanDuAn & "data/03_gold_marts/dim_time.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"time_key", Int64.Type}, {"hour", Int64.Type}, {"minute", Int64.Type}, {"shift_code", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = data/03_gold_marts/dim_time.parquet
+
+	annotation 'SmartDairy.Notes' = Một dòng mỗi phút trong ngày; dùng khóa thời gian của lô.
+

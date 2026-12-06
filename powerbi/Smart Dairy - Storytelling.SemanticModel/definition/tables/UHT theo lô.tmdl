@@ -1,0 +1,52 @@
+table 'UHT theo lô'
+	lineageTag: 766356c2-3af5-4b46-a754-620f0196d136
+
+	measure 'Cpk trong kỳ' = VAR N = SUM('UHT theo lô'[Số đo]) VAR T = DIVIDE(SUM('UHT theo lô'[Tổng nhiệt]),N) VAR Sigma = MAXX(FILTER(ALL(spc_capability),spc_capability[variable]="uht_temp" && spc_capability[scope]="Phase I"),spc_capability[sigma_within]) RETURN IF(N>10,DIVIDE(MIN(142-T,T-137),3*Sigma))
+		formatString: 0.00
+		lineageTag: 969a9f81-167e-4ad9-9951-0f75e185daa0
+
+	measure 'Ngoài dải trong kỳ' = DIVIDE(SUM('UHT theo lô'[Số ngoài dải]),SUM('UHT theo lô'[Số đo])) * 1000000
+		formatString: #,0.00
+		lineageTag: 1c47196c-28ed-4dd2-9e03-8c9441debfb7
+
+	measure 'Đánh giá theo kỳ' = VAR C=[Cpk trong kỳ] RETURN IF(NOT ISBLANK(C), IF(C>=1.33,"Đạt","Chưa đạt"))
+		lineageTag: 2b783cee-5317-48b2-8e45-d44c7586332d
+
+	column 'Mã lô'
+		dataType: string
+		lineageTag: 59832eb6-8455-4a7f-b9c0-b55aa9e978c5
+		summarizeBy: none
+		sourceColumn: Mã lô
+
+	column 'Số đo'
+		dataType: int64
+		lineageTag: ed9e298f-b4e2-420e-b75e-55186ddbf986
+		summarizeBy: sum
+		sourceColumn: Số đo
+
+	column 'Số ngoài dải'
+		dataType: int64
+		lineageTag: 4dccfac1-06f0-4778-9034-c638f37f7a79
+		summarizeBy: sum
+		sourceColumn: Số ngoài dải
+
+	column 'Tổng nhiệt'
+		dataType: double
+		lineageTag: 3acac3b6-e9c4-489d-a489-54f3f5f2cc50
+		summarizeBy: sum
+		sourceColumn: Tổng nhiệt
+
+	partition 'UHT theo lô' = m
+		mode: import
+		queryGroup: SPC
+		source =
+				let
+				    Readings = Table.SelectRows(Table.SelectColumns(fact_sensor_telemetry, {"batch_key","uht_temp"}), each [batch_key] <> null and [uht_temp] <> null),
+				    Summaries = Table.Group(Readings, {"batch_key"}, {{"Số đo",each Table.RowCount(_),Int64.Type},{"Tổng nhiệt",each List.Sum([uht_temp]),type number},{"Số ngoài dải",each List.Count(List.Select([uht_temp], (v) => v < 137 or v > 142)),Int64.Type}}),
+				    Joined = Table.NestedJoin(Summaries, {"batch_key"}, Table.SelectColumns(dim_batch, {"batch_key","batch_id"}), {"batch_key"}, "Batch", JoinKind.Inner),
+				    Named = Table.ExpandTableColumn(Joined, "Batch", {"batch_id"}, {"Mã lô"})
+				in
+				    Table.RemoveColumns(Named, {"batch_key"})
+
+	annotation PBI_ResultType = Table
+

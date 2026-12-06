@@ -18,6 +18,13 @@ Bên cạnh đó, phân hệ **Kiểm soát quá trình thống kê (SPC)** theo
 
 ---
 
+## Báo cáo trực quan hóa (Power BI)
+
+- **Xem báo cáo trực tuyến:** [Smart Dairy – Storytelling (Power BI Web)](https://app.powerbi.com/reportEmbed?reportId=19dbbae2-119c-49f7-8798-759795f20b20&autoAuth=true&ctid=06f1b89f-07e8-464f-b408-ec1b45703f31)
+- **Tệp nguồn Power BI:** `powerbi/Smart Dairy - Storytelling.pbip` (và bản `.pbix` trong thư mục `powerbi/`)
+
+---
+
 ## Kiến trúc
 
 ```mermaid

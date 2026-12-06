@@ -2,16 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "d011456b83f6fef7f373",
   "position": {
-    "x": 22,
-    "y": 27,
-    "z": 30,
-    "width": 1240,
-    "height": 55,
-    "tabOrder": 30
+    "x": 121,
+    "y": 14,
+    "z": 3000,
+    "height": 40,
+    "width": 1070,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "textbox",
-    "drillFilterOtherVisuals": true,
     "objects": {
       "general": [
         {
@@ -22,10 +21,10 @@
                   {
                     "value": "Hướng dẫn đọc báo cáo",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "28pt",
-                      "color": "#FFFFFF",
-                      "fontWeight": "bold"
+                      "fontFamily": "Segoe UI Semibold",
+                      "fontSize": "22pt",
+                      "fontWeight": "bold",
+                      "color": "#FFFFFF"
                     }
                   }
                 ],
@@ -35,6 +34,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

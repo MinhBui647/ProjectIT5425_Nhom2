@@ -1,0 +1,62 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "83195951c1bb1bc8d537",
+  "position": {
+    "x": 41.428571428571431,
+    "y": 611.90473284040149,
+    "z": 26000,
+    "height": 92.857142857142861,
+    "width": 1517.1428571428573,
+    "tabOrder": 26000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Lô đã theo dõi là lô có kết quả giám sát. Lô cần kiểm có từ 2 phút vượt ngưỡng kết hợp của 7 cảm biến.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "15pt",
+                      "color": "#183b53"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Chọn một lô rồi xem phút vượt ngưỡng và lưu lượng so với tháng chuẩn. Cam báo cần kiểm thiết bị. Xem vi sinh ở tab 3.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "15pt",
+                      "color": "#183b53"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "137–142 °C là dải yêu cầu của nhiệt UHT. Cpk và ppm diễn giải khả năng giữ nhiệt trong dải.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "15pt",
+                      "color": "#183b53"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

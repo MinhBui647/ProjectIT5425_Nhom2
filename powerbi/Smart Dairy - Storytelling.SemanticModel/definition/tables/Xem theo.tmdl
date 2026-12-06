@@ -1,0 +1,39 @@
+table 'Xem theo'
+	lineageTag: b5b19608-eb62-4390-9bc5-0e895ad5b2f9
+
+	column 'Xem theo Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4ca18688-cda0-420f-a0b0-7aafb21f8ff4
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+	column 'Xem theo Fields'
+		dataType: string
+		isHidden
+		lineageTag: 18fafa8a-9548-4a38-9606-8e78fe125e47
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Xem theo Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column 'Xem theo'
+		dataType: string
+		lineageTag: e71b206f-82a3-4098-b39e-5fbdb6a25226
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Xem theo Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Xem theo Fields'
+
+	partition 'Xem theo' = calculated
+		mode: import
+		source = { ("Ngày", NAMEOF('Lịch'[Ngày]), 0), ("Tuần", NAMEOF('Lịch'[Tuần bắt đầu]), 1), ("Tháng", NAMEOF('Lịch'[Tháng bắt đầu]), 2) }
+

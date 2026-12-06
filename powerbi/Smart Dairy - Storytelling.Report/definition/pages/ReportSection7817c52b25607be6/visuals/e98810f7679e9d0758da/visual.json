@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e98810f7679e9d0758da",
   "position": {
-    "x": 24,
-    "y": 267,
-    "z": 160,
-    "height": 209,
-    "width": 760,
-    "tabOrder": 160
+    "x": 24.285714285714288,
+    "y": 344.28571428571433,
+    "z": 18000,
+    "height": 262.85714285714289,
+    "width": 735.71428571428578,
+    "tabOrder": 18000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -28,7 +28,24 @@
               },
               "queryRef": "Lịch.Ngày",
               "nativeQueryRef": "Ngày",
-              "active": true
+              "active": true,
+              "displayName": "Ngày"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Xem theo"
+                    }
+                  },
+                  "Property": "Xem theo"
+                }
+              },
+              "index": 0,
+              "length": 1
             }
           ]
         },
@@ -42,26 +59,11 @@
                       "Entity": "Lô"
                     }
                   },
-                  "Property": "Cảnh báo DC1"
+                  "Property": "Số lô đã theo dõi"
                 }
               },
-              "queryRef": "Lô.Cảnh báo DC1",
-              "nativeQueryRef": "Cảnh báo DC1",
-              "active": true
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Lô"
-                    }
-                  },
-                  "Property": "Cảnh báo DC2"
-                }
-              },
-              "queryRef": "Lô.Cảnh báo DC2",
-              "nativeQueryRef": "Cảnh báo DC2",
+              "queryRef": "Lô.Số lô đã theo dõi",
+              "nativeQueryRef": "Số lô đã theo dõi",
               "active": true
             }
           ]
@@ -101,7 +103,8 @@
             },
             "direction": "Ascending"
           }
-        ]
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
@@ -125,7 +128,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
                 }
               }
             }
@@ -145,7 +148,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scalar'"
                 }
               }
             }
@@ -165,7 +175,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
                 }
               }
             }
@@ -268,7 +278,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#CDDCE4'"
+                      "Value": "'#D6E7F2'"
                     }
                   }
                 }
@@ -277,7 +287,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "9.0D"
+                  "Value": "15.0D"
                 }
               }
             }
@@ -297,7 +307,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ngày nào có lô cần kiểm thiết bị?'"
+                  "Value": "'Số lô cần kiểm thiết bị theo thời gian'"
                 }
               }
             },
@@ -320,7 +330,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#112C3C'"
+                      "Value": "'#163850'"
                     }
                   }
                 }
@@ -329,7 +339,38 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#567B93'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87.0D"
                 }
               }
             }

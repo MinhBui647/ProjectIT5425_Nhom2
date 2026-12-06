@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "efdda17ef6fbd8899cb9",
+  "position": {
+    "x": 826,
+    "y": 730,
+    "z": 32000,
+    "height": 146,
+    "width": 732,
+    "tabOrder": 32000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Giá tham chiếu mỗi lít lấy giá sữa bột nguyên kem GDT chia 7.400 lít/tấn. FAO phản ánh diễn biến giá sữa quốc tế. Hai chuỗi theo ngày giao sữa đang xem.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "15pt",
+                      "fontWeight": "normal",
+                      "color": "#183B53"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

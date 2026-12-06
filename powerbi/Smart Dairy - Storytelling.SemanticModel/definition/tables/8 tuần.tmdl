@@ -1,0 +1,51 @@
+table '8 tuần'
+	lineageTag: 3bde9659-893a-4a0b-8005-504ee6ba0ab3
+
+	column Tuần
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 8838eba9-bd96-4f58-a461-806bfe1b7962
+		summarizeBy: none
+		sourceColumn: Tuần
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Hao hụt (lít)'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 003a1915-bdd6-45ef-a89b-38c73e6133ae
+		summarizeBy: none
+		sourceColumn: Hao hụt (lít)
+
+	column 'Thu hồi thực tế'
+		dataType: double
+		formatString: 0.00%
+		lineageTag: bcf4de83-c32a-45bb-9d4c-9084a2a3e219
+		summarizeBy: none
+		sourceColumn: Thu hồi thực tế
+
+	column 'Lỗi vi sinh'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2fe145e8-06ae-411d-bca3-708a36f4ef2e
+		summarizeBy: none
+		sourceColumn: Lỗi vi sinh
+
+	partition '8 tuần' = m
+		mode: import
+		source =
+				let
+				    Encoded = Text.Combine({
+				        "RdA7TgMxEAbgnlO4BMmx5u2ZG1BQ5gKIZldCoWDDRVJwAkRFQZsUFJxkb8JsgjaS5ZGsb/7ReLufj5+7ev/4Uob59DGV2+ffr+mubof98nAYy5Tl+6lM8/GnPsyn97G8jeV13A03BKQbWE5lFLcm0kMEDblXaCEsRsKVV4lUWZGhcV6qEEyxSO4SHFWvMDKyWzR1F+zAXbtdMkMFK62SLKWRNyYLYjeK0It0IM6mf2obyOlggq0LZIewEfiZqohixavM8UzdmnJ6c4eOcpZgaKrVVoo5n02jCbgaM2uOWVYKt0znFVJ+BLtj854VPWAJOksVzY3+AA=="
+				    }),
+				    Bytes = Binary.Decompress(Binary.FromText(Encoded, BinaryEncoding.Base64), Compression.Deflate),
+				    Data = Csv.Document(Bytes, [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Data, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Tuần", type date}, {"Hao hụt (lít)", type number}, {"Thu hồi thực tế", type number}, {"Lỗi vi sinh", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

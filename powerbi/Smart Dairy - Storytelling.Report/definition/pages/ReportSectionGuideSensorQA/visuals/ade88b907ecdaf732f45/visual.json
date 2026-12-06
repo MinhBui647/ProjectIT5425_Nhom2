@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ade88b907ecdaf732f45",
+  "position": {
+    "x": 826,
+    "y": 268,
+    "z": 27000,
+    "height": 146,
+    "width": 732,
+    "tabOrder": 27000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Quá 5 phút: kho giữ lô, QA kiểm và bảo trì xem đầu đo. Trong thử nghiệm, đường ước tính dùng quan hệ giữa các cảm biến. Dải 95% là khoảng giá trị có thể có.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "15pt",
+                      "fontWeight": "normal",
+                      "color": "#183B53"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

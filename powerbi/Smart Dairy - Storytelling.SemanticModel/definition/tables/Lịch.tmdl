@@ -1,0 +1,46 @@
+table Lịch
+	lineageTag: dbd380df-5a01-413c-bcb4-acd6ba58aadd
+
+	column Ngày
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 4467765b-d786-48ca-a097-5bc050d3d4b9
+		summarizeBy: none
+		sourceColumn: Ngày
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Tuần bắt đầu' = [Ngày] - WEEKDAY([Ngày], 2) + 1
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: d2dd1447-3c0b-4385-b992-df3f046ecc0a
+		summarizeBy: none
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Tháng bắt đầu' = DATE(YEAR([Ngày]), MONTH([Ngày]), 1)
+		dataType: dateTime
+		formatString: MM/yyyy
+		lineageTag: de403504-6e5d-4866-bf1a-8854446ba06c
+		summarizeBy: none
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Lịch = m
+		mode: import
+		source =
+				let
+				    Encoded = Text.Combine({
+				        "TdK7TQVREERBn1yQ9vZ8gCRIgxjIhlxIDDDYetIY7R2pNO8f31+fT7kyz9f5PTNmmW2OueaL+Wq+3fNcptpRO2pH7agdtaN21I5a1KIWtahFLWpRi1rUolZq9V8L1EAN1EAN1EAN1EAN1EAN1EAN1EAN1EAN1EAN1EAN1EAN1EAN1EAN1EAtZsWsmBWzYlbMilkxK2bFrJgVs2JWzIpZMStmxayYFbNiVsyKWTErZsWsmNWjWdRK7X7EhtpQG2pDbagNtaE21IbaUBtqQ22oDbWhNtSG2lAbakNtqA21oTbUhtpQG2pDbagNdUgOySE5JIfkkBySQ3JIDskhOSSH5JAckkNySA7JITkkh+SQHJJDckgOySE5JIfkPEre77lQF+pCXagLdaEu1IW6UBfqQl2oC3WhLtSFulAX6kJdqAt1oS7UhbpQF+pCXaj7h/oD"
+				    }),
+				    Bytes = Binary.Decompress(Binary.FromText(Encoded, BinaryEncoding.Base64), Compression.Deflate),
+				    Data = Csv.Document(Bytes, [Delimiter=",", Columns=1, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Data, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Ngày", type date}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

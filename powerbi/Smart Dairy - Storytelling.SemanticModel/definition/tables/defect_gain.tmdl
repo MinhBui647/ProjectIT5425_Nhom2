@@ -1,0 +1,66 @@
+/// Kết quả defect_gain từ reports/models.
+table defect_gain
+	lineageTag: 36d5e611-b8aa-5154-bc97-f5bcedd6979b
+
+	column fraction_inspected
+		dataType: double
+		lineageTag: 3b7cd6c7-b60e-5fcb-a749-2a8265d7cf02
+		summarizeBy: none
+		sourceColumn: fraction_inspected
+
+	column n_inspected
+		dataType: int64
+		lineageTag: 0362a4e3-947b-5e6d-a8c1-53baaa3b27f7
+		summarizeBy: none
+		sourceColumn: n_inspected
+
+	column defects_caught
+		dataType: int64
+		lineageTag: 86deabd1-5709-5226-9ccd-b581d126f70d
+		summarizeBy: none
+		sourceColumn: defects_caught
+
+	column defects_total
+		dataType: int64
+		lineageTag: e2fe3b1f-d834-54e9-b3c2-84be614c7fff
+		summarizeBy: none
+		sourceColumn: defects_total
+
+	column pct_caught
+		dataType: double
+		lineageTag: f9f4d621-c365-532d-9f49-baec353a715c
+		summarizeBy: none
+		sourceColumn: pct_caught
+
+	column pct_caught_random
+		dataType: double
+		lineageTag: 74e26452-342a-5824-bac1-c52bfa8ff7a4
+		summarizeBy: none
+		sourceColumn: pct_caught_random
+
+	column inspect_per_day
+		dataType: double
+		lineageTag: cd3a8295-525b-54d8-9a74-a842c00b7a8d
+		summarizeBy: none
+		sourceColumn: inspect_per_day
+
+	partition defect_gain = m
+		mode: import
+		queryGroup: 'Kết quả mô hình'
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/models/defect_gain.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Normalized = Table.TransformColumns(Headers, {{"fraction_inspected", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"n_inspected", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"defects_caught", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"defects_total", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"pct_caught", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"pct_caught_random", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"inspect_per_day", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}}),
+				    Typed = Table.TransformColumnTypes(Normalized, {{"fraction_inspected", type number}, {"n_inspected", Int64.Type}, {"defects_caught", Int64.Type}, {"defects_total", Int64.Type}, {"pct_caught", type number}, {"pct_caught_random", type number}, {"inspect_per_day", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/models/defect_gain.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả defect_gain từ reports/models.
+

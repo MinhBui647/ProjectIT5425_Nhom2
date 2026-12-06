@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "fd39bdf8150f1ae65c8a",
   "position": {
-    "x": 24,
-    "y": 273,
-    "z": 160,
-    "height": 256,
-    "width": 872,
-    "tabOrder": 160
+    "x": 24.285714285714288,
+    "y": 422.85714285714289,
+    "z": 18000,
+    "height": 252,
+    "width": 900,
+    "tabOrder": 17000
   },
   "visual": {
     "visualType": "lineStackedColumnComboChart",
@@ -20,15 +20,32 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Lô"
+                      "Entity": "Lịch"
                     }
                   },
-                  "Property": "Tuần"
+                  "Property": "Tuần bắt đầu"
                 }
               },
-              "queryRef": "Lô.Tuần",
+              "queryRef": "Lịch.Tuần bắt đầu",
               "nativeQueryRef": "Tuần",
-              "active": true
+              "active": true,
+              "displayName": "Tuần"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Xem theo"
+                    }
+                  },
+                  "Property": "Xem theo"
+                }
+              },
+              "index": 0,
+              "length": 1
             }
           ]
         },
@@ -110,32 +127,16 @@
                       "Entity": "Lô"
                     }
                   },
-                  "Property": "Mức tuần đủ 7 ngày"
+                  "Property": "Mốc hao hụt tuần đủ"
                 }
               },
-              "queryRef": "Lô.Mức tuần đủ 7 ngày",
-              "nativeQueryRef": "Mức tuần đủ 7 ngày",
-              "active": true
+              "queryRef": "Lô.Mốc hao hụt tuần đủ",
+              "nativeQueryRef": "Mốc hao hụt tuần đủ",
+              "active": true,
+              "displayName": "Mốc cho tuần đủ 7 ngày"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Lô"
-                  }
-                },
-                "Property": "Tuần"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ]
       }
     },
     "objects": {
@@ -159,7 +160,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
                 }
               }
             }
@@ -179,7 +180,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scalar'"
                 }
               }
             }
@@ -199,7 +207,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
                 }
               }
             },
@@ -221,7 +229,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#28688A'"
+                      "Value": "'#207BB4'"
                     }
                   }
                 }
@@ -265,7 +273,7 @@
             }
           },
           "selector": {
-            "metadata": "Lô.Mức tuần đủ 7 ngày"
+            "metadata": "Lô.Mốc hao hụt tuần đủ"
           }
         }
       ]
@@ -330,7 +338,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#CDDCE4'"
+                      "Value": "'#D6E7F2'"
                     }
                   }
                 }
@@ -339,7 +347,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "9.0D"
+                  "Value": "15.0D"
                 }
               }
             }
@@ -359,7 +367,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Hao hụt thường ngày chiếm phần lớn mỗi tuần (lít)'"
+                  "Value": "'Hao hụt thường ngày và phần do lô lỗi (lít)'"
                 }
               }
             },
@@ -382,7 +390,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#112C3C'"
+                      "Value": "'#163850'"
                     }
                   }
                 }
@@ -391,7 +399,38 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#567B93'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87.0D"
                 }
               }
             }

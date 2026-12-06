@@ -1,0 +1,88 @@
+/// Kết quả defect_ranking từ reports/models.
+table defect_ranking
+	lineageTag: 105f9ddf-76f3-546f-a0cc-56c01b76d84f
+
+	column full_date
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: acef3326-d9a0-5f61-8424-bb876ea321a8
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column line_id
+		dataType: string
+		lineageTag: 88b2fdd9-fda5-5d2a-9bae-d1972ce7e5b4
+		summarizeBy: none
+		sourceColumn: line_id
+
+	column batch_id
+		dataType: string
+		lineageTag: 2db322b7-7695-546a-9329-22c84f3b8a59
+		summarizeBy: none
+		sourceColumn: batch_id
+
+	column batch_key
+		dataType: int64
+		lineageTag: 65383506-d393-5696-942b-60cb64cb8ef6
+		summarizeBy: none
+		sourceColumn: batch_key
+
+	column risk_probability
+		dataType: double
+		lineageTag: 8519f66d-66c6-5f3c-a0bf-bf3c58bdeb07
+		summarizeBy: none
+		sourceColumn: risk_probability
+
+	column risk_label
+		dataType: string
+		lineageTag: 2315e6ee-861e-5398-b321-0c3d18c095b0
+		summarizeBy: none
+		sourceColumn: risk_label
+
+	column should_inspect
+		dataType: boolean
+		lineageTag: b8d70c98-f0b5-5fd9-90af-84f22a7b61d5
+		summarizeBy: none
+		sourceColumn: should_inspect
+
+	column reason
+		dataType: string
+		lineageTag: 3cd7ccf0-38f2-584c-93c2-70dc53c3ea18
+		summarizeBy: none
+		sourceColumn: reason
+
+	column rank_in_day
+		dataType: int64
+		lineageTag: ede20ba8-5a64-5d15-aa5a-b0e5d7d3e9ee
+		summarizeBy: none
+		sourceColumn: rank_in_day
+
+	column actual_defect
+		dataType: int64
+		lineageTag: fc8c4d43-d735-51d0-9f1e-6f56572f8603
+		summarizeBy: none
+		sourceColumn: actual_defect
+
+	partition defect_ranking = m
+		mode: import
+		queryGroup: 'Kết quả mô hình'
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/models/defect_ranking.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Normalized = Table.TransformColumns(Headers, {{"batch_key", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"risk_probability", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"rank_in_day", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"actual_defect", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}}),
+				    Flags = Table.TransformColumns(Normalized, {{"should_inspect", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}}),
+				    Typed = Table.TransformColumnTypes(Flags, {{"full_date", type date}, {"line_id", type text}, {"batch_id", type text}, {"batch_key", Int64.Type}, {"risk_probability", type number}, {"risk_label", type text}, {"should_inspect", type logical}, {"reason", type text}, {"rank_in_day", Int64.Type}, {"actual_defect", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/models/defect_ranking.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả defect_ranking từ reports/models.
+

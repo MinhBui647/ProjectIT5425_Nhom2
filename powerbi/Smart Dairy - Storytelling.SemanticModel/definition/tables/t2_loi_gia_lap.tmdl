@@ -1,0 +1,60 @@
+/// Kết quả t2_loi_gia_lap từ reports/models.
+table t2_loi_gia_lap
+	lineageTag: 2fc3d996-1519-56d2-a5ff-93a2ce419439
+
+	column kich_ban
+		dataType: string
+		lineageTag: f1ff2809-7fdf-52eb-a822-56da5c32b7bb
+		summarizeBy: none
+		sourceColumn: kich_ban
+
+	column phuong_phap
+		dataType: string
+		lineageTag: cefe6841-074f-5a93-a55e-a5fc9209a822
+		summarizeBy: none
+		sourceColumn: phuong_phap
+
+	column k
+		dataType: int64
+		lineageTag: bac72708-424e-5d29-bfe9-9753b1c62766
+		summarizeBy: none
+		sourceColumn: k
+
+	column ti_le_bat_phut_loi
+		dataType: double
+		lineageTag: 1165f7c0-cb47-5a17-9718-d43d48f383cc
+		summarizeBy: none
+		sourceColumn: ti_le_bat_phut_loi
+
+	column ti_le_bat_lo_loi
+		dataType: double
+		lineageTag: 9d0802d6-497b-5337-b720-78546b0246f7
+		summarizeBy: none
+		sourceColumn: ti_le_bat_lo_loi
+
+	column so_lo
+		dataType: int64
+		lineageTag: 17d2e095-2bae-50ad-aff3-713f24dc544c
+		summarizeBy: none
+		sourceColumn: so_lo
+
+	partition t2_loi_gia_lap = m
+		mode: import
+		queryGroup: 'Kết quả mô hình'
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/models/t2_loi_gia_lap.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Normalized = Table.TransformColumns(Headers, {{"k", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"ti_le_bat_phut_loi", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"ti_le_bat_lo_loi", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"so_lo", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}}),
+				    Typed = Table.TransformColumnTypes(Normalized, {{"kich_ban", type text}, {"phuong_phap", type text}, {"k", Int64.Type}, {"ti_le_bat_phut_loi", type number}, {"ti_le_bat_lo_loi", type number}, {"so_lo", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/models/t2_loi_gia_lap.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả t2_loi_gia_lap từ reports/models.
+

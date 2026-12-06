@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "99c57a4a9a6f3fe6432c",
   "position": {
-    "x": 1070,
-    "y": 552,
-    "z": 200,
-    "height": 275,
-    "width": 506,
-    "tabOrder": 200
+    "x": 820,
+    "y": 858.57142857142867,
+    "z": 20000,
+    "height": 235.71428571428572,
+    "width": 757.14285714285722,
+    "tabOrder": 20000
   },
   "visual": {
     "visualType": "lineChart",
@@ -20,15 +20,32 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Thị trường"
+                      "Entity": "Lịch"
                     }
                   },
                   "Property": "Ngày"
                 }
               },
-              "queryRef": "Thị trường.Ngày",
+              "queryRef": "Lịch.Ngày",
               "nativeQueryRef": "Ngày",
-              "active": true
+              "active": true,
+              "displayName": "Ngày"
+            }
+          ],
+          "fieldParameters": [
+            {
+              "parameterExpr": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Xem theo"
+                    }
+                  },
+                  "Property": "Xem theo"
+                }
+              },
+              "index": 0,
+              "length": 1
             }
           ]
         },
@@ -36,23 +53,19 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Thị trường"
-                        }
-                      },
-                      "Property": "Chỉ số FAO"
+                    "SourceRef": {
+                      "Entity": "Lô"
                     }
                   },
-                  "Function": 1
+                  "Property": "FAO theo ngày giao sữa"
                 }
               },
-              "queryRef": "Average(Thị trường.Chỉ số FAO)",
-              "nativeQueryRef": "Chỉ số FAO",
-              "active": true
+              "queryRef": "Lô.FAO theo ngày giao sữa",
+              "nativeQueryRef": "Chỉ số giá sữa FAO (điểm)",
+              "active": true,
+              "displayName": "Chỉ số giá sữa FAO (điểm)"
             }
           ]
         }
@@ -64,7 +77,7 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Thị trường"
+                    "Entity": "Lịch"
                   }
                 },
                 "Property": "Ngày"
@@ -72,7 +85,8 @@
             },
             "direction": "Ascending"
           }
-        ]
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
@@ -96,7 +110,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
                 }
               }
             }
@@ -116,7 +130,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scalar'"
                 }
               }
             }
@@ -136,7 +157,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
                 }
               }
             }
@@ -151,7 +172,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#28688A'"
+                      "Value": "'#428576'"
                     }
                   }
                 }
@@ -159,22 +180,7 @@
             }
           },
           "selector": {
-            "metadata": "Average(Thị trường.Chỉ số FAO)"
-          }
-        },
-        {
-          "properties": {
-            "defaultColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#28688A'"
-                    }
-                  }
-                }
-              }
-            }
+            "metadata": "Lô.FAO theo ngày giao sữa"
           }
         }
       ]
@@ -239,7 +245,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#CDDCE4'"
+                      "Value": "'#D6E7F2'"
                     }
                   }
                 }
@@ -248,7 +254,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "9.0D"
+                  "Value": "15.0D"
                 }
               }
             }
@@ -268,7 +274,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chỉ số giá sữa FAO tăng từ 123 lên 134'"
+                  "Value": "'Chỉ số giá sữa FAO (điểm)'"
                 }
               }
             },
@@ -291,7 +297,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#112C3C'"
+                      "Value": "'#163850'"
                     }
                   }
                 }
@@ -300,7 +306,38 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#567B93'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87.0D"
                 }
               }
             }

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "99d7be82340432d54ac2",
+  "position": {
+    "x": 41.428571428571431,
+    "y": 448.57142857142861,
+    "z": 29000,
+    "height": 82.857142857142861,
+    "width": 1517.1428571428573,
+    "tabOrder": 29000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Lô sản xuất là số lô trong kỳ. Tỷ lệ thu hồi là trung bình các tỷ lệ từng lô. Thu hồi 94% nghĩa là khoảng 94 lít sản phẩm trên 100 lít đầu vào.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "15pt",
+                      "color": "#183b53"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Sữa hao hụt tính bằng lít. Lô ưu tiên vi sinh là lô vượt ngưỡng rủi ro. Vòng tròn đếm đầu việc, nên một lô có thể góp nhiều đầu việc.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "15pt",
+                      "color": "#183b53"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Đọc đèn dây chuyền để gọi bảo trì, rồi dùng bảng giao việc để biết ai cần xử lý.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "15pt",
+                      "color": "#183b53"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

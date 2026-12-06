@@ -1,0 +1,62 @@
+table 'Việc cần làm'
+	lineageTag: 814ff86e-2561-43f0-9a15-352fdb42b4f9
+
+	column Ngày
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 20681b29-1091-47e6-b0f9-489830eb8ec7
+		summarizeBy: none
+		sourceColumn: Ngày
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Bộ phận'
+		dataType: string
+		lineageTag: 2fe793ac-3998-4ecd-a928-d1fed2320d09
+		summarizeBy: none
+		sourceColumn: Bộ phận
+
+	column 'Mã lô'
+		dataType: string
+		lineageTag: 0c8536e2-8d72-4b6a-b459-9b07236c4e55
+		summarizeBy: none
+		sourceColumn: Mã lô
+
+	column 'Việc cần làm'
+		dataType: string
+		lineageTag: 98491eef-ae04-4bf6-9b37-8522a0971a36
+		summarizeBy: none
+		sourceColumn: Việc cần làm
+
+	column 'Lý do'
+		dataType: string
+		lineageTag: adbfc7da-29c9-4a93-96ee-25e23b859877
+		summarizeBy: none
+		sourceColumn: Lý do
+
+	column 'Thứ tự'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0c3c254a-931e-4385-9ea7-fa12fc793436
+		summarizeBy: none
+		sourceColumn: Thứ tự
+
+	partition 'Việc cần làm' = m
+		mode: import
+		source =
+				let
+				    Encoded = Text.Combine({
+				        "3V1dixvJFX3Pr+jHBLRK1a2PriZP9hLWix3DgrOvw3gcRoM9Gic7NvgtIQ8hLIEsSR5CWLAxJmyyJhu8YUFDCESL/4fyS1Itx7FGM6d0W9Pdt1pgsD3SqI9Ofd2Pc2/dPpw/fTK6vjj7Y/Fwspi9nI5+NH9ePJh/Pfr4aHH2q4PiYDH78zT+4Onx6Nb8n8W9k9GdyeLsi+J0cfb375Ai957S8c/oo2vF94ubk5PR9Wt33r+xV7+itNJ7yu7d+vD2D/d+fOPOHtXverCYvXhSHC9mf31UnP7s9VeLsz8dFI/nT4v7k5PiMD70b/Xji4P4lM+L+4vZv06Lnz5azJ6Pvv1tjfJg8mi/+CS+a7/+pZPiYP+kmLx+Ni3uzr+cTorTSf2Jn08Pi+/6cRmKT06Kx/EJR/FRj+IP37zJj5363ki/g28AfLOn6B183Sv8cqwtE74F8O1eHID82XejiDzi/+jaefjuHHw9+uD/8I6P4udEiL9Zwlj9UqObi7NPDybF3Yh5GvEszl4W8bfrF1+cFqfzl9NiUk/sR4WmOOPns9ORWkVyOZHu3DTWPRPpfYLIHxS3l1/odPk1V1+OX3724iH4VG2qcQCfq60aq/ND5AExfi+uETFiSpck5s0HfvvZYvbsmPeRZmzAmjNjOs9ICRgpBbeMDYw0h08973iKmPArAL8SnY9BdbNQK8NdqFpdToxWskeBYSzUxeyL4/js+dfx5fjXyzQvLowdOGCCiiNxjhUCrJDs9mXbZ4XGpW6BFUGjrXKts+LLMVVcVoAxpa2oDVBWHdkA/K0FGEd63Uzrec81YjaABlaRFraKqKNTyLKnCo8Y2hU7WrVBjOCWGzo4iMoGBxEwRnUpurMg/FdhpYq/2y4rvS8i19HuotmLKEGMoOtVlTzfRQcAP+R7jq7CB66XlnW9OtvbK/a0TBAjaTgyx5WA50jCnqPuZlxL9rimiMn9zO7G7iUQ7Sfd4g62/cimD5K31DTaXJiBeAIeNZFgVC3CD+1PFc2cKiCzQqbFXSWnqeI8c6okiJE0Ylyr8HvfFNMz/dbrrx4VD+r3P48v4Q9y8cvAVeNUfLFisyF49FfcbQtEdsiJHv2BmQwg4FSTl7VcbEeOErEtlwQxlG3EbntTPbRBjMl08+1nxgDXmoRjDqEjJ6AVYiQTjrqLvFrlmSGqFCuSrlH72UZvx5a4rIBAAFWy0gBmfMoA785oUfidBXjYWY0UMSbTCAkTvt09zUQoeeNKSLxISsv6MizrPcInAJ9krXfHhG8AfFlHuKRW4ffOfkdyAWSiXrKqLCBGWJTKnZYewBf2nVRLAQ6jx1YxAxxpNszu+QUNzo4KECOb9PFG1lii9zQ4VLXOIfDrQ/uBX+bGEom5HrGfxDfNv0xTczN+u18exzfux0cdLb/33cXZp/EHJ8vVPZr/4mEdtz/7XfzvZP5qvy7WiN+bin9/U9g36vbi8XI3OC2mh/U/nk0PR/QOCzAd1nSRvS/rUlbAFIkxcJDWzZKNg/QW7uHRfjH937/j+BBnfIBxUYMwuaeUN7FoGrF4/mSL/DnPIRAYIbWYU9K4VLIRUKrFnGho3Nra33YX0uxZnsRie1tsDswVJxrMkrdxgGiRtJcVLJXtmMLW4Mj7JaYwkw3aFdGvamOaCHrCpWceVgn4kmetb1+7QRztBiGdJWnZ6D7Xgwc6S1rTWWYLH3iWWjaLkAwsrcAHGjEi4SxCJX2aMonp3czQ0iYpEM/Rmnguq7RZL84oUBeRsNaKV96fhm8y3ch6qNWNxFjk95Bds6yv5IMZhvNDwFEm2Wh9Z4PEX3zAKyS3myEyaoMYm3/akTxcfOv+ypXCsKzFB1wP8rKZ+Y7kaIE/x0o4SGXTACKIDGlOGBHonGhN56SzFMhG+MAToiBrQAjvYQYpP4yw8qMUtsUN0pSYNU1JVk0QmPBNpjG6VfgGwDey7HvZEOOSmMvPA6PaSsvpzXlTg7QtRtkBaJYManNm6jZnNIDV7QF8yQh8OVb66vBNtt0OOne1DOpJZpRsG4jOImNNiEHbXmMzOOWrEGPrA7oe06quZ4vSmbZ0caocW8NMBhokoDFatuCX5wQv4YOJdaEzGvs8rdcBy+9NsycZQuhInVFq7oJPj4ttFJxYG5fAGRdgf2qTb+ash9xNmphdDGWrNoixO1Ue5wnGF9YKwdis7IpUhB9eAFIro2UdkMowj00e/N4dkBbg22xFkd01tDFI+2OEFW5lS90sonE+dppv1PLYyDPfnIYvKZyxbPjI9mucmNpaDZtm0WabEG7g58XfaODngdCEcC/GwIyYpeDna571YdAHQEyQNUSYgVzQms7Urelot/qae247WTYrlKN90ykr4FypeblSrEdzgj1A92hI72SXJm7f0CUxaGB0S0ktTk6LYMyJqCU1GjvIDCSDhoQDUCVzW07Ap/zTzwSzrGRaUt2wJiRIstaSRJNpkGA7N5UCz01lMtK7FeqZ8yoB32arttn2vhH2uQyiMcLNF72VvXPMYIWmuaCLbF49zEmDANWfEW6G14Ed6R0/qJ1ihXZvvvLFhEBlaWqVZb535G2/kF0bxNgdtPzZaRDQKNBQle+MaQ4/1zhxhI/Ol6rp+fIG5b349abR9qsnzpTr6xgQrTBKVvVUSm8bKWKyb37Chp9Vh/RV+DAqYRq3KbpgfbHWBYgXCbchrUo2fxz4WenkmPAlMwas2WtRYYdVWnBTLceamPBRLM5eaOq5ReOkjYvPogKK5eN3sG9SyZTibhoZai1KajmDZMAgmZyrl7q7bSbNiMlWx7Glx654tx/buloFzVnb5pw1nDlrwQjZfO+NOU8lhJ9rIn0VvgPw3U5em871xC2qybHCNTk8zVAavs39xgGLCn+sdOFPR5Gzkj8tAyAm5BsbYMKnbO/H7i6Dx2Ykz55kafiSx59vqRMkKXjLywVR4JINZFeFpgHEVP8eji+gL482Wa0GcQKAqkKrdc5BUL7alPTYOvbEYrKRZ31BGr7NXaZgUVWilW6KHmT7lVlUzmTXqt96D2kyfTdQ9mKlq3bKq8OXnJZGNk9kUaWCFW7cW1XMcUUyl4tfYNs0pOcYEDwWe59eXdUqmjaml820rfVVjgPNJgZ47cLtoUNXM4ZPDPCS9G62W+O287OopbWtW1rrARgQCfi5drzsQalpUcGNJVkJy4ZEFL98VilI8iXeG5ONXFMcKfi53um7Ch84n8J954O7OnxB9itmggn0cLdEw5j7CfiU+X3W3QSsQSmTHUTveYuKKyxJNhrZ4PP30LBnSQzwOsldsRqUGN5malxM/nkQ0LDbkt/JBq0l2/WBNTsXqdk2mMFRmYAaFStdueOkfXYg2bfCFQe+ra4elqCbe4mlDiTaVlhh3tbFdroKY83tceKQ5tMpkp0bQfYm8zQxNlNV4Sp8A+DLFtN3dq8lf1wTxJjcb1hzWNbpLogptz1ry41n7SYYtse+EfUfiMU1NT+2KBl2SGC5fHyuMfHVKeUBfGEZpJNNfTvcgdupctseLexGyQ4JJNcf3ntUyDOnVQK+zTQ+vAo/APgh3xjIllGhkhMVckht5rQaQH+eNHyT6XVOPUSFlsSAbU6rljr/cI7x1PhI3sQu3H/c4b7wrnlf+KvaWkAN5oRbfm9oz8QPJbhqrEu286yhFaxtS4EvyxkUCwZF+BpPx9yYE/Bttv0sO8+wOyT+c9rl3DqrB8McqLOcsPgvdFBiUjFtM2Bs63InS7e510ulibG555wcUpU5YVWZr2RrNx2SZTlhVVnJDOOl4OebkuljvVbQpOqvP5NDeignLG4LRrZvsUNSJSettFK8dQe0Po6Er7h1LfkvOoydZfsvsPuzo8YdZ4Dnzwl0pgbF5t4RzyG1lCMja3sJK7/TxGRfnupQ52JHwm61Z8NHi3u9c/S2i9tzFncSRnv10qyNBjjUrXZd7qrW5K0D2WSuOKY5miIm+wY9afg200xZL4ESqMxz5LfdA9iCT4cU",
+				        "eY7aTAF21ZFlm/XmuWYocOtJtkdK8NIhTyYxlGX71zR8K37A+Kr9AyawiUEbUdj2buM1Y6TauCH5ukPo5TD8hR6hXfS33QTA9gDgcl/LC8saO2s8zdx5fK0LRCNjrjw1LGdkLBgZWXeD1/YrDZ9yd/Y80vB5JXw9rhGS+3gkC/RKtjcETyjrkfzM1/Kz7Js7puFLCi2U+D4dADGy3RFDWpf3fnzEr+vP+qyYzl/FV5eNf+/c+DDxoaGELkppo6txjpUKsFLJ7r7cxZqAb3Jv+++RdM0L9+HrTFqouYsVNIXzwh3+uEYBE35WXYBW4QNbX1O+V5kx4UvmyL1sXsUjEabXRrZvZpC2DVLECJ6Cnd2qaNnEAOfsgkx1R66CD20QYzK9sKefpYTSdl43Tts1zhx4JH31WjYh1VnfS/5KThBjdvDiWMUmBoQrak1w9tVyafi5CgJX4YNwhS7zrQ3rQc/okYDXa+FwBclWNS2JQQdMaBpv3+aASYwL5R/dTMHfRd/It7He7A76RhWbGBBik+5jqqSJAepTT5Kd/8uxIt5OAESWXlpkWcnezO6RfNOvqR+zuoeICV8yARSY8IGfQm4Qkd8UfMnkJzN7CHV/nnxLlz8yRbcetU1cIpE8kY20xwrUkZ7KAWjdPNK6eQoDaBKrayHUx4vZy2mc00+nk9F/fv770QeTo/opf4ifvwR3Wi+Hh8Xp4uzFQXzIT06Ke/N/HC0Xw6fxE+8vzl6Nbr65u/Vg/mr5DS4shKKWAp0ezf8SH3SymH1zUC+f5/G3786fnVy24qaH86dPxiPzDmgYCFCthwLUDARotAEGAnQoc9SoQQClWo82EKDlUICGgQDVQ5mjNAygZihDb2od1DCA6qEMvbZDATqMobdDmaN2KENvh2Lm2aGYebWlNxSg1UCA6qEwSkNhdCCuSAQ6jKH3Q7FHfd1EZyBAc19M/wU="
+				    }),
+				    Bytes = Binary.Decompress(Binary.FromText(Encoded, BinaryEncoding.Base64), Compression.Deflate),
+				    Data = Csv.Document(Bytes, [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Data, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Ngày", type date}, {"Bộ phận", type text}, {"Mã lô", type text}, {"Việc cần làm", type text}, {"Lý do", type text}, {"Thứ tự", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

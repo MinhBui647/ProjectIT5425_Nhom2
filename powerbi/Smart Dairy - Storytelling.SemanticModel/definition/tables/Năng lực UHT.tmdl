@@ -1,0 +1,68 @@
+table 'Năng lực UHT'
+	lineageTag: 61bbb90d-d499-4f7b-b6ff-9ef26d093f07
+
+	column 'Giai đoạn'
+		dataType: string
+		lineageTag: a1b3496d-22c0-4f13-8e5e-980deae47e2e
+		summarizeBy: none
+		sourceColumn: Giai đoạn
+
+	column 'Số phép đo'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 40fb1167-1e14-480a-8f5c-2a1e256edaac
+		summarizeBy: none
+		sourceColumn: Số phép đo
+
+	column 'Giới hạn dưới (°C)'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a8d4bb3d-91e2-4b3b-be26-3d6d4cc7a72f
+		summarizeBy: none
+		sourceColumn: Giới hạn dưới (°C)
+
+	column 'Giới hạn trên (°C)'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ac5c18e9-a57d-40fc-b004-9bad262246f0
+		summarizeBy: none
+		sourceColumn: Giới hạn trên (°C)
+
+	column Cpk
+		dataType: double
+		formatString: 0.00
+		lineageTag: aa61e8ca-3491-43bb-9f9c-10dcd60934f9
+		summarizeBy: none
+		sourceColumn: Cpk
+
+	column 'Ngoài chuẩn (ppm)'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6a2a0062-a192-46b1-8cb2-7b4caa1ead3a
+		summarizeBy: none
+		sourceColumn: Ngoài chuẩn (ppm)
+
+	column 'Đánh giá'
+		dataType: string
+		lineageTag: 637f85a9-1ccf-4e43-8933-7ac2ddc1d71d
+		summarizeBy: none
+		sourceColumn: Đánh giá
+
+	partition 'Năng lực UHT' = m
+		mode: import
+		source =
+				let
+				    Encoded = Text.Combine({
+				        "jY+9SgNBEID7PMWUOViW2Z3d2T3QKkUIggg+QfzhdhEvh57vYUqx8cpYpbDKdW7wPe5N3BMthBSZYmDmY+abmcdlhP16Ney6WlwO/RqakDbN2BLzOPSvEcLI4OZr+1NNP7ez4j9qH9J7/QtmzZ04r1bpLcJ1eBp2mwya5r4Q++fU1QGqmLpJm3kNV0P/Ahq1FQqJPSIKRU7mbHTOKD3p0rDVzhEjKyeYTSkJ7V+wOAvpo67ytfmQFqbZDqcwTsIJKElUTC7C8vEWFkI5b/mAAh0Zm5FjbZRg70ppPGrPjjxZdbxhIbz12hxQkMG8DU3+BXV+ApU0ir0lLI1De4TiGw=="
+				    }),
+				    Bytes = Binary.Decompress(Binary.FromText(Encoded, BinaryEncoding.Base64), Compression.Deflate),
+				    Data = Csv.Document(Bytes, [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Data, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Giai đoạn", type text}, {"Số phép đo", Int64.Type}, {"Giới hạn dưới (°C)", type number}, {"Giới hạn trên (°C)", type number}, {"Cpk", type number}, {"Ngoài chuẩn (ppm)", type number}, {"Đánh giá", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

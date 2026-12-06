@@ -1,0 +1,126 @@
+/// Kết quả yield_loss_per_batch từ reports/models.
+table yield_loss_per_batch
+	lineageTag: 9592f601-20bb-54f4-ada7-333c87334a1c
+
+	column batch_id
+		dataType: string
+		lineageTag: 3818b69f-b276-5f6f-bf3a-02a960bc421b
+		summarizeBy: none
+		sourceColumn: batch_id
+
+	column line_id
+		dataType: string
+		lineageTag: 221231fc-07df-5e13-86d6-e22c0d7968ec
+		summarizeBy: none
+		sourceColumn: line_id
+
+	column full_date
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 9764a5bb-146d-596a-be1a-391b6697f65b
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column week_start
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 25e4a905-ff46-528f-8c48-3f99002dd041
+		summarizeBy: none
+		sourceColumn: week_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column yield_recovery_pct
+		dataType: double
+		lineageTag: 53d737f9-f7d7-5a00-a41a-fd56c144d911
+		summarizeBy: none
+		sourceColumn: yield_recovery_pct
+
+	column batch_defect_flag
+		dataType: double
+		lineageTag: b0d01986-2318-5236-bd57-3b790aed7765
+		summarizeBy: none
+		sourceColumn: batch_defect_flag
+
+	column input_litres
+		dataType: double
+		lineageTag: f1184688-99c6-58d3-b750-a802a1c76ad1
+		summarizeBy: none
+		sourceColumn: input_litres
+
+	column loss_litres
+		dataType: double
+		lineageTag: 1b69141c-37b0-59e7-8355-c3e4cc098f6e
+		summarizeBy: none
+		sourceColumn: loss_litres
+
+	column loss_due_to_defect_litres
+		dataType: double
+		lineageTag: 116ba5e4-c3f5-5522-8a95-0e11bfe9b750
+		summarizeBy: none
+		sourceColumn: loss_due_to_defect_litres
+
+	column loss_other_litres
+		dataType: double
+		lineageTag: 0c7fef42-5cff-54ce-9733-bbeec22cf60c
+		summarizeBy: none
+		sourceColumn: loss_other_litres
+
+	column gdt_wmp_usd
+		dataType: double
+		lineageTag: 01aee37f-db10-51cf-8396-6aaa730201ee
+		summarizeBy: none
+		sourceColumn: gdt_wmp_usd
+
+	column price_usd_per_litre
+		dataType: double
+		lineageTag: 346cc3d0-3c1e-57b4-8bc6-f824eaaf8d79
+		summarizeBy: none
+		sourceColumn: price_usd_per_litre
+
+	column loss_usd
+		dataType: double
+		lineageTag: dfbf3d05-8909-550d-b53f-f4b6b3c1460c
+		summarizeBy: none
+		sourceColumn: loss_usd
+
+	column loss_due_to_defect_usd
+		dataType: double
+		lineageTag: 9c17b6a3-1644-55c3-90cd-3f6234239a5b
+		summarizeBy: none
+		sourceColumn: loss_due_to_defect_usd
+
+	column loss_other_usd
+		dataType: double
+		lineageTag: a2fc1ac5-2f6c-5c82-9dbc-e27170bf3bda
+		summarizeBy: none
+		sourceColumn: loss_other_usd
+
+	column defect_batch_value_usd
+		dataType: double
+		lineageTag: 84cc0da1-71c9-5465-be0b-a3655274b6c7
+		summarizeBy: none
+		sourceColumn: defect_batch_value_usd
+
+	partition yield_loss_per_batch = m
+		mode: import
+		queryGroup: 'Kết quả mô hình'
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/models/yield_loss_per_batch.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Normalized = Table.TransformColumns(Headers, {{"yield_recovery_pct", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"batch_defect_flag", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"input_litres", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"loss_litres", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"loss_due_to_defect_litres", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"loss_other_litres", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"gdt_wmp_usd", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"price_usd_per_litre", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"loss_usd", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"loss_due_to_defect_usd", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"loss_other_usd", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"defect_batch_value_usd", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}}),
+				    Typed = Table.TransformColumnTypes(Normalized, {{"batch_id", type text}, {"line_id", type text}, {"full_date", type date}, {"week_start", type date}, {"yield_recovery_pct", type number}, {"batch_defect_flag", type number}, {"input_litres", type number}, {"loss_litres", type number}, {"loss_due_to_defect_litres", type number}, {"loss_other_litres", type number}, {"gdt_wmp_usd", type number}, {"price_usd_per_litre", type number}, {"loss_usd", type number}, {"loss_due_to_defect_usd", type number}, {"loss_other_usd", type number}, {"defect_batch_value_usd", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/models/yield_loss_per_batch.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả yield_loss_per_batch từ reports/models.
+

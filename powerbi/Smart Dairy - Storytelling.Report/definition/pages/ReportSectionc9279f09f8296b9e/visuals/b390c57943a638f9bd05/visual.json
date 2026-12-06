@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "b390c57943a638f9bd05",
   "position": {
-    "x": 809,
-    "y": 594,
-    "z": 200,
-    "height": 248,
-    "width": 378,
-    "tabOrder": 200
+    "x": 21.428571428571431,
+    "y": 750,
+    "z": 21000,
+    "height": 235,
+    "width": 768,
+    "tabOrder": 20000
   },
   "visual": {
     "visualType": "lineChart",
@@ -23,12 +23,13 @@
                       "Entity": "Lô"
                     }
                   },
-                  "Property": "Lô và giờ"
+                  "Property": "Bắt đầu lô"
                 }
               },
-              "queryRef": "Lô.Lô và giờ",
-              "nativeQueryRef": "Lô và giờ",
-              "active": true
+              "queryRef": "Lô.Bắt đầu lô",
+              "nativeQueryRef": "Bắt đầu lô",
+              "active": true,
+              "displayName": "Bắt đầu lô"
             }
           ]
         },
@@ -52,7 +53,8 @@
               },
               "queryRef": "Average(Lô.Thu hồi thực tế)",
               "nativeQueryRef": "Thu hồi thực tế",
-              "active": true
+              "active": true,
+              "displayName": "Thu hồi thực tế"
             },
             {
               "field": {
@@ -66,8 +68,9 @@
                 }
               },
               "queryRef": "Lô.Nền cảnh báo thấp",
-              "nativeQueryRef": "Nền cảnh báo thấp",
-              "active": true
+              "nativeQueryRef": "Giới hạn tháng 1",
+              "active": true,
+              "displayName": "Giới hạn tháng 1"
             },
             {
               "field": {
@@ -81,28 +84,12 @@
                 }
               },
               "queryRef": "Lô.Điểm cần xem lại",
-              "nativeQueryRef": "Điểm cần xem lại",
-              "active": true
+              "nativeQueryRef": "Lô dưới giới hạn",
+              "active": true,
+              "displayName": "Lô dưới giới hạn"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Lô"
-                  }
-                },
-                "Property": "Lô và giờ"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ]
       }
     },
     "objects": {
@@ -126,7 +113,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
                 }
               }
             }
@@ -146,7 +133,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scalar'"
                 }
               }
             }
@@ -166,7 +160,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
                 }
               }
             }
@@ -181,7 +175,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#28688A'"
+                      "Value": "'#207BB4'"
                     }
                   }
                 }
@@ -320,7 +314,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#CDDCE4'"
+                      "Value": "'#D6E7F2'"
                     }
                   }
                 }
@@ -329,7 +323,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "9.0D"
+                  "Value": "15.0D"
                 }
               }
             }
@@ -349,7 +343,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'DC1 · dưới 90,9%'"
+                  "Value": "'Dây chuyền 1 · giới hạn dưới 90,9%'"
                 }
               }
             },
@@ -372,7 +366,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#112C3C'"
+                      "Value": "'#163850'"
                     }
                   }
                 }
@@ -381,7 +375,38 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#567B93'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87.0D"
                 }
               }
             }

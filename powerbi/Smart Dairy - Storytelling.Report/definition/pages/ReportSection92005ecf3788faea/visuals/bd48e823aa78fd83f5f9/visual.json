@@ -1,0 +1,50 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "bd48e823aa78fd83f5f9",
+  "position": {
+    "x": 47.142857142857153,
+    "y": 1107.1428571428571,
+    "z": 32000,
+    "height": 60.000000000000007,
+    "width": 1517.1428571428573,
+    "tabOrder": 32000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Chọn trang trại để xem lượng sữa và độ béo. Hai màu đối chiếu trung vị độ béo giữa ngày nắng nóng và ngày còn lại.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "15pt",
+                      "color": "#183b53"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "THI kết hợp nhiệt độ với độ ẩm. Bấm tên trên bản đồ để mở tọa độ. GDT là giá sữa bột nguyên kem (USD/tấn), FAO là chỉ số giá sữa (điểm).",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "15pt",
+                      "color": "#183b53"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

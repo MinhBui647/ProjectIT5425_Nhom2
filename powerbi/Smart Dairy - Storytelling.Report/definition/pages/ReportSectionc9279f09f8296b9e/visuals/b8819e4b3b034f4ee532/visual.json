@@ -2,16 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "b8819e4b3b034f4ee532",
   "position": {
-    "x": 22,
-    "y": 27,
-    "z": 30,
-    "width": 1240,
-    "height": 55,
-    "tabOrder": 30
+    "x": 117.41935483870968,
+    "y": 25.806451612903224,
+    "z": 5000,
+    "height": 40,
+    "width": 1070,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "textbox",
-    "drillFilterOtherVisuals": true,
     "objects": {
       "general": [
         {
@@ -22,19 +21,19 @@
                   {
                     "value": "Hao hụt và tiền",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
-                      "fontSize": "28pt",
-                      "color": "#FFFFFF",
-                      "fontWeight": "bold"
+                      "fontSize": "22pt",
+                      "color": "#ffffff"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               }
             ]
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

@@ -1,0 +1,151 @@
+table 'Mất tín hiệu'
+	lineageTag: 7bcef42c-f0e8-4870-8451-701da330116b
+
+	measure 'Số phút mất' = SELECTEDVALUE('Thử mất UHT'[Phút mất],12)
+		formatString: #,0
+		lineageTag: ad13242b-9a14-41e8-b797-10c2db12e965
+
+	measure 'Trạng thái lô' = IF([Số phút mất] > 5, "■ GIỮ LÔ CHỜ KIỂM", "▲ ĐÁNH DẤU ĐOẠN ƯỚC TÍNH")
+		lineageTag: 6524513f-8f0b-4f01-85a6-63a750ca6946
+
+	measure 'Ước tính trong đoạn mất' =
+			VAR T = SELECTEDVALUE('Mất tín hiệu'[Phút])
+			VAR InGap = T >= 40 && T < (40 + [Số phút mất])
+			RETURN IF(NOT ISBLANK(T) && InGap, MAX('Mất tín hiệu'[Ước tính EM]))
+		formatString: 0.000
+		lineageTag: ea703c4e-9ce0-4e48-bd80-0f7acfc2c885
+
+	measure 'Trung bình tham chiếu' =
+			VAR T = SELECTEDVALUE('Mất tín hiệu'[Phút])
+			VAR InGap = T >= 40 && T < (40 + [Số phút mất])
+			RETURN IF(NOT ISBLANK(T) && InGap, MAX('Mất tín hiệu'[Điền trung bình]))
+		formatString: 0.000
+		lineageTag: e2759235-6c82-40cc-baa6-c658cc2d73bc
+
+	measure 'Dải 95% dưới' =
+			VAR T = SELECTEDVALUE('Mất tín hiệu'[Phút])
+			VAR InGap = T >= 40 && T < (40 + [Số phút mất])
+			RETURN IF(NOT ISBLANK(T) && InGap, MAX('Mất tín hiệu'[Cận dưới]))
+		formatString: 0.000
+		lineageTag: 1fad8c6e-b750-4100-bb54-b41415f2ce8a
+
+	measure 'Dải 95% trên' =
+			VAR T = SELECTEDVALUE('Mất tín hiệu'[Phút])
+			VAR InGap = T >= 40 && T < (40 + [Số phút mất])
+			RETURN IF(NOT ISBLANK(T) && InGap, MAX('Mất tín hiệu'[Cận trên]))
+		formatString: 0.000
+		lineageTag: fc58deed-f6ea-417e-b611-608dfe9c83e4
+
+	measure 'Số thật đã che (đối chứng)' =
+			VAR T = SELECTEDVALUE('Mất tín hiệu'[Phút])
+			VAR InGap = T >= 40 && T < (40 + [Số phút mất])
+			RETURN IF(NOT ISBLANK(T) && InGap, MAX('Mất tín hiệu'[Nhiệt thật]))
+		formatString: 0.000
+		lineageTag: 5f1d118e-5be7-4f41-9b55-63c214f7844b
+
+	measure 'Thật trong đoạn thử' =
+			VAR D = [Số phút mất]
+			RETURN AVERAGEX(FILTER(ALL('Mất tín hiệu'), 'Mất tín hiệu'[Phút] >= 40 && 'Mất tín hiệu'[Phút] < (40+D)), 'Mất tín hiệu'[Nhiệt thật])
+		formatString: 0.000" °C"
+		lineageTag: f32fbf93-b84c-425c-9fbd-713a12dd942a
+
+	measure 'EM trong đoạn thử' =
+			VAR D = [Số phút mất]
+			RETURN AVERAGEX(FILTER(ALL('Mất tín hiệu'), 'Mất tín hiệu'[Phút] >= 40 && 'Mất tín hiệu'[Phút] < (40+D)), 'Mất tín hiệu'[Ước tính EM])
+		formatString: 0.000" °C"
+		lineageTag: 62296624-d5bb-4087-8d43-d3c6a77c9dc3
+
+	measure 'Điền trung bình thử' =
+			VAR D = [Số phút mất]
+			RETURN AVERAGEX(FILTER(ALL('Mất tín hiệu'), 'Mất tín hiệu'[Phút] >= 40 && 'Mất tín hiệu'[Phút] < (40+D)), 'Mất tín hiệu'[Điền trung bình])
+		formatString: 0.000" °C"
+		lineageTag: 0d170365-2e50-4058-9481-a35bd96a22c2
+
+	measure 'Trong dải khả dĩ' = ```
+			VAR D = [Số phút mất]
+			VAR K = COUNTROWS(FILTER(ALL('Mất tín hiệu'), 'Mất tín hiệu'[Phút] >= 40 && 'Mất tín hiệu'[Phút] < (40+D)
+			     && 'Mất tín hiệu'[Nhiệt thật] >= 'Mất tín hiệu'[Cận dưới] && 'Mất tín hiệu'[Nhiệt thật] <= 'Mất tín hiệu'[Cận trên]))
+			RETURN FORMAT(K,"0") & "/" & FORMAT(D,"0") & " phút" 
+			```
+		lineageTag: f19fa6ae-392d-44a9-b5d2-b794396769bb
+
+	measure 'Số đo trước khi mất' =
+			VAR T = SELECTEDVALUE('Mất tín hiệu'[Phút])
+			RETURN IF(NOT ISBLANK(T) && T < 40, MAX('Mất tín hiệu'[Nhiệt thật]))
+		formatString: 0.000
+		lineageTag: 6b2949fe-b0da-415b-9804-3d51bdf8ef79
+
+	measure 'Số đo khi có lại' =
+			VAR T = SELECTEDVALUE('Mất tín hiệu'[Phút])
+			RETURN IF(NOT ISBLANK(T) && T >= 40 + [Số phút mất], MAX('Mất tín hiệu'[Nhiệt thật]))
+		formatString: 0.000
+		lineageTag: b941a8f2-1f9d-4411-acd3-2d278de66d9b
+
+	column Phút
+		dataType: int64
+		formatString: #,0
+		lineageTag: d0190305-00c4-4143-a6da-72b37ea2cad7
+		summarizeBy: none
+		sourceColumn: Phút
+
+	column 'Nhiệt thật'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: dbbfc167-9d8f-48a3-893d-4abb16b44b42
+		summarizeBy: none
+		sourceColumn: Nhiệt thật
+
+	column 'Ước tính EM'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b70682a2-b149-4797-9b89-89908eba3a71
+		summarizeBy: none
+		sourceColumn: Ước tính EM
+
+	column 'Cận dưới'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 706819d3-d3da-43fe-beb1-804c73b8e5ab
+		summarizeBy: none
+		sourceColumn: Cận dưới
+
+	column 'Cận trên'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bc0c15e3-3bc2-443b-be8e-8dfb0b32cde8
+		summarizeBy: none
+		sourceColumn: Cận trên
+
+	column 'Điền trung bình'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1cd30f8e-9d1e-4ade-83ab-580b10b2708f
+		summarizeBy: none
+		sourceColumn: Điền trung bình
+
+	column 'Giờ đo'
+		dataType: dateTime
+		formatString: HH:mm
+		lineageTag: 9e0d8e06-d19e-47d8-a699-2c5f50ce51df
+		summarizeBy: none
+		sourceColumn: Giờ đo
+
+	partition 'Mất tín hiệu' = m
+		mode: import
+		source =
+				let
+				    Encoded = Text.Combine({
+				        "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",
+				        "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"
+				    }),
+				    Bytes = Binary.Decompress(Binary.FromText(Encoded, BinaryEncoding.Base64), Compression.Deflate),
+				    Data = Csv.Document(Bytes, [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Data, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Giờ đo", type datetime}, {"Phút", Int64.Type}, {"Nhiệt thật", type number}, {"Ước tính EM", type number}, {"Cận dưới", type number}, {"Cận trên", type number}, {"Điền trung bình", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

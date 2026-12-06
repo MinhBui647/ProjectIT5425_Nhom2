@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "cef8693313e0077e1f9c",
   "position": {
-    "x": 24,
-    "y": 368,
-    "z": 200,
-    "height": 213,
-    "width": 935,
-    "tabOrder": 200
+    "x": 27.142857142857146,
+    "y": 1328.5714285714287,
+    "z": 28000,
+    "height": 341.63231657048635,
+    "width": 766.36438582028029,
+    "tabOrder": 25000
   },
   "visual": {
     "visualType": "lineStackedColumnComboChart",
@@ -20,64 +20,32 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Lô"
+                      "Entity": "Lịch"
                     }
                   },
-                  "Property": "Lô và giờ"
+                  "Property": "Ngày"
                 }
               },
-              "queryRef": "Lô.Lô và giờ",
-              "nativeQueryRef": "Lô và giờ",
-              "active": true
+              "queryRef": "Lịch.Ngày",
+              "nativeQueryRef": "Ngày",
+              "active": true,
+              "displayName": "Ngày"
             }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
+          ],
+          "fieldParameters": [
             {
-              "field": {
+              "parameterExpr": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Lô"
+                      "Entity": "Xem theo"
                     }
                   },
-                  "Property": "Mã lô"
+                  "Property": "Xem theo"
                 }
               },
-              "queryRef": "Lô.Mã lô",
-              "nativeQueryRef": "Mã lô",
-              "active": true
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Lô"
-                    }
-                  },
-                  "Property": "Vi sinh"
-                }
-              },
-              "queryRef": "Lô.Vi sinh",
-              "nativeQueryRef": "Vi sinh",
-              "active": true
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Lô"
-                    }
-                  },
-                  "Property": "Lý do ưu tiên"
-                }
-              },
-              "queryRef": "Lô.Lý do ưu tiên",
-              "nativeQueryRef": "Lý do ưu tiên",
-              "active": true
+              "index": 0,
+              "length": 1
             }
           ]
         },
@@ -91,12 +59,13 @@
                       "Entity": "Lô"
                     }
                   },
-                  "Property": "Thấp"
+                  "Property": "Lô rủi ro thấp"
                 }
               },
-              "queryRef": "Lô.Thấp",
-              "nativeQueryRef": "Thấp",
-              "active": true
+              "queryRef": "Lô.Lô rủi ro thấp",
+              "nativeQueryRef": "Lô rủi ro thấp",
+              "active": true,
+              "displayName": "Thấp"
             },
             {
               "field": {
@@ -106,12 +75,13 @@
                       "Entity": "Lô"
                     }
                   },
-                  "Property": "Trung bình"
+                  "Property": "Lô rủi ro vừa"
                 }
               },
-              "queryRef": "Lô.Trung bình",
-              "nativeQueryRef": "Trung bình",
-              "active": true
+              "queryRef": "Lô.Lô rủi ro vừa",
+              "nativeQueryRef": "Lô rủi ro vừa",
+              "active": true,
+              "displayName": "Trung bình"
             },
             {
               "field": {
@@ -121,12 +91,13 @@
                       "Entity": "Lô"
                     }
                   },
-                  "Property": "Cao"
+                  "Property": "Lô rủi ro cao"
                 }
               },
-              "queryRef": "Lô.Cao",
-              "nativeQueryRef": "Cao",
-              "active": true
+              "queryRef": "Lô.Lô rủi ro cao",
+              "nativeQueryRef": "Lô rủi ro cao",
+              "active": true,
+              "displayName": "Cao"
             }
           ]
         },
@@ -140,12 +111,13 @@
                       "Entity": "Lô"
                     }
                   },
-                  "Property": "Lô không đạt vi sinh"
+                  "Property": "Số lô vi sinh không đạt"
                 }
               },
-              "queryRef": "Lô.Lô không đạt vi sinh",
-              "nativeQueryRef": "Lô không đạt vi sinh",
-              "active": true
+              "queryRef": "Lô.Số lô vi sinh không đạt",
+              "nativeQueryRef": "Số lô vi sinh không đạt",
+              "active": true,
+              "displayName": "Không đạt vi sinh"
             }
           ]
         }
@@ -157,15 +129,16 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Lô"
+                    "Entity": "Lịch"
                   }
                 },
-                "Property": "Lô và giờ"
+                "Property": "Ngày"
               }
             },
             "direction": "Ascending"
           }
-        ]
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
@@ -189,7 +162,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
                 }
               }
             }
@@ -209,7 +182,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
+                }
+              }
+            },
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scalar'"
                 }
               }
             }
@@ -229,7 +209,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10.0D"
+                  "Value": "11.0D"
                 }
               }
             },
@@ -251,7 +231,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#708693'"
+                      "Value": "'#6D8DA2'"
                     }
                   }
                 }
@@ -259,7 +239,7 @@
             }
           },
           "selector": {
-            "metadata": "Lô.Thấp"
+            "metadata": "Lô.Lô rủi ro thấp"
           }
         },
         {
@@ -277,7 +257,7 @@
             }
           },
           "selector": {
-            "metadata": "Lô.Trung bình"
+            "metadata": "Lô.Lô rủi ro vừa"
           }
         },
         {
@@ -295,7 +275,7 @@
             }
           },
           "selector": {
-            "metadata": "Lô.Cao"
+            "metadata": "Lô.Lô rủi ro cao"
           }
         },
         {
@@ -305,7 +285,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#112C3C'"
+                      "Value": "'#163850'"
                     }
                   }
                 }
@@ -313,7 +293,7 @@
             }
           },
           "selector": {
-            "metadata": "Lô.Lô không đạt vi sinh"
+            "metadata": "Lô.Số lô vi sinh không đạt"
           }
         }
       ],
@@ -343,7 +323,7 @@
             }
           },
           "selector": {
-            "metadata": "Lô.Lô không đạt vi sinh"
+            "metadata": "Lô.Số lô vi sinh không đạt"
           }
         }
       ]
@@ -386,7 +366,28 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Chọn Ngày, Tuần hoặc Tháng ở đầu trang để đổi cách nhóm'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11.0D"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
                 }
               }
             }
@@ -408,7 +409,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#CDDCE4'"
+                      "Value": "'#D6E7F2'"
                     }
                   }
                 }
@@ -417,7 +418,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "9.0D"
+                  "Value": "15.0D"
                 }
               }
             }
@@ -437,7 +438,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Lô rủi ro cao cần lấy mẫu trước'"
+                  "Value": "'Số lô theo mức rủi ro và thời gian'"
                 }
               }
             },
@@ -460,7 +461,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#112C3C'"
+                      "Value": "'#163850'"
                     }
                   }
                 }
@@ -469,7 +470,38 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#567B93'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "87.0D"
                 }
               }
             }

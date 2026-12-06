@@ -1,0 +1,118 @@
+/// Kết quả yield_monitor_LINE_UHT_2 từ reports/models.
+table yield_monitor_LINE_UHT_2
+	lineageTag: def7b001-eeec-5af6-af49-bfea6648303c
+
+	column batch_id
+		dataType: string
+		lineageTag: bc249b2a-49a5-5261-8882-6dc61fc84a86
+		summarizeBy: none
+		sourceColumn: batch_id
+
+	column full_date
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 5320ebeb-4554-5813-bc80-0955eae845aa
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column line_id
+		dataType: string
+		lineageTag: aa9f518c-edf0-5d25-957e-025ebcb5394a
+		summarizeBy: none
+		sourceColumn: line_id
+
+	column value
+		dataType: double
+		lineageTag: ebbee93f-55b3-5089-9b58-a472a721eb7f
+		summarizeBy: none
+		sourceColumn: value
+
+	column moving_range
+		dataType: double
+		lineageTag: 692cab75-43a8-5d81-9c43-874ad02f059d
+		summarizeBy: none
+		sourceColumn: moving_range
+
+	column ewma
+		dataType: double
+		lineageTag: 60059d21-7b26-5abc-81d4-71ea9fa6e8a3
+		summarizeBy: none
+		sourceColumn: ewma
+
+	column ewma_ucl
+		dataType: double
+		lineageTag: 799408d5-c205-5917-a34e-8bf0ac0f74d8
+		summarizeBy: none
+		sourceColumn: ewma_ucl
+
+	column ewma_lcl
+		dataType: double
+		lineageTag: 95d6ebcc-5494-56ce-a897-1412bb7266e1
+		summarizeBy: none
+		sourceColumn: ewma_lcl
+
+	column phase
+		dataType: string
+		lineageTag: 813979bd-9184-577d-af32-6f89647e98cc
+		summarizeBy: none
+		sourceColumn: phase
+
+	column below_lcl
+		dataType: boolean
+		lineageTag: f410d14d-42cb-524f-8d12-f52e57ec8801
+		summarizeBy: none
+		sourceColumn: below_lcl
+
+	column above_ucl
+		dataType: boolean
+		lineageTag: 0e3693f3-0b5f-5f17-a987-20fff22e5126
+		summarizeBy: none
+		sourceColumn: above_ucl
+
+	column ewma_signal
+		dataType: boolean
+		lineageTag: fa13c69e-89d7-5d29-aa5a-a2fcc3a2bc5a
+		summarizeBy: none
+		sourceColumn: ewma_signal
+
+	column below_business_threshold
+		dataType: boolean
+		lineageTag: 78f12696-cd84-516a-94e9-f11a52262d5a
+		summarizeBy: none
+		sourceColumn: below_business_threshold
+
+	column nelson_rules
+		dataType: string
+		lineageTag: 3594be2a-c8da-5160-8e4c-65892edc54c4
+		summarizeBy: none
+		sourceColumn: nelson_rules
+
+	column alarm
+		dataType: boolean
+		lineageTag: 66897acd-c89b-5df5-b890-a42650144e8e
+		summarizeBy: none
+		sourceColumn: alarm
+
+	partition yield_monitor_LINE_UHT_2 = m
+		mode: import
+		queryGroup: 'Kết quả mô hình'
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/models/yield_monitor_LINE_UHT_2.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Normalized = Table.TransformColumns(Headers, {{"value", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"moving_range", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"ewma", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"ewma_ucl", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"ewma_lcl", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}}),
+				    Flags = Table.TransformColumns(Normalized, {{"below_lcl", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"above_ucl", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"ewma_signal", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"below_business_threshold", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}, {"alarm", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}}),
+				    Typed = Table.TransformColumnTypes(Flags, {{"batch_id", type text}, {"full_date", type date}, {"line_id", type text}, {"value", type number}, {"moving_range", type number}, {"ewma", type number}, {"ewma_ucl", type number}, {"ewma_lcl", type number}, {"phase", type text}, {"below_lcl", type logical}, {"above_ucl", type logical}, {"ewma_signal", type logical}, {"below_business_threshold", type logical}, {"nelson_rules", type text}, {"alarm", type logical}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/models/yield_monitor_LINE_UHT_2.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả yield_monitor_LINE_UHT_2 từ reports/models.
+

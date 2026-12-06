@@ -1,0 +1,157 @@
+/// Kết quả capability từ reports/spc.
+table spc_capability
+	lineageTag: 161bbdd8-c9f3-57b0-8d89-e4f8a135f102
+
+	column scope
+		dataType: string
+		lineageTag: 3e3afe2a-7a8c-518c-936b-cd4b2e24d9ad
+		summarizeBy: none
+		sourceColumn: scope
+
+	column variable
+		dataType: string
+		lineageTag: 2135dec1-5ca9-59a7-8ff6-1afa7aa543ee
+		summarizeBy: none
+		sourceColumn: variable
+
+	column n
+		dataType: int64
+		lineageTag: 57b3f91d-03d0-548f-a166-085b12a4a5d2
+		summarizeBy: none
+		sourceColumn: n
+
+	column mean
+		dataType: double
+		lineageTag: 85f9cc69-5b42-576d-9045-e5b589cfff79
+		summarizeBy: none
+		sourceColumn: mean
+
+	column sigma_within
+		dataType: double
+		lineageTag: 14a7c57c-a0d2-5fc6-9e43-576508f5d569
+		summarizeBy: none
+		sourceColumn: sigma_within
+
+	column sigma_overall
+		dataType: double
+		lineageTag: 13627107-df9e-5ce5-a92b-a6d04bb3018c
+		summarizeBy: none
+		sourceColumn: sigma_overall
+
+	column LSL
+		dataType: double
+		lineageTag: 40d0a8d1-44fb-5bc9-8deb-4a1d262bba47
+		summarizeBy: none
+		sourceColumn: LSL
+
+	column USL
+		dataType: double
+		lineageTag: 0e8142f2-cab6-5194-b7fa-b6a616950708
+		summarizeBy: none
+		sourceColumn: USL
+
+	column target
+		dataType: double
+		lineageTag: 736fbb9f-68f6-5f89-b7b9-85aad59a79b8
+		summarizeBy: none
+		sourceColumn: target
+
+	column Cp
+		dataType: double
+		lineageTag: 615b9907-709d-530a-b21c-f57ccb30d92e
+		summarizeBy: none
+		sourceColumn: Cp
+
+	column Cpk
+		dataType: double
+		lineageTag: ecfae6be-7cdb-50fb-9982-361800c38a7f
+		summarizeBy: none
+		sourceColumn: Cpk
+
+	column Cpm
+		dataType: double
+		lineageTag: 5987b4d3-c62c-5f03-b4e9-379a07d8b138
+		summarizeBy: none
+		sourceColumn: Cpm
+
+	column Pp
+		dataType: double
+		lineageTag: 061ec123-e83f-50db-854a-69dfd6dc9f45
+		summarizeBy: none
+		sourceColumn: Pp
+
+	column Ppk
+		dataType: double
+		lineageTag: 7eb89af7-4df0-555c-aca8-e596e0626dc3
+		summarizeBy: none
+		sourceColumn: Ppk
+
+	column Cpk_ci95_low
+		dataType: double
+		lineageTag: 77566390-07f8-565f-a756-c4bb0a1ac43b
+		summarizeBy: none
+		sourceColumn: Cpk_ci95_low
+
+	column Cpk_ci95_high
+		dataType: double
+		lineageTag: c0960e49-2e34-5feb-8834-ef177ffe016f
+		summarizeBy: none
+		sourceColumn: Cpk_ci95_high
+
+	column ppm_below_LSL
+		dataType: double
+		lineageTag: 99f6d786-c0cc-5f46-af18-56cfd8443eda
+		summarizeBy: none
+		sourceColumn: ppm_below_LSL
+
+	column ppm_above_USL
+		dataType: double
+		lineageTag: 313d82ea-406c-5aa1-b0a7-072475ca8dc3
+		summarizeBy: none
+		sourceColumn: ppm_above_USL
+
+	column observed_ppm_out_of_spec
+		dataType: double
+		lineageTag: 055a7d89-727e-5a92-95cc-34bb1dae2cfd
+		summarizeBy: none
+		sourceColumn: observed_ppm_out_of_spec
+
+	column normality_p
+		dataType: double
+		lineageTag: b1403891-f38d-5324-b86c-234ace1c6d14
+		summarizeBy: none
+		sourceColumn: normality_p
+
+	column capable_cpk_ge_1_33
+		dataType: boolean
+		lineageTag: 8688e685-4012-5098-9877-1b5b756b6c5f
+		summarizeBy: none
+		sourceColumn: capable_cpk_ge_1_33
+
+	column conclusion
+		dataType: string
+		lineageTag: 8ae60b05-8b8a-51ff-96f0-a2ccdf7e1d7e
+		summarizeBy: none
+		sourceColumn: conclusion
+
+	partition spc_capability = m
+		mode: import
+		queryGroup: SPC
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DuongDanDuAn & "reports/spc/capability.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Normalized = Table.TransformColumns(Headers, {{"n", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"mean", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"sigma_within", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"sigma_overall", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"LSL", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"USL", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"target", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"Cp", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"Cpk", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"Cpm", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"Pp", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"Ppk", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"Cpk_ci95_low", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"Cpk_ci95_high", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"ppm_below_LSL", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"ppm_above_USL", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"observed_ppm_out_of_spec", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}, {"normality_p", (v) => if v = null or List.Contains({"","nan","inf","-inf","infinity","-infinity"}, Text.Lower(Text.Trim(Text.From(v)))) then null else Number.FromText(Text.From(v), "en-US"), type nullable number}}),
+				    Flags = Table.TransformColumns(Normalized, {{"capable_cpk_ge_1_33", (v) => if v=null or Text.Trim(Text.From(v))="" then null else Logical.FromText(Text.Lower(Text.From(v))), type nullable logical}}),
+				    Typed = Table.TransformColumnTypes(Flags, {{"scope", type text}, {"variable", type text}, {"n", Int64.Type}, {"mean", type number}, {"sigma_within", type number}, {"sigma_overall", type number}, {"LSL", type number}, {"USL", type number}, {"target", type number}, {"Cp", type number}, {"Cpk", type number}, {"Cpm", type number}, {"Pp", type number}, {"Ppk", type number}, {"Cpk_ci95_low", type number}, {"Cpk_ci95_high", type number}, {"ppm_below_LSL", type number}, {"ppm_above_USL", type number}, {"observed_ppm_out_of_spec", type number}, {"normality_p", type number}, {"capable_cpk_ge_1_33", type logical}, {"conclusion", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation 'SmartDairy.Source' = reports/spc/capability.csv
+
+	annotation 'SmartDairy.Notes' = Kết quả capability từ reports/spc.
+
